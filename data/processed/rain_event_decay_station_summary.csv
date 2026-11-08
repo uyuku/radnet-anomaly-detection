@@ -1,0 +1,12 @@
+station_id,station_name,is_pilot_5,n_qualifying_rain_events_2017_2020,median_lambda_obs_nls_0_3h,iqr25_lambda_obs_nls_0_3h,iqr75_lambda_obs_nls_0_3h,median_lambda_obs_2h,median_lambda_obs_ols_0_3h,empirical_tau_eff_hours,assumed_tau_eff_hours,theoretical_lambda_bateman_2h,pct_events_in_0p8_1p6_band,pct_events_positive_clearance,fitted_scavenging_beta,assumed_scavenging_beta,bateman_corr_at_fitted_beta,bateman_corr_at_assumed_0p65,fitted_washout_scale_k_cpm
+ca_san_diego,"San Diego, CA",True,28,2.54,0.9125,3.0,2.1545,1.3868,0.3937,0.65,1.0101,14.3,92.9,0.2,0.65,0.1566,0.1166,35.2
+al_birmingham,"Birmingham, AL",True,273,1.15,0.465,3.0,1.5993,1.321,0.8696,0.65,1.0101,23.1,93.0,0.25,0.65,0.5002,0.4273,308.27
+tx_dallas,"Dallas, TX",True,198,0.7375,0.2863,1.7737,0.8643,0.8348,1.3559,0.65,1.0101,17.2,83.8,0.25,0.65,0.5174,0.4353,497.13
+dc_washington,"Washington, DC",True,307,0.605,0.2875,1.385,0.6757,0.5345,1.6529,0.65,1.0101,16.9,87.6,0.45,0.65,0.5541,0.5326,261.1
+fl_tampa,"Tampa, FL",True,204,1.0275,0.3187,2.9962,1.4022,1.1195,0.9732,0.65,1.0101,21.6,80.9,0.2,0.65,0.3341,0.2796,112.23
+ak_anchorage,"Anchorage, AK",False,321,0.525,0.155,1.18,0.5431,0.5464,1.9048,0.65,1.0101,17.4,75.7,0.3,0.65,0.2816,0.2622,161.54
+az_phoenix,"Phoenix, AZ",False,25,1.355,0.63,2.455,2.1972,2.1279,0.738,0.65,1.0101,24.0,88.0,0.5,0.65,0.2121,0.2101,114.96
+hi_honolulu,"Honolulu, HI",False,128,0.77,0.1537,1.5387,0.7228,0.6866,1.2987,0.65,1.0101,25.0,75.8,0.45,0.65,0.3466,0.3303,25.38
+la_baton_rouge,"Baton Rouge, LA",False,219,1.125,0.3925,3.0,1.4635,1.2592,0.8889,0.65,1.0101,19.2,85.4,0.25,0.65,0.4328,0.3637,210.0
+ne_omaha,"Omaha, NE",False,250,0.65,0.3475,1.365,0.6905,0.7087,1.5385,0.65,1.0101,22.4,88.4,0.4,0.65,0.6359,0.5993,625.95
+vt_burlington,"Burlington, VT",False,491,0.745,0.41,1.405,0.8146,0.7719,1.3423,0.65,1.0101,24.0,92.7,0.5,0.65,0.6213,0.6077,363.85

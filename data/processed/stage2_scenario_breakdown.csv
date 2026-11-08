@@ -1,0 +1,65 @@
+detector_id,detector_name,operating_point_type,operating_target,threshold_tau,scenario_group,n_test_plumes,test_detection_pct,test_median_delay_hours
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,90.0,0.100171,S1_Dry_Single_Nuclide,35,0.0,
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,90.0,0.100171,S2_Rain_Coincident,100,85.0,9.0
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,90.0,0.100171,S3_Low_Level_Prolonged,48,0.0,
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,90.0,0.100171,S4_Complex_Reactor_Mix,17,0.0,
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,10.0,3.930714,S1_Dry_Single_Nuclide,35,0.0,
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,10.0,3.930714,S2_Rain_Coincident,100,54.0,11.5
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,10.0,3.930714,S3_Low_Level_Prolonged,48,0.0,
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,10.0,3.930714,S4_Complex_Reactor_Mix,17,0.0,
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,90.0,1.010588,S1_Dry_Single_Nuclide,35,85.71,7.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,90.0,1.010588,S2_Rain_Coincident,100,95.0,9.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,90.0,1.010588,S3_Low_Level_Prolonged,48,56.25,6.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,90.0,1.010588,S4_Complex_Reactor_Mix,17,88.24,8.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,10.0,5.430858,S1_Dry_Single_Nuclide,35,22.86,15.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,10.0,5.430858,S2_Rain_Coincident,100,46.0,14.5
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,10.0,5.430858,S3_Low_Level_Prolonged,48,8.33,12.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,10.0,5.430858,S4_Complex_Reactor_Mix,17,35.29,22.5
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,90.0,2.611908,S1_Dry_Single_Nuclide,35,88.57,5.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,90.0,2.611908,S2_Rain_Coincident,100,76.0,6.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,90.0,2.611908,S3_Low_Level_Prolonged,48,56.25,4.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,90.0,2.611908,S4_Complex_Reactor_Mix,17,82.35,6.5
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,10.0,1.719247,S1_Dry_Single_Nuclide,35,97.14,5.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,10.0,1.719247,S2_Rain_Coincident,100,87.0,6.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,10.0,1.719247,S3_Low_Level_Prolonged,48,75.0,4.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,10.0,1.719247,S4_Complex_Reactor_Mix,17,94.12,6.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,90.0,2.418042,S1_Dry_Single_Nuclide,35,88.57,8.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,90.0,2.418042,S2_Rain_Coincident,100,77.0,9.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,90.0,2.418042,S3_Low_Level_Prolonged,48,54.17,7.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,90.0,2.418042,S4_Complex_Reactor_Mix,17,82.35,10.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,10.0,1.614789,S1_Dry_Single_Nuclide,35,97.14,7.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,10.0,1.614789,S2_Rain_Coincident,100,86.0,8.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,10.0,1.614789,S3_Low_Level_Prolonged,48,75.0,6.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,10.0,1.614789,S4_Complex_Reactor_Mix,17,94.12,8.5
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,90.0,7.880279,S1_Dry_Single_Nuclide,35,91.43,11.5
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,90.0,7.880279,S2_Rain_Coincident,100,93.0,13.0
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,90.0,7.880279,S3_Low_Level_Prolonged,48,43.75,11.0
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,90.0,7.880279,S4_Complex_Reactor_Mix,17,94.12,14.0
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,10.0,3.672166,S1_Dry_Single_Nuclide,35,97.14,9.5
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,10.0,3.672166,S2_Rain_Coincident,100,97.0,11.0
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,10.0,3.672166,S3_Low_Level_Prolonged,48,66.67,8.0
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,10.0,3.672166,S4_Complex_Reactor_Mix,17,94.12,10.5
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,90.0,2.267191,S1_Dry_Single_Nuclide,35,91.43,8.5
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,90.0,2.267191,S2_Rain_Coincident,100,77.0,10.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,90.0,2.267191,S3_Low_Level_Prolonged,48,47.92,8.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,90.0,2.267191,S4_Complex_Reactor_Mix,17,82.35,11.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,10.0,1.29974,S1_Dry_Single_Nuclide,35,97.14,7.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,10.0,1.29974,S2_Rain_Coincident,100,95.0,9.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,10.0,1.29974,S3_Low_Level_Prolonged,48,77.08,6.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,10.0,1.29974,S4_Complex_Reactor_Mix,17,94.12,8.5
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,90.0,1.492275,S1_Dry_Single_Nuclide,35,88.57,8.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,90.0,1.492275,S2_Rain_Coincident,100,72.0,9.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,90.0,1.492275,S3_Low_Level_Prolonged,48,50.0,7.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,90.0,1.492275,S4_Complex_Reactor_Mix,17,76.47,10.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,10.0,0.888908,S1_Dry_Single_Nuclide,35,97.14,7.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,10.0,0.888908,S2_Rain_Coincident,100,91.0,8.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,10.0,0.888908,S3_Low_Level_Prolonged,48,77.08,6.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,10.0,0.888908,S4_Complex_Reactor_Mix,17,94.12,8.5
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,90.0,0.966322,S1_Dry_Single_Nuclide,35,100.0,4.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,90.0,0.966322,S2_Rain_Coincident,100,98.0,5.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,90.0,0.966322,S3_Low_Level_Prolonged,48,95.83,3.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,90.0,0.966322,S4_Complex_Reactor_Mix,17,100.0,5.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,10.0,0.966322,S1_Dry_Single_Nuclide,35,100.0,4.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,10.0,0.966322,S2_Rain_Coincident,100,98.0,5.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,10.0,0.966322,S3_Low_Level_Prolonged,48,95.83,3.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,10.0,0.966322,S4_Complex_Reactor_Mix,17,100.0,5.0

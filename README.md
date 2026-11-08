@@ -245,6 +245,18 @@ python src/detect_anomalies_cli.py --station al_birmingham --tier tier4 --use-in
 
 Use `--threshold` for an explicit probability override, `--tier tier4` for the 59-feature Physics-Motivated Nuclear model (`TIER_4_NUCLEAR_FEATURES`), and `--data-dir` for a different processed-data directory. Dates without an offset are UTC; offset-aware dates are converted to UTC. Paths default to the repository location, so the CLI also works from another directory. JSON errors return exit code 2; unknown values are `null`, never `NaN`. Missing weather coverage is reported per episode. Clean-background diagnostics have no ground-truth release labels.
 
+### 5. Stage 2 Physical Nuclear Tests and Detector Verification
+
+To run the per-event post-rain Bateman decay fitting ($\lambda_{\text{obs}}$ and scavenging exponent $\beta$), the NNDC NuDat 3.0 detector response verification, and the standalone Stage 2 nuclear discrimination rules (Decay Test, Window-Ratio Test, and Tabular CUSUM):
+
+```bash
+python src/fit_rain_event_decay.py
+python scripts/verify_detector_response.py
+python src/stage2_nuclear_tests.py
+```
+
+These generate `data/processed/rain_event_decay_fits.csv`, `data/processed/rain_event_decay_station_summary.csv`, `data/processed/detector_response_verification.csv` ([docs/detector_response_verification.md](docs/detector_response_verification.md)), `data/processed/stage2_threshold_calibration.csv`, `data/processed/stage2_test_evaluation.csv`, and `data/processed/stage2_scenario_breakdown.csv`.
+
 ## Real-Event Validation and Test Alarm Adjudication
 
 ### 1. Fukushima Daiichi Trans-Pacific Plume (March–April 2011)
