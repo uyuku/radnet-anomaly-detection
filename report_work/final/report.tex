@@ -1,0 +1,1008 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\usepackage[a4paper,top=2.5cm,bottom=2.4cm,left=2.4cm,right=2.4cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\renewcommand{\baselinestretch}{1.12}
+\sloppy
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.1cm}
+\includegraphics[width=2.6cm]{figures/hacettepe_logo.png}\\[0.35cm]
+{\large HACETTEPE UNIVERSITY\\[0.15cm] FACULTY OF ENGINEERING\\[0.18cm]
+{\normalsize Department of Nuclear Engineering \& Department of Environmental Engineering}\par}
+\vspace{0.75cm}
+{\large M\"{U}H401 Multidisciplinary Project Work\par}
+\vspace{0.25cm}
+{\large\bfseries FINAL REPORT\par}
+\vspace{0.65cm}
+{\LARGE\bfseries Weather-Aware Radiation Anomaly Detection: Discrimination of Natural Radon and Anthropogenic Fission-Product Signals\par}
+\vspace{0.75cm}
+{\large Group 7\par}
+\vspace{0.35cm}
+{\normalsize\begin{tabular}{lll}
+\toprule
+\textbf{Name} & \textbf{Student ID} & \textbf{Department} \\
+\midrule
+Cem Kandemir & 2210386024 & Nuclear Engineering \\
+Mustafa Punar & 2210386025 & Nuclear Engineering \\
+Furkan So\u{g}ukp{\i}nar & 2210386029 & Nuclear Engineering \\
+Batuhan G\"{u}nel & 2220386047 & Nuclear Engineering \\
+\midrule
+Necdet \"{O}mer Barut & 2230867059 & Environmental Engineering \\
+Eren \"{U}g\"{u}n\"{u}k & 2230867069 & Environmental Engineering \\
+Heval Armut\c{c}uo\u{g}lu & 2220867019 & Environmental Engineering \\
+Boran Dinlerg\"{u}ler & 2220867035 & Environmental Engineering \\
+Berkin Sarp Erkan & 2220867064 & Environmental Engineering \\
+\bottomrule
+\end{tabular}}
+\vfill
+{\normalsize November 2026\par}
+\vspace*{0.3cm}
+\end{titlepage}
+\newpage
+\pagenumbering{roman}
+\phantomsection
+\addcontentsline{toc}{section}{Abstract}
+\section*{Abstract}
+Gamma monitoring networks such as RESA and RadNet should warn of radioactive releases, but rain washes radon progeny to the ground and raises the count rate as well. This project developed and tested a method to separate the two. We used hourly gamma spectra with eight energy windows from EPA RadNet and weather data from NOAA for five stations in the United States (2017--2025), six further stations for transfer tests, and ten stations in 2026. Since no confirmed release is available, plumes were simulated and added to the measured data. Models were fitted on 2017--2020, thresholds were set on 2021--2022, and results are given for 2023--2025 and 2026. The usual rule, three standard deviations above the mean of the last seven days, found 48.0\% of the plumes with 82.6 false alarms per station-year. Physical rules that remove the radon spectrum, compare energy windows and sum small excesses found 95.5\% at 12.2 false alarms. In combination with a gradient boosting model they found 99.0\% at 9.45, and 99.0\% at 10.2 in 2026. For 94\% of the detected plumes the nuclide class was identified correctly. The model alone missed nuclides that were not in its training data, and a change of the detector response caused many false alarms. All detection rates refer to simulated plumes. A case study for the Akkuyu site used real weather but a synthetic background. Tests with RESA measurements are still needed.
+
+\vspace{0.3cm}
+\textbf{Keywords:} environmental radiation monitoring, EPA RadNet, RESA, radon washout, gamma spectrometry, anomaly detection, gradient-boosted trees, cumulative sum, nuclide identification, detector drift.
+
+\newpage
+{\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{1.0}\selectfont
+\tableofcontents
+\newpage
+\listoftables
+\vspace{0.4cm}
+\listoffigures
+\par}
+\newpage
+\phantomsection
+\section*{List of Abbreviations}
+\addcontentsline{toc}{section}{List of Abbreviations}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+\textbf{Abbr.} & \textbf{Definition} & \textbf{Abbr.} & \textbf{Definition} \\
+\midrule
+ASOS & Automated Surface Observing System & IEM & Iowa Environmental Mesonet \\
+AUC & Area under the receiver operating characteristic curve & ISD & Integrated Surface Database \\
+CI & Confidence interval & LOSO & Leave one station out \\
+CPM & Counts per minute & NaI(Tl) & Thallium-activated sodium iodide \\
+CUSUM & Cumulative sum & NCEI & National Centers for Environmental Information \\
+ENSDF & Evaluated Nuclear Structure Data File & NIST & National Institute of Standards and Technology \\
+EPA & U.S. Environmental Protection Agency & NNDC & National Nuclear Data Center \\
+ERA5 & Fifth-generation global reanalysis of ECMWF & NNLS & Non-negative least squares \\
+FA/yr & False-alarm episodes per station-year & NOAA & National Oceanic and Atmospheric Administration \\
+FGR & Federal Guidance Report & RESA & Turkish Radiation Early Warning System Network \\
+FWHM & Full width at half maximum & SD & Standard deviation \\
+GHCNh & Global Historical Climatology Network, hourly & SRP & Spectral radon projection (baseline B4c) \\
+GM & Geiger--M\"{u}ller & UNSCEAR & United Nations Scientific Committee on the Effects of Atomic Radiation \\
+ICRP & International Commission on Radiological Protection & UTC & Coordinated Universal Time \\
+\bottomrule
+\end{tabular}\par}
+\newpage
+\pagenumbering{arabic}
+\section{Introduction}
+\subsection{Background and Problem}
+Rain is the main natural cause of short-term changes in outdoor gamma count rates. It washes the decay products of radon-222 out of the air, above all lead-214 ($^{214}\text{Pb}$) and bismuth-214 ($^{214}\text{Bi}$), and deposits them on the ground and on the filters of air monitors \cite{Minato1980,Takeuchi1982,Sportisse2007,Mercier2009,Burnett2010,Livesay2014}. We measured this effect in 15,602 rain hours at five stations of the US RadNet network between 2017 and 2025. The median change of the gross count rate against dry weather is +6.9\%, but the tail is long: the 90th percentile is +41.4\%, the 99th percentile +97.9\% (+2,544 counts per minute, CPM), and the largest storm reached +196.7\%. The effect is not universal. In San Diego, where rain arrives with marine air that carries little radon, the median change is $-$8.7\%.
+
+Automated stations usually raise an alarm when the count rate exceeds its recent mean by three or five standard deviations \cite{Currie1968,Mercier2009}. Such a rule cannot tell radon progeny from fission products. On our 2023--2025 test data, a rolling 7-day $3\sigma$ rule gives 82.6 false alarms per station-year (FA/yr) and detects only 48.0\% of simulated releases. A $5\sigma$ rule lowers the false alarms to 23.5 FA/yr, but its detection falls to 14.0\%. Operators who see an alarm every few days stop trusting the system. This project therefore asks: how can radon signals caused by rain be told apart from releases of fission products, using the gamma spectrum, decay kinetics and weather data together?
+
+\subsection{Purpose and Objectives}
+The project builds and tests a detection method that suppresses rain-induced false alarms while keeping its sensitivity to releases. False alarms are counted on real measurements. Detection has to be measured on simulated plumes added to real measurements, because no confirmed release reached these monitors between 2017 and 2025. The nuclear and environmental engineering teams set the following objectives:
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textbf{\alph{enumi}.}}
+\setlength{\itemsep}{3pt}
+  \item Nuclear 1: verify gamma energies, emission intensities and half-lives of the radon progeny and of the fission and activation products used in the model against NNDC NuDat 3.0.
+  \item Nuclear 2: model wet deposition and decay with the Bateman equations, fit the decay rate after rain ($\lambda_{\text{obs}}$) and the scavenging exponent ($\beta$) to real storms, and compute the response of a $2'' \times 2''$ NaI(Tl) detector in two independent ways.
+  \item Nuclear 3: define release scenarios S1--S4 and calibrate physical discrimination rules (post-rain decay, window ratio, cumulative sum) on validation data only.
+  \item Environmental 1: collect, check and synchronise EPA RadNet spectra with NOAA weather observations for eleven stations, plus the March 2011 records of the Fukushima period.
+  \item Environmental 2: describe rain surges, the daily radon cycle, filter changes and detector drift.
+  \item Environmental 3: compute 59 causal features in four cumulative tiers.
+  \item Environmental 4: compare weather regression, spectral stripping and gradient-boosted trees over 20 random seeds, test transfer to unseen stations and climates, calibrate the scores and review 100 false alarms.
+\end{enumerate}
+
+\subsection{Scope}
+The main data set covers 1 January 2017 to 31 December 2025 at five primary stations: Birmingham (AL), Washington (DC), San Diego (CA), Dallas (TX) and Tampa (FL). It spans 394,440 calendar hours, of which 334,567 have a complete spectrum and 324,550 also have weather data. Six further stations (Phoenix, Omaha, Honolulu, Anchorage, Baton Rouge and Burlington) test transfer to other climates and raise the total to 681,009 synchronous hours. Records from January to April 2011 cover the arrival of Fukushima fallout in the United States. Data from 1 January to 24 November 2026 serve as a later test with frozen models.
+
+All rolling statistics use only past values. The method was developed for these stations and this detector type. The case study for Akkuyu in Section 4.11 uses real weather but a synthetic radiation background, because no hourly spectra from Turkish stations were available to us.
+
+\section{Literature Review}
+\subsection{Radon Decay Products and Rain}
+$^{222}\text{Rn}$ is a radioactive noble gas produced in soil and rock by the decay of radium-226. Its half-life of 3.82 days lets it leave the soil and mix into the lower atmosphere, where it decays through a chain of short-lived products that attach to aerosols within minutes \cite{Porstendorfer1994,Melintescu2018}. Two of them dominate the short-term gamma signal (Figure 1a): $^{214}\text{Pb}$ (half-life 26.8 min, lines at 295.2 and 351.9 keV) and $^{214}\text{Bi}$ (19.9 min, lines at 609.3, 1120.3 and 1764.5 keV) \cite{NNDC2023}.
+
+Rain removes the aerosols, and with them the attached progeny, inside and below the clouds, while the poorly soluble radon gas stays in the air \cite{Sportisse2007,Takeuchi1982}. Paatero \cite{Paatero2000} measured radon progeny in rainwater in northern Finland, Livesay et al. \cite{Livesay2014} showed that their deposition causes most of the background surges in radiation portal monitors, and Das et al. \cite{Das2025} separated the rain component in an urban network of NaI(Tl) sensors. The Bateman equations show why the timing after rain is useful (Figure 1b): $^{214}\text{Bi}$, which is fed by $^{214}\text{Pb}$, falls below 5\% of its initial activity after about 2.8 hours, while $^{131}\text{I}$ still has 98\% after five hours and $^{137}\text{Cs}$ does not change noticeably \cite{Cetnar2006,Melintescu2018}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig0_rn222_bateman_chain.pdf}
+\caption[{Radon progeny}]{Radon progeny: (a) the short-lived part of the $^{222}\text{Rn}$ decay chain with the main gamma emitters $^{214}\text{Pb}$ and $^{214}\text{Bi}$; (b) calculated activity after the end of rain for $^{214}\text{Pb}$ and $^{214}\text{Bi}$, compared with $^{131}\text{I}$.}
+\end{figure}
+
+\subsection{Weather Effects on the Gamma Background}
+Weather changes the gamma background in three ways. First, rain scavenges aerosols, and the effect grows less than in proportion to the rain rate: light rain removes progeny efficiently at the start, long rain depletes the air, and convective storms draw in radon-rich air \cite{Paatero2000,Mercier2009,Hsieh2026}. Marine air at coastal sites carries little radon \cite{Burnett2010}. Second, falling pressure draws radon out of the soil, while wet soil holds it back \cite{Minato1980,Melintescu2018}. Third, calm nights trap radon near the ground. At our five primary stations this gives a maximum at 07:00--08:00 local time and a minimum between 18:00 and 21:00, with a peak-to-trough difference of 6.5\% to 12.3\% of the dry mean. Temperature also shifts the gain of the photomultiplier \cite{Moszynski2006,Wen2024}. Figure 2 shows one storm at Birmingham and the distribution of surges over all rain hours.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.91\textwidth]{figures/fig2_washout_problem.pdf}
+\caption[{Rain-induced surges in RadNet data}]{Rain-induced surges in RadNet data: (a) storm at Birmingham on 29--30 April 2023 with gross count rate, windows R03 and R05 and hourly rain; (b) percentiles of the relative change of the gross count rate in rain hours.}
+\end{figure}
+
+\subsection{Fission-Product Signatures and Detector Limits}
+In a severe reactor accident, noble gases, iodine, tellurium and caesium dominate long-range transport, as seen after Chernobyl and Fukushima \cite{UNSCEAR2000,UNSCEAR2014,Stohl2012,Steinhauser2014}. Table 1 lists the gamma lines used in this study and Table 2 the energy windows of the RadNet monitors.
+
+Natural and artificial lines overlap closely. $^{214}\text{Pb}$ (351.9 keV) and $^{131}\text{I}$ (364.5 keV) are only 12.6 keV apart, both in R03. $^{214}\text{Bi}$ (609.3 keV) and $^{134}\text{Cs}$ (604.7 keV) are 4.6 keV apart, both in R05. A $2'' \times 2''$ NaI(Tl) crystal has a resolution of about 7\% at 662 keV, or 46 keV, so it cannot separate these pairs; a cooled germanium detector can \cite{Knoll2010}. With eight broad windows, discrimination has to rely on ratios between windows. The high-energy lines of $^{214}\text{Bi}$ in R07 and R08, where $^{131}\text{I}$ and $^{137}\text{Cs}$ emit almost nothing, act as a reference for the radon contribution. The decay after rain provides a second, independent criterion.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Main gamma-ray lines, half-lives (NNDC NuDat 3.0) and RadNet energy windows of the radon progeny and of the fission and activation products considered in this study}]{Main gamma-ray lines, half-lives (NNDC NuDat 3.0) and RadNet energy windows of the radon progeny and of the fission and activation products considered in this study. Hold-out nuclides are never used for training.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.146\textwidth}>{\raggedright\arraybackslash}p{0.218\textwidth}>{\raggedright\arraybackslash}p{0.218\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.173\textwidth}@{}}
+\toprule
+\textbf{Nuclide} & \textbf{Origin} & \textbf{$E_{\gamma}$ (keV)} & \textbf{$T_{1/2}$} & \textbf{RadNet window} \\
+\midrule
+$^{214}\text{Pb}$ & Radon progeny & 295.2, 351.9 & 26.8 min & R03 \\
+$^{214}\text{Bi}$ & Radon progeny & 609.3, 1120.3, 1764.5 & 19.9 min & R05, R07, R08 \\
+$^{133}\text{Xe}$ & Fission (noble gas) & 81.0 & 5.25 d & Below R02 (not analysed) \\
+$^{131}\text{I}$ & Fission & 364.5 & 8.025 d & R03 \\
+$^{134}\text{Cs}$ & Activation of fission product & 604.7, 795.9 (802.0 minor) & 2.065 y & R05 \\
+$^{137}\text{Cs}$ & Fission & 661.7 & 30.08 y & R05 \\
+$^{60}\text{Co}$ & Activation & 1173.2, 1332.5 & 5.271 y & R07 \\
+$^{132}\text{Te}$ / $^{132}\text{I}$ & Fission chain & 228.2 / 667.7, 772.6 & 3.204 d / 2.295 h & R03, R05 \\
+$^{103}\text{Ru}$ & Fission (hold-out) & 497.1 & 39.25 d & R04 \\
+$^{95}\text{Zr}$ / $^{95}\text{Nb}$ & Fission (hold-out) & 724.2, 756.7 / 765.8 & 64.03 d / 34.99 d & R05 \\
+$^{140}\text{Ba}$ / $^{140}\text{La}$ & Fission (hold-out) & 537.3 / 1596.2 & 12.75 d / 40.27 h & R04, R08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{The eight RadNet NaI(Tl) energy windows used in this study, with natural lines and possible fission or activation signals}]{The eight RadNet NaI(Tl) energy windows used in this study, with natural lines and possible fission or activation signals.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.093\textwidth}>{\raggedright\arraybackslash}p{0.131\textwidth}>{\raggedright\arraybackslash}p{0.345\textwidth}>{\raggedright\arraybackslash}p{0.364\textwidth}@{}}
+\toprule
+\textbf{Window} & \textbf{Range (keV)} & \textbf{Natural lines and background} & \textbf{Fission and activation products} \\
+\midrule
+R02 & 101--200 & Scattered low-energy photons & Backscatter and Compton continuum \\
+R03 & 201--400 & $^{214}\text{Pb}$ (295.2, 351.9 keV) & $^{131}\text{I}$ (364.5 keV), $^{132}\text{Te}$ (228.2 keV) \\
+R04 & 401--600 & Compton continuum of $^{214}\text{Bi}$ & $^{103}\text{Ru}$ (497.1 keV), $^{132}\text{I}$ (522.6 keV), $^{140}\text{Ba}$ (537.3 keV) \\
+R05 & 601--800 & $^{214}\text{Bi}$ (609.3 keV) & $^{137}\text{Cs}$ (661.7 keV), $^{134}\text{Cs}$ (604.7, 795.9 keV), $^{95}\text{Zr}$/$^{95}\text{Nb}$ \\
+R06 & 801--1000 & $^{208}\text{Tl}$ (861 keV), $^{228}\text{Ac}$ (911 keV) & $^{134}\text{Cs}$ (802.0 keV, minor) \\
+R07 & 1001--1400 & $^{214}\text{Bi}$ (1120.3, 1238.1, 1377.7 keV) & $^{60}\text{Co}$ (1173.2, 1332.5 keV), $^{134}\text{Cs}$ (1365.2 keV) \\
+R08 & 1401--1800 & $^{214}\text{Bi}$ (1764.5 keV), $^{40}\text{K}$ (1460.8 keV) & $^{140}\text{La}$ (1596.2 keV) \\
+R09 & 1801--2200 & Cosmic radiation, summing & None of the modelled nuclides \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Anomaly Detection Methods}
+Earlier work follows three directions. Statistical and meteorological methods range from counting limits \cite{Currie1968} and rules that ignore rain periods \cite{Burnett2010} to neural forecasts of the dose rate \cite{Breitkreutz2023}, Bayesian prediction of the local background \cite{Frankemolle2025} and fast transport models coupled to weather forecasts \cite{Ayoub2024a,Ayoub2024b}. They reduce the weather-related variance but do not use the spectrum. Spectral methods include deconvolution \cite{Meng2000}, comparison ratios of potassium, uranium and thorium windows \cite{Detwiler2015,Pfund2016} and non-negative matrix factorisation \cite{Bilton2019}. Machine learning on gamma spectra uses explainable tree ensembles \cite{Bandstra2023,Ke2017}, mode-based explanation \cite{Alamaniotis2024}, neural networks \cite{Abdelhakim2025}, self-attention \cite{Sun2024} and autoencoders for CZT spectra \cite{Karafasoulis2026}. Several groups train on simulated spectra and test the transfer to measured ones \cite{Fjeldsted2024,Buckton2025,Lalor2026,Lye2025}.
+
+Three questions remain open. Most spectral studies use static spectra and do not model how activity builds up on an air filter that is changed every few days. Supervised classifiers are seldom compared with a strong spectral method that needs no training on plumes, at the same false-alarm budget. Transfer between climates and robustness against gain changes have rarely been measured on several years of network data.
+
+\section{Methodology}
+\subsection{Study Design, Stations and Data}
+The nuclear part of the study covers decay chains, the detector response, the release scenarios and the physical rules. The environmental part covers data collection, filter and rain analysis, feature calculation, weather and spectral baselines and the transfer tests. All steps are Python programs in the group repository \cite{Barut2026} and run from one pipeline script. Figure 3 shows the workflow.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig1_flowchart.pdf}
+\caption[{Workflow of the study}]{Workflow of the study: data and quality control, feature calculation and plume simulation, training and calibration, and the tests on later years, other stations, 2011 and 2026.}
+\end{figure}
+
+Table 3 lists the stations and Table 4 the data sources. Every time series is split by date. Models and background statistics are fitted on 2017--2020, thresholds are chosen on 2021--2022 (74,199 valid hours, 8.46 station-years), and results are reported for 2023--2025 (106,628 hours, 12.16 station-years). The data of 2026 form a further test period that was not used for any fit or threshold.
+
+The project went through several versions, and results for 2023--2025 were seen during development. This period is therefore a held-out test in the sense that no model or threshold was fitted to it, but not a blind test. While preparing this report we also corrected program errors that affect the models (Section 5.2). The models were refitted on 2017--2020 and the thresholds chosen again on 2021--2022. Because the 2026 results of the earlier version were already known, the 2026 test is no longer strictly blind either.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Monitoring stations, airport weather stations and hours available from 2017 to 2025}]{Monitoring stations, airport weather stations and hours available from 2017 to 2025. Valid hours have all eight energy windows; synchronous hours also have weather data. The dry count rate is the mean over hours without rain in the preceding 24 hours.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.143\textwidth}>{\raggedright\arraybackslash}p{0.076\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}>{\raggedright\arraybackslash}p{0.084\textwidth}>{\centering\arraybackslash}p{0.093\textwidth}>{\centering\arraybackslash}p{0.093\textwidth}>{\centering\arraybackslash}p{0.084\textwidth}>{\centering\arraybackslash}p{0.084\textwidth}@{}}
+\toprule
+\textbf{Station} & \textbf{Airport} & \textbf{Climate} & \textbf{Role} & \textbf{Valid hours} & \textbf{Synchr. hours} & \textbf{Rain hours} & \textbf{Dry CPM} \\
+\midrule
+Birmingham, AL & KBHM & Humid subtropical & Primary & 67,065 & 64,468 & 4,104 & 3,885 \\
+Washington, DC & KDCA & Humid subtropical, northern edge & Primary & 67,886 & 64,865 & 4,575 & 2,032 \\
+San Diego, CA & KSAN & Coastal Mediterranean & Primary & 73,821 & 70,844 & 1,452 & 6,940 \\
+Dallas, TX & KDFW & Continental, convective & Primary & 61,870 & 61,865 & 2,718 & 2,918 \\
+Tampa, FL & KTPA & Subtropical, convective & Primary & 63,925 & 62,508 & 2,757 & 2,081 \\
+Phoenix, AZ & KPHX & Hot desert & Transfer & 66,129 & 63,317 & 684 & 6,200 \\
+Omaha, NE & KOMA & Cold continental & Transfer & 66,886 & 63,871 & 2,994 & 4,259 \\
+Honolulu, HI & PHNL & Tropical, trade winds & Transfer & 60,121 & 57,224 & 1,380 & 2,022 \\
+Anchorage, AK & PANC & Subarctic coastal & Transfer & 63,429 & 62,680 & 5,033 & 1,628 \\
+Baton Rouge, LA & KBTR & Humid Gulf coast & Transfer & 64,681 & 61,606 & 3,400 & 3,033 \\
+Burlington, VT & KBTV & Cold continental & Transfer & 50,766 & 47,761 & 4,559 & 3,188 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Data sources and their use in this project}]{Data sources and their use in this project.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.239\textwidth}>{\raggedright\arraybackslash}p{0.411\textwidth}>{\raggedright\arraybackslash}p{0.306\textwidth}@{}}
+\toprule
+\textbf{Source} & \textbf{Content} & \textbf{Use} \\
+\midrule
+EPA RadNet fixed monitors & Hourly gross count rate, dose rate and eight energy windows; eleven stations 2017--2025, ten stations in 2026 (71,953 valid hours), four stations in January--April 2011 & Real background, filter changes, rain response, 2011 check \cite{USEPA2021} \\
+NOAA NCEI Integrated Surface Database (ISD) & Hourly rain, pressure, temperature, dew point and humidity from the nearest airport, 2017--2025 and 2011 & Weather regression and weather features \cite{Smith2011} \\
+IEM airport data (ASOS) & Hourly weather for the ten stations active in 2026, from the Iowa Environmental Mesonet & Main weather input for 2026 \\
+NOAA GHCNh and Open-Meteo ERA5 & Station reports and hourly reanalysis for 2026; ERA5 also for the Akkuyu coast 2023--2026 & Comparison of weather sources; weather of the Akkuyu case study \cite{Hersbach2020} \\
+NNDC NuDat 3.0 (ENSDF) & Gamma energies and emission probabilities of 13 nuclides, half-lives of 14 & Decay kinetics and detector response \cite{NNDC2023} \\
+NIST XCOM, ICRP 74, FGR 12 & Attenuation coefficients in NaI and aluminium; dose conversion and air submersion coefficients & Detector response, dose coupling, 2011 estimate \cite{Berger1987,ICRP74,Eckerman1993} \\
+UNSCEAR reports and Fukushima studies & Released nuclides and air concentrations measured in the United States & Release scenarios and 2011 estimate \cite{UNSCEAR2000,UNSCEAR2014,Thakur2012} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Literature Search}
+Literature was searched in Scopus, Web of Science, IEEE Xplore and ScienceDirect, together with reports from UNSCEAR, ICRP, EPA and NOAA. Search terms combined radon progeny washout, rain-induced gamma dose rate, spectral anomaly detection, NaI(Tl) environmental spectrometry, fission-product deposition, wet scavenging and physics-informed machine learning. We kept studies with quantitative transport models, detector response data or multi-channel monitoring results and left out qualitative reviews and studies of indoor radon.
+
+\subsection{Decay of Radon Products and Build-up on the Filter}
+The deposited radon progeny ($^{218}\text{Po}$, $^{214}\text{Pb}$ and $^{214}\text{Bi}$ for $i = 1, 2, 3$) follow the Bateman equations \cite{Bateman1910,Cetnar2006}:
+
+\begin{equation}
+\frac{dN_{i}}{dt} = S_{i}(t) + \lambda_{i-1}N_{i-1}(t) - \lambda_{i}N_{i}(t), \qquad i = 1, 2, 3
+\end{equation}
+where $N_{i}(t)$ is the number of atoms of nuclide $i$ per unit area, $\lambda_{i} = \ln(2)/T_{1/2,i}$ its decay constant ($\lambda_{0}N_{0} = 0$) and $S_{i}(t)$ the deposition by rain. The deposition depends on the hourly rain rate $R(t)$ in mm/h:
+
+\begin{equation}
+S_{i}(t) = k_{i}\,R(t)^{\beta}
+\end{equation}
+where $k_{i}$ scales with the progeny concentration in the air and $\beta < 1$ describes the saturation of scavenging. The features use a fixed value $\beta = 0.65$; Section 4.1 compares it with fitted values. The filters of the monitors are changed every few days. We found the changes as sudden drops of the count rate; the median interval is 2.9 to 4.5 days depending on the station, and the mean drop 343 to 717 CPM. When a plume passes for $t_{\text{passage}}$ hours, activity builds up on the filter as
+
+\begin{equation}
+A_{\text{filter}}(i) = \sum_{u=0}^{\min(i,\, t_{\text{passage}}-1)} c_{\text{dep}}(u)\,e^{-\lambda(i - u)}
+\end{equation}
+where $c_{\text{dep}}(u)$ is the deposition in hour $u$. A filter change removes the activity collected so far.
+
+\subsection{Detector Response}
+The count rate $C_{k}(t)$ in energy window $k$ caused by the activity $A_{j}(t)$ (Bq) of the nuclides $j$ on the filter is
+
+\begin{equation}
+C_{k}(t) = 60\sum_{j} A_{j}(t)\sum_{m} I_{\gamma,jm}\,\varepsilon_{k}(E_{jm})
+\end{equation}
+where $I_{\gamma,jm}$ and $E_{jm}$ are the emission probability and energy of line $m$, and $\varepsilon_{k}(E)$ is the probability that a photon of energy $E$ is counted in window $k$, in the photopeak or in the Compton continuum. The factor 60 converts counts per second to CPM.
+
+A classifier could learn the peculiarities of one simulation instead of the physics \cite{Lalor2026}. We therefore wrote two response models with NIST cross sections \cite{Berger1987}. Family A, used for the plumes of the fit and validation periods, is analytic: solid angle, attenuation in the aluminium window, a single Compton scatter and a resolution of 6.8--8.8\% at 662 keV. Family B, used for the test plumes, follows single photons through the crystal with up to four Compton scatters, backscatter from the housing, 7.5--10.0\% resolution and random gain shifts (standard deviation 3\%). It is our own Python Monte Carlo program, not a general-purpose transport code such as MCNP or Geant4. The distance between filter and crystal, the size of the active area and the window thickness are not published by EPA; we drew them from assumed ranges.
+
+The decay constants of the 14 nuclides in the program agree with NuDat 3.0 within 0.30\% \cite{NNDC2023}. Table 5 compares both models with a hand calculation for $^{137}\text{Cs}$. The hand calculation uses the same solid angle and mean path length as family A, so it checks the arithmetic of family A but is not an independent test. Family B gives a lower efficiency and a smaller photopeak share because many photons cross only an edge of the crystal. Knoll \cite{Knoll2010} gives a photofraction near 49\% for this crystal size, between our two models. The true response of the RadNet detectors is unknown to us, so the difference between the families serves as a rough measure of this uncertainty (Figure 4).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Response of the $2'' \times 2''$ NaI(Tl) detector at 661.7 keV ($^{137}\text{Cs}$)}]{Response of the $2'' \times 2''$ NaI(Tl) detector at 661.7 keV ($^{137}\text{Cs}$): hand calculation, analytic model (family A) and Monte Carlo model (family B). Shares refer to all counts above 0 keV; the reference photofraction is from Knoll.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.429\textwidth}>{\centering\arraybackslash}p{0.177\textwidth}>{\centering\arraybackslash}p{0.159\textwidth}>{\centering\arraybackslash}p{0.168\textwidth}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Hand calculation} & \textbf{Family A} & \textbf{Family B} \\
+\midrule
+Solid angle $\Omega / 4\pi$ (source 1.5 cm from the crystal, 2.0 cm radius) & 0.2597 & same & sampled \\
+Transmission of the 0.8 mm aluminium window & 0.9840 & same & sampled \\
+Interaction probability in NaI ($\mu = 0.2617\;\text{cm}^{-1}$) & 0.6638 & same & traced \\
+Total efficiency (\%) & 16.96 & 16.96 & 9.16 \\
+Share of counts in the photopeak window R05 (\%) & 49 (reference) & 53.5 & 34.4 \\
+Share of counts below 600 keV (\%) & 51 (reference) & 46.5 & 65.6 \\
+Photopeak efficiency & 0.0831 & 0.0907 & 0.0315 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.91\textwidth]{figures/fig3_detector_templates.pdf}
+\caption[{Share of counts per energy window}]{Share of counts per energy window: (a) $^{131}\text{I}$, $^{137}\text{Cs}$ and $^{60}\text{Co}$ for family A (fit and validation) and family B (test, with the spread caused by geometry); (b) nuclide mixtures compared with the measured spectrum of rain-induced radon progeny.}
+\end{figure}
+
+\subsection{Weather Data and Features}
+RadNet samples and airport weather reports are aligned to full hours in UTC. Weather reports are assigned to the nearest full hour, so a report can be up to about 45 minutes later than the radiation sample it is paired with. Missing weather values are not filled: a feature that needs them is marked as missing, and the tree model handles missing inputs.
+
+Fifty-nine features are computed from present and past values only, in four cumulative tiers. Tier 1 (12 features) uses the gross count rate and dose rate: deviations from the 24-hour and 168-hour means, from the 2017--2020 dry mean, and short-term differences. Tier 1b (29) adds weather to Tier 1. Tier 2 (30) adds the shares $S_{k} = C_{k}/G$ of the energy windows and their ratios. Tier 3 (48) combines Tier 2 with weather: rain sums over 1 to 24 hours, hours since rain, pressure and its changes, temperature, dew point and humidity. Tier 4 (59) adds eleven physical features: the residuals after radon stripping, the agreement of dose and spectrum using ICRP 74 coefficients \cite{ICRP74}, and the deviation from the Bateman model of rain deposition. The most important ratios are
+
+\begin{equation}
+s_{\text{high}} = \frac{\text{R07} + \text{R08}}{G}, \qquad R_{5/7} = \frac{\text{R05}}{\text{R07} + 10^{-4}}, \qquad R_{3/7} = \frac{\text{R03}}{\text{R07} + 10^{-4}}
+\end{equation}
+where $G(t) = \sum_{k=2}^{9} C_{k}(t)$ is the gross count rate in CPM. The two ratios compare the windows of $^{137}\text{Cs}$ and $^{131}\text{I}$ with a window dominated by $^{214}\text{Bi}$.
+
+\subsection{Release Scenarios and Checks of the Simulation}
+The benchmark contains 450 synthetic plumes: 250 in 2017--2022 with the response of family A and 200 in 2023--2025 with family B. Five nuclide compositions occur equally often: pure $^{131}\text{I}$, pure $^{137}\text{Cs}$, pure $^{60}\text{Co}$, a reactor mixture ($^{137}\text{Cs}$, $^{134}\text{Cs}$, $^{131}\text{I}$, $^{132}\text{Te}$/$^{132}\text{I}$) and a mixture of fission and activation products. For the evaluation the test plumes are grouped into four scenarios. S2 contains all releases during rain, the hardest case in practice. The dry plumes are divided into S3, weak releases with a peak below $2.5\sigma$ of the background; S4, stronger mixtures; and S1, stronger single nuclides.
+
+Simulated plumes can contain artefacts that make detection easier than in reality. In a first version plumes always ended at a filter change, had no counting noise, and used the same dose factors as a feature of the model. These artefacts were removed; Table 6 lists the checks. The size of the plumes is an assumption and not derived from a dispersion model: the peak lies between 252 and 2,497 CPM in the fit and validation periods and reaches at most 1,197 CPM in the test period, so the test plumes are weaker (median peak 2.5$\sigma$ against 4.4$\sigma$). Detection rates describe plumes of this size and must not be read as detection probabilities for a real accident.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{The catalog of synthetic plumes and the checks for artefacts that a classifier could exploit}]{The catalog of synthetic plumes and the checks for artefacts that a classifier could exploit.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.325\textwidth}>{\raggedright\arraybackslash}p{0.258\textwidth}>{\raggedright\arraybackslash}p{0.372\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} & \textbf{Meaning} \\
+\midrule
+Plumes in the fit, validation and test periods & 158 / 92 / 200 & Each plume belongs to one period; at least 48 h lie between plumes at the same station \\
+Passage and total duration (h) & 3--28; 8--163 & Passage of the cloud; total time with activity on the filter \\
+Test plumes interrupted by a filter change & 77 of 200 & Activity on the old filter is lost; later deposition continues on the new one \\
+Test plumes weaker than one standard deviation of the background & 18, mean 0.75$\sigma$ & Not visible in the gross count rate \\
+Classifier that sees only filter age and hour of day & AUC 0.626 (first version), 0.533 (final) & 0.5 means that plume timing carries no hint \\
+Added counting noise relative to the measured channel noise & 0.94--1.02 & The noise model was set to the measured values, so agreement is expected \\
+Tier 4 detection with and without the dose residual (\%) & 92.7 / 93.6 & The model does not depend on a shortcut between counts and dose \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two-Stage Detector and Evaluation}
+The physical path of the detector is fitted without plumes; only its thresholds use the plumes of 2021--2022. Stage 1 removes the weather and radon signal; Stage 2 tests what remains. We compare two forms of Stage 1. Baseline B3b is a weather regression with smooth functions of the weather variables,
+
+\begin{equation}
+\hat{Y}_{\text{weather}}(t) = \sum_{m} f_{m}\left(x_{m}(t)\right)
+\end{equation}
+where $f_{m}$ are B-spline functions fitted per station on clean data of 2017--2020 and $x_{m}$ are the rain sums, hours since rain, pressure, temperature and hour of day. Baseline B4c, which we call spectral radon projection (SRP), uses the spectrum instead. Rain adds counts with a stable spectral shape $\mathbf{s}_{\text{Rn}}$, measured per station in rain hours of 2017--2020 (5,494 hours in total; R07 and R08 together hold 5.6\% of the added counts). The method subtracts this shape from the excess $\Delta\mathbf{C}(t)$ over the mean of the last 168 hours:
+
+\begin{equation}
+\begin{aligned} \hat{\alpha}_{\text{Rn}}(t) &= \max\left(0,\, \frac{\Delta \mathbf{C}(t)\cdot\mathbf{s}_{\text{Rn}}}{\|\mathbf{s}_{\text{Rn}}\|_{2}^{2}}\right), \\ Z_{\text{strip},k}(t) &= \frac{\Delta C_{k}(t) - \frac{s_{\text{Rn},k}}{s_{\text{Rn},7}+s_{\text{Rn},8}}\left[\Delta C_{7}(t)+\Delta C_{8}(t)\right]}{\sigma_{k}(t) + 1} \end{aligned}
+\end{equation}
+where $\sigma_{k}(t)$ is the standard deviation of window $k$ over the last 168 hours. The B4c score is the mean of two terms, each averaged over six hours: the size of the residual after subtracting $\hat{\alpha}_{\text{Rn}}\mathbf{s}_{\text{Rn}}$, and the largest positive $Z_{\text{strip},k}$ of R03, R05 and R07. For R07 ($^{60}\text{Co}$) the windows R02 and R03 are used as reference instead of R07 and R08. Stage 2 contains three rules (Table 7). The first uses the apparent decay rate after the end of rain at $t_{\text{end}}$,
+
+\begin{equation}
+\lambda_{\text{obs}}(t) = -\frac{1}{t - t_{\text{end}}}\ln\left(\frac{\Delta Y(t)}{\Delta Y(t_{\text{end}})}\right)
+\end{equation}
+where $\Delta Y(t)$ is the excess of the gross count rate. The second is the window ratio $Z_{\text{strip},k}$ itself. The third is a one-sided cumulative sum \cite{Montgomery2019} that collects small lasting deviations of the Stage 1 score $Z$:
+
+\begin{equation}
+S_{H}(t) = \max\left[0,\; S_{H}(t - 1) + Z(t) - k\right]
+\end{equation}
+where the allowance $k$ and the limit $h$ are chosen on 2021--2022 and $S_{H}$ is set to zero at each detected filter change.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Physical rules of Stage 2}]{Physical rules of Stage 2: what each rule measures and what it expects from radon progeny and from long-lived nuclides.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.186\textwidth}>{\raggedright\arraybackslash}p{0.392\textwidth}>{\raggedright\arraybackslash}p{0.168\textwidth}>{\raggedright\arraybackslash}p{0.186\textwidth}@{}}
+\toprule
+\textbf{Rule} & \textbf{Quantity} & \textbf{Radon progeny} & \textbf{Long-lived nuclides} \\
+\midrule
+Post-rain decay & Excess count rate in the hours after rain, compared with the expected decay & Excess decays within a few hours & Excess stays \\
+Window ratio (1 h or 6 h mean) & Excess in R03, R05 and R07 after subtracting the radon share given by the reference windows & Close to zero & Clearly positive \\
+Cumulative sum (CUSUM) & Sum of the Stage 1 score above an allowance $k$, reset at filter changes & Returns to zero & Grows until it crosses the limit $h$ \\
+Combined rules & Fixed weighted sum of the B4c score (0.50), window ratio (0.30), CUSUM (0.12) and post-rain persistence (0.08) & Below the threshold & Above the threshold \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The supervised path is a gradient-boosted tree classifier (LightGBM, 150 trees, depth 6, learning rate 0.05) \cite{Ke2017} that separates normal background, radon washout and fission products. It is trained once per tier and random seed on 2017--2020 with the synthetic plumes of that period. The seeds change only the random choice of 80\% of the features per tree, so the spread over 20 seeds shows the solver's randomness and not the uncertainty of the data.
+
+An alarm episode starts when the score reaches the threshold and ends when it falls below it. False alarms are episodes on the unmodified measurements. A plume counts as detected if the score with the plume reaches the threshold in at least one hour in which the score without the plume does not; alarms that would have occurred anyway do not count. Thresholds are set on 2021--2022 in one of two ways. With a detection target we take the threshold with the fewest false alarms among those that detect 90\% or 95\% of the validation plumes. With a false-alarm budget we take the threshold with the highest detection of validation plumes among those that give at most 5 or 10 false alarms per station-year on validation data. We prefer the budget, because it limits the false alarms on real background directly.
+
+\section{Results and Discussion}
+\subsection{Decay of the Count Rate after Rain}
+The decay rate after rain was fitted to 2,438 storms of 2017--2020 at all eleven stations. A storm was used if at least 0.1 mm/h of rain was followed by four dry hours without a filter change and if the count rate had risen by at least 15 CPM (8 CPM at stations with small rises). Table 8 and Figure 5a show the results.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Decay of the excess count rate in the three hours after rain, 2017--2020, and exponent $\beta$ of the rain rate}]{Decay of the excess count rate in the three hours after rain, 2017--2020, and exponent $\beta$ of the rain rate. The fit limits $\lambda_{\text{obs}}$ to 3.0 h$^{-1}$ and $\beta$ to 0.20--1.20. The last column gives the correlation between the Bateman model and the measured excess for the fitted $\beta$ and for $\beta = 0.65$.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.173\textwidth}>{\centering\arraybackslash}p{0.087\textwidth}>{\centering\arraybackslash}p{0.121\textwidth}>{\centering\arraybackslash}p{0.130\textwidth}>{\centering\arraybackslash}p{0.121\textwidth}>{\centering\arraybackslash}p{0.095\textwidth}>{\centering\arraybackslash}p{0.138\textwidth}@{}}
+\toprule
+\textbf{Station} & \textbf{Storms} & \textbf{Median $\lambda_{\text{obs}}$ (h$^{-1}$)} & \textbf{Quartiles (h$^{-1}$)} & \textbf{Decreasing excess (\%)} & \textbf{Fitted $\beta$} & \textbf{Correlation} \\
+\midrule
+San Diego, CA & 28 & 2.54 & 0.91--3.00 & 92.9 & 0.20 & 0.15 / 0.11 \\
+Birmingham, AL & 270 & 1.15 & 0.47--2.99 & 93.0 & 0.25 & 0.50 / 0.43 \\
+Dallas, TX & 198 & 0.74 & 0.29--1.77 & 83.8 & 0.25 & 0.52 / 0.44 \\
+Washington, DC & 307 & 0.60 & 0.29--1.39 & 87.6 & 0.45 & 0.55 / 0.53 \\
+Tampa, FL & 204 & 1.03 & 0.32--3.00 & 80.9 & 0.20 & 0.33 / 0.28 \\
+Anchorage, AK & 321 & 0.53 & 0.15--1.18 & 75.7 & 0.30 & 0.28 / 0.26 \\
+Phoenix, AZ & 23 & 1.53 & 0.73--2.73 & 91.3 & 0.50 & 0.22 / 0.22 \\
+Honolulu, HI & 128 & 0.77 & 0.15--1.54 & 75.8 & 0.45 & 0.35 / 0.33 \\
+Baton Rouge, LA & 218 & 1.12 & 0.39--3.00 & 85.3 & 0.25 & 0.43 / 0.36 \\
+Omaha, NE & 250 & 0.65 & 0.35--1.36 & 88.4 & 0.40 & 0.64 / 0.60 \\
+Burlington, VT & 491 & 0.74 & 0.41--1.41 & 92.7 & 0.50 & 0.62 / 0.61 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The excess falls after most storms: the share of storms with a decreasing excess is between 75.7\% and 93.0\%. The median decay rate lies between 0.53 h$^{-1}$ (Anchorage) and 2.54 h$^{-1}$ (San Diego). Pure decay of $^{214}\text{Pb}$ and $^{214}\text{Bi}$ gives 1.01 h$^{-1}$ two hours after the rain, so the medians have the expected order of magnitude. The spread between storms is large, however. The upper quartile lies at the limit of the fit or just below it at four stations, and only 14--26\% of the storms fall in the range 0.8--1.6 h$^{-1}$. Drizzle after the main rain, wet soil and changes of air mass disturb the decay curve. The decay rate of a single storm is therefore a weak test, which agrees with the results in Section 4.3.
+
+The fitted exponent $\beta$ is between 0.20 and 0.50 and thus below the value 0.65 used in the features. The correlation improves at every station, but by 0.08 at most, and at San Diego and Tampa $\beta$ lies at the lower end of the search range. Strong rain adds less activity per millimetre than the model assumes. We kept 0.65 in the features because the fit was made after the models were defined.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig11_nuclear_rules_and_decay.pdf}
+\caption[{Decay after rain and physical rules}]{Decay after rain and physical rules: (a) median and quartiles of the decay rate after rain, compared with the Bateman value; (b) detection of the physical rules in the scenarios S1--S4 at 10 false alarms per station-year on validation data.}
+\end{figure}
+
+\subsection{Baselines and Tree Models}
+Table 9 compares the tree models with simple threshold rules at the 95\% validation target, and Table 10 compares detectors fitted without synthetic plumes with supervised models. Figure 6 shows the operating curves on the test years and Figure 7 the effect of the feature groups.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Tree models at the 95\% validation target (mean and standard deviation over 20 seeds) and simple rules with fixed limits on the test years}]{Tree models at the 95\% validation target (mean and standard deviation over 20 seeds) and simple rules with fixed limits on the test years. The first catalog is the version with artefacts (Section 3.6), the final catalog is used everywhere else. The last three columns give the detection of nuclides that were not in the training data (3 seeds).}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.177\textwidth}>{\centering\arraybackslash}p{0.110\textwidth}>{\centering\arraybackslash}p{0.126\textwidth}>{\centering\arraybackslash}p{0.110\textwidth}>{\centering\arraybackslash}p{0.126\textwidth}>{\centering\arraybackslash}p{0.059\textwidth}>{\centering\arraybackslash}p{0.084\textwidth}>{\centering\arraybackslash}p{0.051\textwidth}@{}}
+\toprule
+\textbf{Detector} & \textbf{First catalog, detection (\%)} & \textbf{First catalog, FA/yr} & \textbf{Detection (\%)} & \textbf{FA/yr} & \textbf{$^{103}\text{Ru}$ (\%)} & \textbf{$^{95}\text{Zr}$/$^{95}\text{Nb}$ (\%)} & \textbf{$^{131}\text{I}$ (\%)} \\
+\midrule
+Rolling 7-day $3\sigma$ rule & -- & -- & 48.0 & 82.6 & -- & -- & -- \\
+Fixed dry-weather $3\sigma$ rule & -- & -- & 55.5 & 56.3 & -- & -- & -- \\
+Tier 1, gross (12 features) & 91.5 $\pm$ 0.6 & 113.9 $\pm$ 13.0 & 89.7 $\pm$ 0.7 & 232.9 $\pm$ 14.7 & -- & -- & -- \\
+Tier 1b, gross and weather (29) & 92.7 $\pm$ 1.1 & 81.4 $\pm$ 13.0 & 84.1 $\pm$ 1.7 & 60.2 $\pm$ 10.6 & -- & -- & -- \\
+Tier 2, spectrum (30) & 92.8 $\pm$ 0.9 & 55.3 $\pm$ 17.0 & 91.8 $\pm$ 1.6 & 6.8 $\pm$ 4.0 & 1.5 & 97.8 & 0.0 \\
+Tier 3, spectrum and weather (48) & 92.4 $\pm$ 1.2 & 52.8 $\pm$ 16.2 & 91.5 $\pm$ 1.4 & 13.0 $\pm$ 4.1 & 2.3 & 98.5 & 0.0 \\
+Tier 4, physical features added (59) & 94.0 $\pm$ 1.0 & 8.1 $\pm$ 2.6 & 92.7 $\pm$ 1.6 & 4.6 $\pm$ 1.8 & 47.0 & 98.3 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Detection (\%) and false alarms per station-year on the test years for thresholds chosen on 2021--2022}]{Detection (\%) and false alarms per station-year on the test years for thresholds chosen on 2021--2022: at 90\% and 95\% detection of the validation plumes, and at 10 false alarms per station-year. The second column tells whether synthetic plumes were used for fitting. B2a cannot reach 95\% on validation data; its highest detection is used.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.328\textwidth}>{\centering\arraybackslash}p{0.109\textwidth}>{\centering\arraybackslash}p{0.155\textwidth}>{\centering\arraybackslash}p{0.155\textwidth}>{\centering\arraybackslash}p{0.164\textwidth}@{}}
+\toprule
+\textbf{Detector} & \textbf{Plumes in fit} & \textbf{90\% target} & \textbf{95\% target} & \textbf{10 FA/yr budget} \\
+\midrule
+B1a, rolling 168 h score & No & 80.0 / 187.3 & 88.5 / 245.7 & 6.0 / 11.2 \\
+B2a, dry score, silent for 6 h after rain & No & 82.0 / 115.7 & 82.0 / 115.7 & 20.0 / 5.34 \\
+B3b, weather regression & No & 70.0 / 54.8 & 87.0 / 130.7 & 20.5 / 7.32 \\
+B4b, radon projection & No & 79.5 / 61.2 & 89.0 / 86.9 & 32.5 / 13.2 \\
+B4c, radon projection with channel scores & No & 65.0 / 0.66 & 75.0 / 1.15 & 94.5 / 9.45 \\
+B5b, matrix factorisation of the background & No & 84.5 / 150.4 & 83.0 / 276.8 & 57.5 / 104.2 \\
+B6c, one-class support vector machine & No & 77.0 / 12.8 & 86.5 / 28.4 & 70.0 / 8.14 \\
+B7a, logistic regression & Yes & 51.0 / 22.8 & 66.5 / 19.7 & 66.5 / 19.7 \\
+Tier 4 (seed 42) & Yes & 94.5 / 6.82 & 94.5 / 6.82 & 94.5 / 6.82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig4_baseline_comparison.pdf}
+\caption[{Operating curves on the test years}]{Operating curves on the test years: (a) detectors that use the spectrum and tree models; (b) simple rules on the gross count rate for limits between 2 and 5$\sigma$.}
+\end{figure}
+
+Rules based on the count rate do not solve the problem. The usual 7-day rule misses about half of the plumes and gives more than eighty false alarms per station-year. Silence after rain (B2a) or a weather regression (B3b) removes many false alarms, but at a budget of ten false alarms per year both detect only a fifth of the plumes, because the remaining variation of the count rate is larger than most plumes.
+
+The spectrum makes the difference. The radon projection B4c needs only clean background data for fitting, and at the budget of ten false alarms its result is close to that of Tier 4. At the detection targets it does worse: it finds 96\% of the validation plumes but only 75\% of the smaller test plumes. A detection target accepts no more false alarms than the validation plumes require and leaves no margin for weaker plumes. The budget rule leaves such a margin.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig5_ml_ablation_importance.pdf}
+\caption[{Effect of the feature groups}]{Effect of the feature groups: (a) detection and false alarms of the feature tiers at the 90\% validation target; (b) the twelve features with the largest gain in Tier 4.}
+\end{figure}
+
+Among the tree models Tier 4 has the best combination of detection and false alarms. Weather features without the spectrum (Tier 1b) are not enough. Adding weather to the spectrum (Tier 3 against Tier 2) does not help either: the detection stays about the same and the false alarms rise. The columns for the first catalog show how much such results depend on the simulation: without the artefacts the false alarms of Tier 1 double and those of Tier 2 fall to a fraction. The improvement in Tier 4 comes mainly from the features after radon stripping. Adding only these to Tier 3 lowers the false alarms from 20.2 to 6.17 per station-year at similar detection (seed 42). The features with the largest gain are the hours since rain (24\% of the total) and the local residual after radon stripping (23\%).
+
+Two weaknesses of the tree models remain. First, the false-alarm rate is not stable. For Tier 2 the standard deviation over the seeds is more than half of the mean, and 90\% (Tier 2) and 96\% (Tier 3) of the false alarms at the budget of ten come from one station, Tampa, where the detector response changed in 2023 (Section 4.5). Second, the models recognise mainly what they have seen. Without $^{131}\text{I}$ in the training data none of the three models detects a plume of pure $^{131}\text{I}$ at the 95\% target (0.0\%), because an excess in R03 then looks like $^{214}\text{Pb}$. Without $^{60}\text{Co}$ the detection of $^{60}\text{Co}$ falls to 35--48\%. $^{103}\text{Ru}$ is found only by Tier 4, and $^{140}\text{Ba}$/$^{140}\text{La}$ almost never, since the line of $^{140}\text{La}$ lies in the radon window R08. $^{95}\text{Zr}$/$^{95}\text{Nb}$ is detected well because it shares the window R05 with $^{137}\text{Cs}$.
+
+\subsection{Physical Rules of Stage 2}
+The rules of Stage 2 were calibrated on 2021--2022 and applied to 2023--2025. They contain no fit to plumes. Table 11 gives the results, and Figure 5b shows the scenarios separately.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Physical rules on the test years}]{Physical rules on the test years: detection (\%) and false alarms per station-year for thresholds from 2021--2022. The last three columns refer to the budget of 10 false alarms per station-year; S2 are plumes during rain.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.248\textwidth}>{\centering\arraybackslash}p{0.151\textwidth}>{\centering\arraybackslash}p{0.151\textwidth}>{\centering\arraybackslash}p{0.106\textwidth}>{\centering\arraybackslash}p{0.115\textwidth}>{\centering\arraybackslash}p{0.115\textwidth}@{}}
+\toprule
+\textbf{Rule} & \textbf{95\% target} & \textbf{10 FA/yr budget} & \textbf{Within 12 h (\%)} & \textbf{Median delay (h)} & \textbf{S2 detection (\%)} \\
+\midrule
+Post-rain decay & 39.0 / 45.6 & 24.0 / 7.73 & 12.0 & 12.5 & 48.0 \\
+Post-rain decay and dry excess & 88.5 / 117.5 & 29.5 / 4.60 & 10.0 & 16.0 & 39.0 \\
+Window ratio, 1 h & 82.5 / 2.30 & 90.5 / 6.66 & 85.0 & 5.0 & 90.0 \\
+Window ratio, 6 h mean & 75.0 / 0.74 & 89.0 / 3.21 & 77.5 & 8.0 & 89.0 \\
+Cumulative sum & 81.5 / 0.99 & 93.0 / 6.33 & 73.5 & 9.0 & 97.0 \\
+Stages 1 and 2 combined & 80.5 / 0.90 & 95.5 / 12.2 & 88.0 & 7.0 & 97.0 \\
+Stage 1 alone (B4c) & 75.0 / 1.15 & 94.5 / 9.45 & 87.5 & 7.0 & 95.0 \\
+Tier 4 (seed 42) & 94.5 / 6.82 & 94.5 / 6.82 & 87.5 & 5.0 & 96.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The window ratio is the strongest single rule. Averaged over six hours it gives the fewest false alarms, and the 1-hour version reacts fastest. The cumulative sum finds slightly more plumes, especially during rain, but needs more time because it has to collect the excess first. The decay rule works only in the hours after rain. Even there it finds just 48.0\% of the plumes at the budget, which fits the large spread of the decay rates in Section 4.1.
+
+The combined score of Stages 1 and 2 detects 95.5\% of the test plumes at 12.2 false alarms per station-year. The budget of ten is thus exceeded on the test years. The gain over Stage 1 alone is small: one point in detection at two to three more false alarms. The weights of the combined score were set by hand and not optimised. All dry plumes above $2.5\sigma$ (S1 and S4) are found, and 97.0\% of the plumes during rain. Weak plumes (S3) remain the hardest group with 87.8\%. Tier 4 reaches a similar detection with fewer false alarms, but only for nuclides in its training data (Section 4.8).
+
+\subsection{Calibration, False-Alarm Budgets and Uncertainty}
+The scores of a tree model are not probabilities. We calibrated them on 2021--2022, using one year to calibrate the other. For Tier 4, isotonic calibration changes the hourly log-loss from 0.078 to 0.023 and the Brier score from 0.0177 to 0.0041 (Figure 8a). The order of the hours stays almost the same, so calibration helps to read the score but does not improve detection.
+
+Every method detects fewer test plumes than validation plumes at the same threshold (Figure 8b). At the 90\% target the loss is 5.5 points for Tier 4 and 27.4 points for the radon projection. The test plumes are weaker and were computed with the other detector model (Section 3.6).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig6_calibration_val_test_gap.pdf}
+\caption[{Calibration and validation gap of the tree models}]{Calibration and validation gap of the tree models: (a) errors of the probabilities on validation data before and after calibration; (b) detection on validation and test plumes at the 90\% validation target.}
+\end{figure}
+
+Table 12 compares pairs of detectors. The comparison named in the analysis plan is Tier 4 against B4c at the 90\% target. Tier 4 finds 29.5 points more plumes but gives 6.2 more false alarms per station-year. With equal false-alarm budgets no difference between the two can be shown. Compared with Tier 3, Tier 4 gives fewer false alarms at similar detection.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Paired differences between detectors on the test years with 95\% intervals from 10,000 bootstrap samples of plumes and station-months}]{Paired differences between detectors on the test years with 95\% intervals from 10,000 bootstrap samples of plumes and station-months. Thresholds are fixed; the first row is the comparison named in the analysis plan.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.186\textwidth}>{\raggedright\arraybackslash}p{0.151\textwidth}>{\centering\arraybackslash}p{0.124\textwidth}>{\centering\arraybackslash}p{0.151\textwidth}>{\centering\arraybackslash}p{0.098\textwidth}>{\centering\arraybackslash}p{0.177\textwidth}@{}}
+\toprule
+\textbf{Comparison} & \textbf{Operating point} & \textbf{Detection (points)} & \textbf{95\% interval} & \textbf{FA/yr} & \textbf{95\% interval} \\
+\midrule
+Tier 4 minus B4c & 90\% target & +29.5 & [+23.5, +35.5] & +6.2 & [+3.3, +9.7] \\
+Tier 4 minus Tier 3 & 90\% target & +2.0 & [+0.0, +4.5] & $-$13.4 & [$-$21.6, $-$5.7] \\
+Tier 4 minus Tier 3 & 95\% target & +2.0 & [+0.0, +4.0] & $-$13.4 & [$-$21.7, $-$5.8] \\
+Tier 4 minus B4c & 95\% target & +19.5 & [+14.0, +25.0] & +5.7 & [+3.1, +8.7] \\
+Tier 4 minus Tier 2 & 95\% target & +5.0 & [+2.0, +8.0] & +1.9 & [$-$1.2, +5.5] \\
+Tier 4 minus B4c & 5 FA/yr budget & +0.0 & [$-$3.5, +3.5] & $-$2.6 & [$-$5.6, +0.2] \\
+Tier 4 minus B4c & 10 FA/yr budget & +0.0 & [$-$3.5, +3.5] & $-$2.6 & [$-$5.6, +0.2] \\
+Tier 4 minus Tier 3 & 5 FA/yr budget & +2.0 & [+0.0, +4.0] & $-$13.4 & [$-$21.3, $-$5.9] \\
+Tier 4 minus Tier 3 & 10 FA/yr budget & +2.0 & [+0.0, +4.0] & $-$13.4 & [$-$21.6, $-$5.9] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the November draft, training labels only for the hours in which the plume passes seemed to remove nearly all false alarms. The new catalog does not confirm this. We took the lowest threshold that stays within five false alarms per station-year on validation data. This uses the budget in full, unlike the rule in Section 3.7. Labels for all hours with activity on the filter (5,177 hours) give 21.2 false alarms per station-year and 98.5\% detection. Labels for the passage only (1,599 hours) give 25.0 and 99.0\%. Both exceed the budget several times on the test years, so a budget chosen on two years of data is no guarantee.
+
+With this threshold Tier 4 reacts fast. It finds 80.5\% of the plumes within six hours and 95.0\% within twelve (Figure 9a).
+
+We also repeated the evaluation with ten other plume catalogs and three seeds. For Tier 4 the catalog causes 78.5\% of the variance of the detection rate and 23.3\% of the variance of the false alarms (Figure 9b). These catalogs contain nuclides that are withheld from training and somewhat smaller peaks, so they are harder than the main catalog: Tier 4 finds 77.8\% to 86.8\% of the plumes at the 95\% target. The standard deviations over seeds in Table 9 therefore understate the real uncertainty.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig7_uncertainty_deadlines.pdf}
+\caption[{Detection time and uncertainty}]{Detection time and uncertainty: (a) share of test plumes detected within a given time at 5 false alarms per station-year on validation data; (b) share of the variance that comes from the plume catalog and from the random seed of the model.}
+\end{figure}
+
+\subsection{Transfer to Other Stations and the Tampa Detector}
+Each model was trained without the station, or without the whole climate group, on which it was tested. Two variants are compared: features as trained, and features expressed as deviations from the mean and spread of the last 168 hours at the new station. The second variant needs one week of data from the new station but no labels and no new training. Figure 10 and Table 13 show the results.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig8_loso_generalization.pdf}
+\caption[{Transfer to stations that were left out of training}]{Transfer to stations that were left out of training: (a) detection and (b) false alarms per station-year for the eleven stations; (c) false alarms after calibration with 0 to 12 months of local background data from before 2023.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Transfer to climates that were left out of training}]{Transfer to climates that were left out of training: detection (\%) and false alarms per station-year on 2023--2025. Thresholds are set for 90\% detection on the validation data of the training stations.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.151\textwidth}>{\raggedright\arraybackslash}p{0.186\textwidth}>{\centering\arraybackslash}p{0.124\textwidth}>{\centering\arraybackslash}p{0.142\textwidth}>{\centering\arraybackslash}p{0.142\textwidth}>{\centering\arraybackslash}p{0.142\textwidth}@{}}
+\toprule
+\textbf{Climate left out} & \textbf{Stations} & \textbf{B4c} & \textbf{Tier 3, 168 h normalised} & \textbf{Tier 4, as trained} & \textbf{Tier 4, 168 h normalised} \\
+\midrule
+Humid subtropical & Birmingham & 77.5 / 0.00 & 95.0 / 0.00 & 95.0 / 0.00 & 97.5 / 0.00 \\
+Mid-Atlantic & Washington & 65.0 / 0.00 & 95.0 / 0.00 & 90.0 / 0.00 & 100.0 / 0.00 \\
+Mediterranean coast & San Diego & 65.0 / 1.40 & 75.0 / 0.00 & 62.5 / 0.00 & 82.5 / 0.00 \\
+Southern plains & Dallas & 52.5 / 0.00 & 95.0 / 0.00 & 72.5 / 0.00 & 95.0 / 0.00 \\
+Gulf coast & Tampa, Baton Rouge & 62.5 / 1.12 & 88.8 / 1.35 & 80.0 / 0.90 & 93.8 / 5.84 \\
+Hot desert & Phoenix & 70.0 / 0.00 & 80.0 / 0.00 & 80.0 / 0.00 & 97.5 / 0.00 \\
+Cold continental & Omaha, Burlington & 56.2 / 0.00 & 85.0 / 0.00 & 82.5 / 0.00 & 96.2 / 0.24 \\
+Tropical island & Honolulu & 97.2 / 2.19 & 72.2 / 0.00 & 91.7 / 911.3 & 100.0 / 3.66 \\
+Subarctic & Anchorage & 85.0 / 0.79 & 100.0 / 5.50 & 100.0 / 1.57 & 97.5 / 0.79 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without adaptation the result depends on how similar the new detector is to those in the training data. At Honolulu, Tier 4 gives about 910 false alarms per station-year, at the other ten stations fewer than two. With features relative to the last 168 hours the highest rate is 7.6, at Tampa, and 8 of the eleven stations have no false alarm in three years. Over all stations 95\% of the plumes are found instead of 80\%.
+
+A fixed calibration is less reliable (Figure 10c). With the mean and spread of the year 2022 and a threshold from the same year the false alarms at Tampa almost disappear, but at San Diego they rise to 39 per station-year. Values from one past year do not follow later changes of the detector, while the moving window of 168 hours does.
+
+Tampa is the hardest case. Between 2017--2020 and 2023 its mean count rate fell from 2,267 to 1,436 CPM and the share of R02 from 45\% to 29\% (Figure 11). The fall came in two steps, in late September and late December 2022, each within a few days. About 73\% of the lost counts are missing in R02, the lowest window. In 2025 both values returned to the old level. A change of the natural background would not have this form, but a change of the gain or of the lower energy threshold would. EPA publishes no maintenance records, so we cannot confirm the cause.
+
+If only the other four main stations are used for training, Tier 3 gives 306 false alarms per station-year at Tampa and Tier 4 33. We then rescaled only the channel shares, with their mean and spread at Tampa in 2017--2020. The rates fell to 10 and 12, and detection changed by 2.5 points at most. The false alarms are thus caused by the level of the channel shares, which differs from detector to detector, and not by events in the air. With all ten other stations in the training data Tier 4 gives no false alarm at Tampa, but it finds only 72\% of the plumes there. A new station needs its own background data before such a model can be used.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig9_tampa_step_change.pdf}
+\caption[{Change of the detector response at Tampa}]{Change of the detector response at Tampa: (a) yearly mean count rate relative to 2017--2020; (b) channel shares of Tampa and of the other stations in 2023--2025; (c) categories of the false alarms of the model trained without Tampa.}
+\end{figure}
+
+\subsection{Fukushima 2011 and Review of False Alarms}
+In March 2011 the highest concentration of particulate $^{131}\text{I}$ from Fukushima in the United States was 31 mBq/m$^{3}$ \cite{Masson2011,Stohl2012,Thakur2012}. With the coefficient of FGR 12 \cite{Eckerman1993} the dose rate from the passing cloud was 2.03 pSv/h, more than ten thousand times below natural background. The activity collected on the filter is easier to see. We assumed an air flow of 60 m$^{3}$/h, since EPA does not publish the value. With our detector models a full day at this concentration gives 116--515 CPM in R03. At Honolulu the counting noise of one hour in R03 is 3.4 CPM and the natural spread in dry weather 33 CPM (Figure 12a). A concentration of about 11 mBq/m$^{3}$ during a whole day would thus be needed for a clear signal.
+
+The tree models, fitted on 2017--2020, were applied to the data of Honolulu, San Diego and Anchorage from 11 March to 30 April 2011. Tier 4 gave an alarm in a single hour, at Honolulu on 21 March at 08:00 UTC. The count rate was 2,452 CPM, close to the mean of 2,421 CPM, and activity on a filter would be visible for many hours. We therefore do not regard this alarm as a detection. The concentration at the three stations is not known to us and may have been far below the maximum. The test thus neither confirms nor refutes the method, and the data of 2011 cannot replace simulated plumes.
+
+To learn what causes false alarms we drew 100 alarm hours without a plume from the test years: 25 from Tier 4, 25 from Tier 3 and 50 from the other tree models and simple rules. Fixed rules based on weather, station and count rate sorted them into categories (Figure 12b). 20\% fall into rain, 4\% into the hours after it and 23\% belong to the changed detector at Tampa. 50\% match none of the rules. The categories were assigned by a program and not by a person, and neighbouring hours of one episode can both be in the sample, so the percentages are only a rough guide.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig10_fukushima_and_alarm_audit.pdf}
+\caption[{Fukushima 2011 and review of false alarms}]{Fukushima 2011 and review of false alarms: (a) expected $^{131}\text{I}$ signal at the highest concentration measured in the United States in March 2011, compared with counting noise and natural variation at Honolulu before the event; (b) categories of 100 false alarms from the test years with 95\% confidence intervals.}
+\end{figure}
+
+One group of false alarms stands out. At the budget of ten, 44\% of the false alarms of B4c on the test years and 45\% of those of Tier 4 fall at San Diego between May and August 2025, none of them in an hour with rain. In the alarm hours of B4c, R07 was on average 18 CPM above and R08 38 CPM below the mean of the week before, and the total count rate was lower than usual. This is what a small loss of gain does: the $^{40}\text{K}$ line at 1460.8 keV lies just above the limit between R08 and R07 at 1400 keV, and a part of its counts moves to R07. 79\% of these hours lie between 14:00 and 20:00 Pacific Standard Time, so the temperature of the detector is a likely cause. We found this group after the evaluation and changed nothing in the detectors. Section 4.12 tries out a correction for it.
+
+\subsection{Work Plan and Use in Practice}
+Table 14 lists the six tasks announced in the interim report.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Tasks of the work plan in the interim report and where they are reported}]{Tasks of the work plan in the interim report and where they are reported.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.382\textwidth}>{\raggedright\arraybackslash}p{0.149\textwidth}>{\raggedright\arraybackslash}p{0.112\textwidth}>{\raggedright\arraybackslash}p{0.289\textwidth}@{}}
+\toprule
+\textbf{Task} & \textbf{Team} & \textbf{Reported in} & \textbf{Status} \\
+\midrule
+1. Fit $\lambda_{\text{obs}}$ and $\beta$ to rain events 2017--2020 & Nuclear & 4.1 & Done for eleven stations \\
+2. Check nuclear data and detector response & Nuclear & 3.4 & Done; one reference calculation is not independent of family A \\
+3. Calibrate the Stage 2 rules on S1--S4 & Nuclear & 4.3 & Done \\
+4. Test transfer to eleven stations & Environmental & 4.5 & Done \\
+5. Calibrate probabilities and false-alarm budgets & Environmental & 4.4 & Done \\
+6. Review 100 test alarms; evaluate the 2011 Fukushima period & Joint & 4.6 & Done with automatic categories; no manual review of alarms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a network such as RESA or RadNet the results suggest three layers. The first is the physical path (Stages 1 and 2), whose background statistics come from the station itself and which also reacts to nuclides nobody has simulated. The second is a tree model with 168-hour normalisation, which reacts faster. The third is a check of the detector itself, since a shift of the energy scale can cause more false alarms than rain. An alarm from any layer should lead to a review by a person and not to an automatic warning.
+
+\subsection{Hybrid Detector and Nuclide Attribution}
+The physical path and the tree model fail in different cases, so we combined them. Hybrid H1 gives an alarm if either the combined score of Stages 1 and 2 or the Tier 4 score reaches its threshold. The false-alarm budget is divided between the two on 2021--2022. Hybrid H2 turns both scores into probabilities and combines them. The tree model in H1 is trained with passage labels and uses features normalised to the last 168 hours.
+
+For plumes of the trained nuclides the hybrid is not better than its tree model (Table 15). Except for the physical rules, the budgets of five and ten lead to the same thresholds, because all validation plumes are already found at a lower false-alarm rate. H1 gave 1.89 false alarms per station-year on 2021--2022 but 9.45 on the test years. The rate on validation data is therefore no safe forecast for later years. 70\% of the false alarms on the test years come from Tampa (Section 4.10). H2 has the fewest false alarms but also misses more plumes.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Hybrid detectors on the test years for validation budgets of 5 and 10 false alarms per station-year}]{Hybrid detectors on the test years for validation budgets of 5 and 10 false alarms per station-year.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.294\textwidth}>{\centering\arraybackslash}p{0.078\textwidth}>{\centering\arraybackslash}p{0.104\textwidth}>{\centering\arraybackslash}p{0.104\textwidth}>{\centering\arraybackslash}p{0.104\textwidth}>{\centering\arraybackslash}p{0.078\textwidth}>{\centering\arraybackslash}p{0.104\textwidth}@{}}
+\toprule
+\textbf{Detector} & \textbf{Budget} & \textbf{Detection (\%)} & \textbf{Within 12 h (\%)} & \textbf{Median delay (h)} & \textbf{FA/yr} & \textbf{Hours with rain (\%)} \\
+\midrule
+Stages 1 and 2 (physical rules) & 5 & 84.0 & 61.5 & 10.0 & 1.15 & 2.7 \\
+ & 10 & 95.5 & 88.0 & 7.0 & 12.17 & 1.0 \\
+Tier 4 & 5 & 94.5 & 87.5 & 5.0 & 6.82 & 9.0 \\
+ & 10 & 94.5 & 87.5 & 5.0 & 6.82 & 9.0 \\
+Tier 4, passage labels, 168 h normalised & 5 & 99.0 & 97.0 & 4.0 & 9.04 & 3.2 \\
+ & 10 & 99.0 & 97.0 & 4.0 & 9.04 & 3.2 \\
+Hybrid H1 (either of the two above) & 5 & 99.0 & 97.0 & 4.0 & 9.45 & 3.3 \\
+ & 10 & 99.0 & 97.0 & 4.0 & 9.45 & 3.3 \\
+Hybrid H2 (combined probability) & 5 & 92.5 & 86.5 & 6.0 & 2.22 & 0.0 \\
+ & 10 & 92.5 & 86.5 & 6.0 & 2.22 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Detection (\%) of nuclides that were not in the training data, at 10 false alarms per station-year on validation data. $^{131}\text{I}$ was removed from training for this test}]{Detection (\%) of nuclides that were not in the training data, at 10 false alarms per station-year on validation data. $^{131}\text{I}$ was removed from training for this test; the other nuclides were never part of it.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.177\textwidth}>{\centering\arraybackslash}p{0.089\textwidth}>{\centering\arraybackslash}p{0.124\textwidth}>{\centering\arraybackslash}p{0.177\textwidth}>{\centering\arraybackslash}p{0.160\textwidth}>{\centering\arraybackslash}p{0.160\textwidth}@{}}
+\toprule
+\textbf{Nuclide} & \textbf{Plumes} & \textbf{Tier 4} & \textbf{Tier 4, 168 h normalised} & \textbf{Stages 1 and 2} & \textbf{Hybrid H1} \\
+\midrule
+$^{131}\text{I}$ & 40 & 10.0 & 2.5 & 85.0 & 70.0 \\
+$^{103}\text{Ru}$ & 200 & 50.5 & 76.0 & 45.0 & 78.5 \\
+$^{95}\text{Zr}$/$^{95}\text{Nb}$ & 200 & 98.5 & 99.0 & 95.0 & 99.0 \\
+$^{140}\text{Ba}$/$^{140}\text{La}$ & 200 & 8.5 & 2.0 & 27.0 & 3.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The physical path is needed for nuclides that were not simulated for training (Table 16 and Figure 13a). The tree model finds almost no $^{131}\text{I}$ if it was trained without it, while the physical rules find most of these plumes and H1 keeps a large part of them. For $^{103}\text{Ru}$ it is the other way round. $^{140}\text{Ba}$/$^{140}\text{La}$ remains a gap: its main line lies in R08 together with natural lines, and none of the detectors finds even half of these plumes. H1 finds fewer than the rules alone because sharing the budget raises their threshold.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig12_hybrid_and_stage3_attribution.pdf}
+\caption[{Withheld nuclides and nuclide attribution}]{Withheld nuclides and nuclide attribution: (a) detection of nuclides that were not in the training data; (b) nuclide attribution for the alarms of hybrid H1: true class (rows) and best answer (columns), whole alarm.}
+\end{figure}
+
+Stage 3 estimates which nuclides caused an alarm. It fits the excess spectrum with non-negative least squares \cite{Lawson1995} to the templates of family A and the measured radon spectrum, and compares the fit with and without fission products by their Poisson likelihood. The limit for calling an alarm radon was set on 2021--2022.
+
+With the whole alarm the best answer is right in most cases (Table 17). After six hours it is less reliable, especially for mixtures, but the correct class is nearly always among the best two. The first answer should therefore be reported with its alternative. The percentages refer to detected plumes only and to the four classes from which the plumes were made. A real release can contain other nuclides.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Nuclide attribution for the alarms of the hybrid detector H1 on the test years (10 FA/yr budget)}]{Nuclide attribution for the alarms of the hybrid detector H1 on the test years (10 FA/yr budget): share of alarms for which the best answer, or one of the best two, is correct.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.266\textwidth}>{\centering\arraybackslash}p{0.089\textwidth}>{\centering\arraybackslash}p{0.124\textwidth}>{\centering\arraybackslash}p{0.124\textwidth}>{\centering\arraybackslash}p{0.142\textwidth}>{\centering\arraybackslash}p{0.142\textwidth}@{}}
+\toprule
+\textbf{Alarms} & \textbf{Number} & \textbf{6 h, best (\%)} & \textbf{6 h, best two (\%)} & \textbf{Whole alarm, best (\%)} & \textbf{Whole alarm, best two (\%)} \\
+\midrule
+All detected plumes & 198 & 75.2 & 95.5 & 94.4 & 99.5 \\
+$^{131}\text{I}$ & 40 & 82.5 & 100.0 & 97.5 & 100.0 \\
+$^{137}\text{Cs}$ & 40 & 87.5 & 92.5 & 97.5 & 100.0 \\
+$^{60}\text{Co}$ & 40 & 97.5 & 100.0 & 100.0 & 100.0 \\
+Mixtures & 78 & 53.9 & 92.3 & 88.5 & 98.7 \\
+False alarms, correct answer radon & 115 & 93.0 & 98.3 & 92.2 & 98.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Test with Data from 2026}
+The detectors were applied to the data from 1 January to 24 November 2026 without any change of models or thresholds. Ten stations delivered 71,953 valid hours; Dallas sent no data in 2026. One hundred new plumes of family B were added. Their peaks lie between 1.4 and 8 standard deviations of the count rate. The weakest plumes of the main catalog are missing, so the detection rates in Table 18 are not directly comparable with those for 2023--2025.
+
+The false alarms of the hybrid stay close to the budget of ten, but they are not spread evenly. 65 of its 84 false alarms come from Omaha and Anchorage, which were not used for training. The four main stations together have 2. The physical rules alone exceed the budget. Heavy rain rarely triggers the hybrid. In 2026 there were 166 storms with at least 5 mm of rain in six hours and a rise of the count rate by at least 15\%. The 7-day rule gave an alarm in 90\% of them, the hybrid in 2 storms.
+
+The months from September to November contain only 18 plumes, too few for a separate detection rate, but their false-alarm rates do not contradict those of the whole year. Most of the 2026 data had been recorded before the detectors were finished. No model or threshold was fitted to them, but the test is one on later data and not a forecast in the strict sense.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Test on data from 1 January to 24 November 2026}]{Test on data from 1 January to 24 November 2026: false alarms per station-year with the number of episodes in brackets, and detection of 100 simulated plumes. Thresholds correspond to 10 false alarms per station-year on 2021--2022.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.240\textwidth}>{\raggedright\arraybackslash}p{0.195\textwidth}>{\centering\arraybackslash}p{0.142\textwidth}>{\centering\arraybackslash}p{0.106\textwidth}>{\centering\arraybackslash}p{0.106\textwidth}>{\centering\arraybackslash}p{0.098\textwidth}@{}}
+\toprule
+\textbf{Period and stations} & \textbf{Detector} & \textbf{FA/yr (episodes)} & \textbf{Detection (\%)} & \textbf{Within 12 h (\%)} & \textbf{Median delay (h)} \\
+\midrule
+January--November, ten stations & Rolling 7-day $3\sigma$ & 80.5 (661) & 70.0 & 68.0 & 4.5 \\
+ & Stages 1 and 2 & 14.1 (116) & 99.0 & 99.0 & 5.0 \\
+ & Tier 4, 168 h normalised & 9.50 (78) & 99.0 & 99.0 & 2.0 \\
+ & Hybrid H1 & 10.2 (84) & 99.0 & 99.0 & 2.0 \\
+January--November, Birmingham, Washington and San Diego & Rolling 7-day $3\sigma$ & 77.5 (197) & 56.7 & 56.7 & 4.0 \\
+ & Stages 1 and 2 & 8.66 (22) & 100.0 & 100.0 & 5.5 \\
+ & Tier 4, 168 h normalised & 0.39 (1) & 100.0 & 100.0 & 2.0 \\
+ & Hybrid H1 & 0.79 (2) & 100.0 & 100.0 & 2.0 \\
+September--November, ten stations & Rolling 7-day $3\sigma$ & 68.7 (137) & 50.0 & 44.4 & 3.0 \\
+ & Stages 1 and 2 & 6.52 (13) & 94.4 & 94.4 & 3.0 \\
+ & Tier 4, 168 h normalised & 4.51 (9) & 94.4 & 94.4 & 1.0 \\
+ & Hybrid H1 & 5.52 (11) & 94.4 & 94.4 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For 2017--2025 the weather comes from the hourly files of NOAA NCEI. For 2026 we used the airport reports from the Iowa Environmental Mesonet, which come from the same instruments. Table 19 repeats the test with two other sources. The false-alarm rates hardly change, although ERA5 spreads the rain over more hours and agrees less with the count rate.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Effect of the weather source on the 2026 results, ten stations together}]{Effect of the weather source on the 2026 results, ten stations together: total rain, correlation between rain and count rate, and false alarms per station-year on the hours covered by each source.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.291\textwidth}>{\centering\arraybackslash}p{0.127\textwidth}>{\centering\arraybackslash}p{0.182\textwidth}>{\centering\arraybackslash}p{0.155\textwidth}>{\centering\arraybackslash}p{0.155\textwidth}@{}}
+\toprule
+\textbf{Weather source} & \textbf{Rain (mm)} & \textbf{Correlation with count rate} & \textbf{FA/yr, hybrid H1} & \textbf{FA/yr, Stages 1 and 2} \\
+\midrule
+IEM airport data (ASOS) & 7,277 & 0.30 & 10.27 & 14.43 \\
+NOAA GHCNh & 6,865 & 0.30 & 10.15 & 14.98 \\
+ERA5 reanalysis (Open-Meteo) & 10,045 & 0.18 & 11.00 & 14.42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig13_prospective_2026_and_drift.pdf}
+\caption[{Results for 2026}]{Results for 2026: (a) false alarms per station-year and (b) detection of simulated plumes; (c) share of the window R02 at Tampa with the first warning of the drift monitor.}
+\end{figure}
+
+\subsection{Monitoring of Detector Drift}
+A Page--Hinkley test \cite{Page1954} compares the channel shares R02 and R05 and the ratio R05/R03 in dry hours with their mean and spread at the same station in 2017--2020. If the deviation lasts for three days, it gives a warning, and the tree model switches to 168-hour normalised features. A second test on R08, the window of $^{40}\text{K}$, gives a notice only. The limits, the tolerance and the waiting times were set by hand, and none of the five main stations reaches the limits in 2017--2020. In this test the tree model of the hybrid starts with the original features, so the rates without a switch differ from those in Table 18.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Drift monitor}]{Drift monitor: date of the first warning and false alarms per station-year without and with the switch to 168 h normalised features. For the model trained without Tampa the first number is the detection (\%).}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.429\textwidth}>{\centering\arraybackslash}p{0.149\textwidth}>{\centering\arraybackslash}p{0.177\textwidth}>{\centering\arraybackslash}p{0.177\textwidth}@{}}
+\toprule
+\textbf{Case} & \textbf{First warning} & \textbf{Without monitor} & \textbf{With monitor} \\
+\midrule
+Tampa 2023--2025, model trained without Tampa & 2022-11-05 & 97.5 / 32.8 & 95.0 / 9.44 \\
+Tampa 2023--2025, hybrid H1 & 2022-11-05 & 24.72 & 36.40 \\
+Washington 2026, hybrid H1 (R08 notice only) & 2026-01-11 & 3.46 & 3.46 \\
+San Diego 2026, hybrid H1 (R08 notice only) & 2026-01-11 & 0.00 & 0.00 \\
+Phoenix 2026, hybrid H1 (R08 notice only) & 2026-01-09 & 7.92 & 7.92 \\
+Honolulu 2026, hybrid H1 & 2026-01-13 & 4.84 & 12.09 \\
+Anchorage 2026, hybrid H1 & 2026-03-20 & 44.68 & 40.21 \\
+Baton Rouge 2026, hybrid H1 (R08 notice only) & 2026-01-15 & 12.21 & 12.21 \\
+Burlington 2026, hybrid H1 (R08 notice only) & 2026-01-13 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The monitor recognises the change at Tampa on 5 November 2022, about six weeks after the first of the two steps (Table 20 and Figure 14c). The switch helps the model that was trained without Tampa: its false alarms fall from 33 to 9 per station-year. It does not help the hybrid, whose models know Tampa from training. There the normalised features give more false alarms than the original ones. In 2026 the switch makes the hybrid worse at Honolulu and slightly better at Anchorage. At Omaha, where the hybrid with the original features gave 35 false alarms per station-year, there was no warning at all.
+
+Warnings also occur without a known cause. Washington has one from November 2021, and the test on R08 gave a notice at seven of the ten stations in 2026, which is too often to be useful. The notice at San Diego in March 2025 fits the group of false alarms in Section 4.6. We conclude that the monitor can tell the operator to check a detector, but that an automatic switch of the model is not justified by these results.
+
+\subsection{Case Study Akkuyu}
+RESA data are not public, so we could only test the method with a synthetic station near Akkuyu. The weather is real: 34,152 hours of ERA5 data \cite{Hersbach2020} from 2023--2026, obtained from Open-Meteo, with 2,100.5 mm of precipitation. The temperature agrees well with the station Mersin ($r$ = 0.97), the daily precipitation only moderately ($r$ = 0.49). The gamma background is simulated from this weather. Its spectrum and dry count rate are those of San Diego, and the strength of the washout is assumed. Eighty plumes of family B were added. The results in Table 21 and Figure 15 are thus not measurements of RESA and give no evidence about its real false-alarm rate.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Akkuyu case study}]{Akkuyu case study: synthetic background driven by ERA5 weather and simulated plumes. False alarms per station-year with the number of episodes in brackets.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.291\textwidth}>{\centering\arraybackslash}p{0.182\textwidth}>{\centering\arraybackslash}p{0.146\textwidth}>{\centering\arraybackslash}p{0.146\textwidth}>{\centering\arraybackslash}p{0.146\textwidth}@{}}
+\toprule
+\textbf{Detector} & \textbf{FA/yr (episodes)} & \textbf{Detection (\%)} & \textbf{Within 12 h (\%)} & \textbf{Weak plumes S3 (\%)} \\
+\midrule
+Rolling 7-day $3\sigma$ & 16.77 (65) & 68.8 & 63.8 & 25.0 \\
+Stage 1 (B4c) & 0.00 (0) & 95.0 & 93.8 & 85.0 \\
+Stages 1 and 2 & 0.00 (0) & 96.2 & 92.5 & 90.0 \\
+Tier 4, 168 h normalised & 31.47 (122) & 97.5 & 96.2 & 90.0 \\
+Hybrid H1 & 31.47 (122) & 97.5 & 96.2 & 90.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The physical rules give no false alarm at all. This does not prove their quality, because the simulated washout has exactly the radon spectrum that they remove. The tree model gives 31 false alarms per station-year, three times the budget of ten, and the hybrid takes them over. Only 20\% of them fall into hours with rain. The model reacts to small differences between the simulated and the measured background. Almost all plumes are found, but the threshold would have to be set again with background data from the site before any use.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig14_akkuyu_resa_case_study.pdf}
+\caption[{Akkuyu case study with synthetic background}]{Akkuyu case study with synthetic background: (a) winter storm with simulated washout and a plume; (b) detection in the scenarios S1--S4.}
+\end{figure}
+
+\subsection{Exploratory Extensions}
+After the 2026 results were known we built a variant of the physical rules against the causes of their false alarms. A drop in R08 now cancels an equal rise in R07, which corrects a small loss of gain at the $^{40}\text{K}$ line. The spread of each channel is estimated from the last two weeks, and the cumulative sum starts again after a gap of at least 24 hours. The thresholds were not changed.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Exploratory comparison with adaptive physical rules}]{Exploratory comparison with adaptive physical rules: detection (\%) and false alarms per station-year. The adaptive variant was designed after the 2026 results were known.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.255\textwidth}>{\centering\arraybackslash}p{0.155\textwidth}>{\centering\arraybackslash}p{0.173\textwidth}>{\centering\arraybackslash}p{0.155\textwidth}>{\centering\arraybackslash}p{0.173\textwidth}@{}}
+\toprule
+\textbf{Data} & \textbf{Stages 1 and 2} & \textbf{Stages 1 and 2, adaptive} & \textbf{Hybrid H1} & \textbf{Hybrid H1, adaptive rules} \\
+\midrule
+2023--2025, five stations & 95.5 / 12.2 & 95.0 / 2.88 & 99.0 / 9.45 & 99.0 / 9.04 \\
+2026, ten stations & 99.0 / 14.1 & 97.0 / 3.41 & 99.0 / 10.2 & 99.0 / 9.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The false alarms of the physical rules fall to about a quarter while the detection rate stays nearly the same (Table 22). At Honolulu, however, detection in 2026 falls from 90\% to 70\%, and the hybrid gains little because most of its false alarms come from the tree model. The variant was designed with knowledge of the data on which it is tested here. The result therefore shows a promising direction and not a proven improvement; a fair test needs data from after November 2026.
+
+\section{Conclusions}
+\subsection{Main Findings}
+For simple rules rain is the main problem. The usual 7-day $3\sigma$ rule finds 48.0\% of the simulated plumes and gives 82.6 false alarms per station-year. The excess after rain comes from $^{214}\text{Pb}$ and $^{214}\text{Bi}$, and its median decay rate has the order of magnitude expected from their half-lives. Single storms vary so much that the decay alone is not a useful test.
+
+The spectrum solves most of the problem. After the measured radon spectrum is removed, 94.5\% of the plumes are found at 9.45 false alarms per station-year, without any simulated plume in the fit. The hybrid of physical rules and tree model finds 99.0\% at 9.45. In 2026, at ten stations of which only four had been used for training, it found 99.0\% of somewhat stronger plumes at 10.2. Weather data alone help little.
+
+The tree models have two weaknesses. They often miss nuclides that were not in the training data, and they give many false alarms when the response of a detector changes. Features relative to the last 168 hours reduce the second problem at stations that are new to the model, and the physical rules cover a part of the first. The combination is therefore safer than either method alone, although it is not clearly better for the trained nuclides.
+
+The case study for Akkuyu shows that the method can be applied to another climate, but also that thresholds from the American stations cannot simply be taken over. All detection rates in this report refer to simulated plumes.
+
+\subsection{Corrections, Limitations and Future Work}
+While preparing this report we repeated all calculations from the raw data and found errors in the earlier version of the programs. The slope between dose rate and count rate, which one feature of Tier 4 uses, had been fitted on data that included the test years. The CUSUM was never set to zero at filter changes, although this was described. Gaps at the start of some series were filled with later values, missing dose data were replaced by constants, and zero dose readings during sensor failures were used as measurements. All of this was corrected, the models were fitted again on 2017--2020 and the thresholds were set again on 2021--2022.
+
+The plumes of the November draft cannot be reproduced. Their catalog is not in the repository, the old programs place the plumes at other times, and the spectra of the test plumes depended on a random number that changed at every start. The random number is now fixed, and the results in this report belong to a new set of plumes. To separate the two effects we ran the old and the corrected programs on the same plumes. The threshold rules, the radon projection and Tiers 1--3 gave identical results, the weather regressions changed by a few percentage points and Tier 4 by about one. Only the combined rules of Stages 1 and 2 changed clearly, because their threshold for ten false alarms moved. Most changes since the draft therefore come from the plumes, which also shows how much results of a single catalog can vary (Section 4.4). The repository contains a list of all changed numbers.
+
+The most important limitation is that every plume is simulated. The size of the plumes, the nuclide mixtures and the detector geometry are assumptions, and no confirmed release was available for a check. Second, results for 2023--2025 were known during development and results for 2026 were known before the corrections, so neither period is a blind test. Third, RadNet reports only eight wide energy windows. Nuclides whose lines lie in the windows of the radon progeny are hard to separate, and a shift of the energy scale looks like a change of the spectrum. Fourth, weather comes from airports several kilometres away, and local showers can be missed. Fifth, the plumes at the six transfer stations were simulated without filter changes. Sixth, the false alarms were sorted by automatic rules and not by a person.
+
+The next steps follow from this list. The alarm review should be done by hand, and the adaptive rules of Section 4.12 should be tested on data from after November 2026. Filter change times and gain settings from EPA would replace our estimates from the count rates. A dispersion model would give realistic plume sizes for a release from Akkuyu. For use in T\"{u}rkiye the background statistics and thresholds must be determined with RESA measurements. Detectors with better energy resolution, such as LaBr$_3$(Ce) or CdZnTe, would remove much of the overlap between radon progeny and fission products.
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{Minato1980} Minato, S. (1980). Analysis of Time Variations in Natural Background Gamma Radiation Flux Density. J. Nucl. Sci. Technol., 17, 461--469. https://doi.org/10.1080/18811248.1980.9732610
+\bibitem{Takeuchi1982} Takeuchi, N., and Katase, A. (1982). Rainout-Washout Model for Variation of Environmental Gamma-Ray Intensity by Precipitation. J. Nucl. Sci. Technol., 19, 393--409. https://doi.org/10.1080/18811248.1982.9734160
+\bibitem{Sportisse2007} Sportisse, B. (2007). A review of parameterizations for modelling dry deposition and scavenging of radionuclides. Atmos. Environ., 41, 2683--2698. https://doi.org/10.1016/j.atmosenv.2006.11.057
+\bibitem{Mercier2009} Mercier, J. F., Tracy, B., d'Amours, R., Chagnon, F., Hoffman, I., Korpach, E., et al. (2009). Increased environmental gamma-ray dose rate during precipitation: a strong correlation with contributing air mass. J. Environ. Radioact., 100, 527--533. https://doi.org/10.1016/j.jenvrad.2009.03.002
+\bibitem{Burnett2010} Burnett, J. L., Croudace, I. W., and Warwick, P. E. (2010). Short-lived variations in the background gamma-radiation dose. J. Radiol. Prot., 30, 525--533. https://doi.org/10.1088/0952-4746/30/3/007
+\bibitem{Livesay2014} Livesay, R. J., Blessinger, C. S., Guzzardo, T. F., and Hausladen, P. A. (2014). Rain-induced increase in background radiation detected by Radiation Portal Monitors. J. Environ. Radioact., 137, 137--141.
+\bibitem{Currie1968} Currie, L. A. (1968). Limits for qualitative detection and quantitative determination. Application to radiochemistry. Anal. Chem., 40, 586--593. https://doi.org/10.1021/ac60259a007
+\bibitem{Porstendorfer1994} Porstend\"{o}rfer, J. (1994). Properties and behaviour of radon and thoron and their decay products in the air. J. Aerosol Sci., 25, 219--263.
+\bibitem{Melintescu2018} Melintescu, A., Chambers, S., Crawford, J., Williams, A., Zorila, B., and Galeriu, D. (2018). Radon-222 related influence on ambient gamma dose. J. Environ. Radioact., 189, 67--78. https://doi.org/10.1016/j.jenvrad.2018.03.012
+\bibitem{NNDC2023} NNDC (2023). NuDat 3.0: Evaluated Nuclear Structure and Decay Data (ENSDF). Brookhaven National Laboratory. https://www.nndc.bnl.gov/nudat3/
+\bibitem{Paatero2000} Paatero, J. (2000). Wet Deposition of Radon-222 Progeny in Northern Finland Measured with an Automatic Precipitation Gamma Analyser. Radiat. Prot. Dosimetry, 87, 273--280. https://doi.org/10.1093/oxfordjournals.rpd.a033008
+\bibitem{Das2025} Das, S., Abgrall, N., Bandstra, M. S., Cooper, R. J., Kim, Y., Rofors, E., et al. (2025). Characterization of precipitation-induced radon progeny deposition events using a city-scale sensor network. arXiv preprint arXiv:2511.17542.
+\bibitem{Cetnar2006} Cetnar, J. (2006). General solution of Bateman equations for nuclear transmutations. Ann. Nucl. Energy, 33, 640--645. https://doi.org/10.1016/j.anucene.2006.02.004
+\bibitem{Hsieh2026} Hsieh, C. W., Li, W. M., Li, Y. J., Fang, C. Y., Lee, C. P., Tsai, Y. C., et al. (2026). A Minute-Level Analysis Between Environmental Gamma Dose Rate and Precipitation. IEEE Access, 14, 16625--16639. https://doi.org/10.1109/ACCESS.2025.3649414
+\bibitem{Moszynski2006} Moszy\'{n}ski, M., Nassalski, A., Syntfeld-Ka\.{z}uch, A., Szcz\k{e}\'{s}niak, T., Czarnacki, W., Wolski, D., et al. (2006). Temperature dependences of LaBr3(Ce), LaCl3(Ce) and NaI(Tl) scintillators. Nucl. Instrum. Methods Phys. Res. A, 568, 739--751. https://doi.org/10.1016/j.nima.2006.06.039
+\bibitem{Wen2024} Wen, S., and Zhou, R. (2024). Temperature Peak-Drift Correction Method for NaI(Tl) Detectors Using the Background Peak. Sensors, 24, 2621. https://doi.org/10.3390/s24082621
+\bibitem{UNSCEAR2000} UNSCEAR (2000). Sources and Effects of Ionizing Radiation. UNSCEAR 2000 Report, Volume II, Annex J: Exposures and Effects of the Chernobyl Accident. United Nations, New York.
+\bibitem{UNSCEAR2014} UNSCEAR (2014). Sources, Effects and Risks of Ionizing Radiation. UNSCEAR 2013 Report, Volume I, Annex A: Levels and Effects of Radiation Exposure due to the Nuclear Accident after the 2011 Great East-Japan Earthquake and Tsunami. United Nations, New York.
+\bibitem{Stohl2012} Stohl, A., Seibert, P., Wotawa, G., Arnold, D., Burkhart, J. F., Eckhardt, S., et al. (2012). Xenon-133 and caesium-137 releases into the atmosphere from the Fukushima Dai-ichi nuclear power plant: determination of the source term, atmospheric dispersion, and deposition. Atmos. Chem. Phys., 12, 2313--2343. https://doi.org/10.5194/acp-12-2313-2012
+\bibitem{Steinhauser2014} Steinhauser, G., Brandl, A., and Johnson, T. E. (2014). Comparison of the Chernobyl and Fukushima nuclear accidents: a review of the environmental impacts. Sci. Total Environ., 470--471, 800--817.
+\bibitem{Knoll2010} Knoll, G. F. (2010). Radiation Detection and Measurement, 4th ed. John Wiley \& Sons, Hoboken, NJ. ISBN 978-0-470-13148-0.
+\bibitem{Breitkreutz2023} Breitkreutz, H., Mayr, J., Bleher, M., Seifert, S., and St\"{o}hlker, U. (2023). Identification and quantification of anomalies in environmental gamma dose rate time series using artificial intelligence. J. Environ. Radioact., 259--260, 107082. https://doi.org/10.1016/j.jenvrad.2022.107082
+\bibitem{Frankemolle2025} Frankem\"{o}lle, J. P. K. W., Camps, J., De Meutter, P., and Meyers, J. (2025). A Bayesian method for predicting background radiation at environmental monitoring stations in local-scale networks. Geosci. Model Dev., 18, 1989--2003. https://doi.org/10.5194/gmd-18-1989-2025
+\bibitem{Ayoub2024a} Ayoub, A., Wainwright, H. M., and Sansavini, G. (2024a). Machine learning-enabled weather forecasting for real-time radioactive transport and contamination prediction. Prog. Nucl. Energy, 173, 105255. https://doi.org/10.1016/j.pnucene.2024.105255
+\bibitem{Ayoub2024b} Ayoub, A., Wainwright, H. M., Wang, L., and Sansavini, G. (2024b). An enhanced Fourier neural operator surrogate for radioactive plume transport forecasting. Stoch. Environ. Res. Risk Assess., 38, 3165--3175. https://doi.org/10.1007/s00477-024-02738-8
+\bibitem{Meng2000} Meng, L., and Ramsden, D. (2000). An inter-comparison of three spectral-deconvolution algorithms for gamma-ray spectroscopy. IEEE Trans. Nucl. Sci., 47, 1329--1336. https://doi.org/10.1109/23.872973
+\bibitem{Detwiler2015} Detwiler, R., Pfund, D., Myjak, M., Kulisek, J., and Seifert, C. (2015). Spectral anomaly methods for aerial detection using KUT nuisance rejection. Nucl. Instrum. Methods Phys. Res. A, 784, 339--345. https://doi.org/10.1016/j.nima.2015.01.040
+\bibitem{Pfund2016} Pfund, D. M., Anderson, K. K., Detwiler, R. S., Jarman, K. D., McDonald, B. S., Milbrath, B. D., et al. (2016). Improvements in the method of radiation anomaly detection by spectral comparison ratios. Appl. Radiat. Isot., 110, 174--182. https://doi.org/10.1016/j.apradiso.2015.12.063
+\bibitem{Bilton2019} Bilton, K. J., Joshi, T. H., Bandstra, M. S., Curtis, J. C., Quiter, B. J., Cooper, R. J., et al. (2019). Non-negative matrix factorization of gamma-ray spectra for background modeling, detection, and source identification. IEEE Trans. Nucl. Sci., 66, 827--837. https://doi.org/10.1109/TNS.2019.2907267
+\bibitem{Bandstra2023} Bandstra, M. S., Curtis, J. C., Ghawaly, J. M., Jones, A. C., and Joshi, T. H. Y. (2023). Explaining machine-learning models for gamma-ray detection and identification. PLOS ONE, 18, e0286829. https://doi.org/10.1371/journal.pone.0286829
+\bibitem{Ke2017} Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., et al. (2017). LightGBM: A Highly Efficient Gradient Boosting Decision Tree. Advances in Neural Information Processing Systems (NeurIPS 2017), 30, 3146--3154. https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html
+\bibitem{Alamaniotis2024} Alamaniotis, M. (2024). Mode-driven explainable artificial intelligence approach for estimating background radiation spectrum in a measurement applicable to nuclear security. Ann. Nucl. Energy, 209, 110849. https://doi.org/10.1016/j.anucene.2024.110849
+\bibitem{Abdelhakim2025} Abdelhakim, A. (2025). Anomaly detection in gamma-ray radiation spectra using artificial neural network and ant colony optimization. J. Environ. Radioact., 290, 107790. https://doi.org/10.1016/j.jenvrad.2025.107790
+\bibitem{Sun2024} Sun, J., Niu, D., Liang, J., Hou, X., and Li, L. (2024). Rapid nuclide identification algorithm based on self-attention mechanism neural network. Ann. Nucl. Energy, 207, 110708. https://doi.org/10.1016/j.anucene.2024.110708
+\bibitem{Karafasoulis2026} Karafasoulis, K., and Kyriakis, A. (2026). Anomaly detection in gamma-ray spectra using autoencoders with small form factor CZT detectors. Appl. Radiat. Isot., 229, 112409. https://doi.org/10.1016/j.apradiso.2025.112409
+\bibitem{Fjeldsted2024} Fjeldsted, A. P., Morrow, T. J., Scott, C., Zhu, Y., Holland, D. E., Hanks, E. M., et al. (2024). A novel methodology for gamma-ray spectra dataset procurement over varying standoff distances and source activities. Nucl. Instrum. Methods Phys. Res. A, 1067, 169681. https://doi.org/10.1016/j.nima.2024.169681
+\bibitem{Buckton2025} Buckton, C., Wyngaardt, S., and Ngxande, M. (2025). Radioisotope compositional analysis using Monte Carlo $\gamma$-ray simulations and regression neural network. Appl. Radiat. Isot., 220, 111746. https://doi.org/10.1016/j.apradiso.2025.111746
+\bibitem{Lalor2026} Lalor, P., Adams, H., and Hagen, A. (2026). Sim-to-real supervised domain adaptation for radioisotope identification. Nucl. Instrum. Methods Phys. Res. A, 1083, 171159. https://doi.org/10.1016/j.nima.2025.171159
+\bibitem{Lye2025} Lye, A., Ong, T. K. C., Xiao, S., and Chung, K. Y. (2025). Physics-enhanced machine learning for probabilistic risk assessment in nuclear safety: An overview, recent developments, and perspectives. Ann. Nucl. Energy, 222, 111562. https://doi.org/10.1016/j.anucene.2025.111562
+\bibitem{Barut2026} Barut, N. \"{O}. (2026). RadNet Anomaly Detection, Version 1.1.0. Group 7 Open-Source Code Repository.
+\bibitem{USEPA2021} US EPA (2026). RadNet CSV File Downloads. U.S. Environmental Protection Agency. https://www.epa.gov/radnet/radnet-csv-file-downloads (accessed 23 December 2026).
+\bibitem{Smith2011} Smith, A., Lott, N., and Vose, R. (2011). The Integrated Surface Database: Recent Developments and Partnerships. Bull. Amer. Meteor. Soc., 92, 704--708. https://doi.org/10.1175/2011BAMS3015.1
+\bibitem{Hersbach2020} Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Hor\'{a}nyi, A., Mu\~{n}oz-Sabater, J., Nicolas, J., Peubey, C., Radu, R., Schepers, D., Simmons, A., Soci, C., Abdalla, S., Abellan, X., Balsamo, G., Bechtold, P., Biavati, G., Bidlot, J., Bonavita, M., ... Th\'{e}paut, J.-N. (2020). The ERA5 global reanalysis. Quarterly Journal of the Royal Meteorological Society, 146(730), 1999--2049.
+\bibitem{Berger1987} Berger, M. J., and Hubbell, J. H. (1987). XCOM: Photon Cross Sections on a Personal Computer. NBSIR 87-3597, National Bureau of Standards, Gaithersburg, MD.
+\bibitem{ICRP74} ICRP (1996). Conversion Coefficients for Use in Radiological Protection against External Radiation (ICRP Publication 74). Ann. ICRP, 26, 1--205.
+\bibitem{Eckerman1993} Eckerman, K. F., and Ryman, J. C. (1993). External Exposure to Radionuclides in Air, Water, and Soil. Federal Guidance Report No. 12, EPA 402-R-93-081. U.S. Environmental Protection Agency.
+\bibitem{Thakur2012} Thakur, P., Ballard, S., and Nelson, R. (2012). Radioactive fallout in the United States due to the Fukushima nuclear plant accident. J. Environ. Monit., 14, 1317--1324. https://doi.org/10.1039/c2em11011c
+\bibitem{Bateman1910} Bateman, H. (1910). The solution of a system of differential equations occurring in the theory of radioactive transformations. Proc. Camb. Philos. Soc., 15, 423--427.
+\bibitem{Montgomery2019} Montgomery, D. C. (2019). Introduction to Statistical Quality Control, 8th ed. John Wiley \& Sons, Hoboken, NJ.
+\bibitem{Masson2011} Masson, O., Baeza, A., Bieringer, J., Brudecki, K., Bucci, S., Cappai, M., et al. (2011). Tracking of Airborne Radionuclides from the Damaged Fukushima Dai-Ichi Nuclear Reactors by European Networks. Environ. Sci. Technol., 45, 7670--7677. https://doi.org/10.1021/es2017158
+\bibitem{Lawson1995} Lawson, C. L., and Hanson, R. J. (1995). Solving Least Squares Problems (Classics in Applied Mathematics, Vol. 15). Society for Industrial and Applied Mathematics (SIAM), Philadelphia, PA.
+\bibitem{Page1954} Page, E. S. (1954). Continuous inspection schemes. Biometrika, 41(1--2), 100--115.
+\end{thebibliography}
+\newpage
+\phantomsection
+\section*{Task Distribution}
+\addcontentsline{toc}{section}{Task Distribution}
+The report was prepared jointly by the Nuclear Engineering and Environmental Engineering members of Group 7. The table shows who was responsible for which parts.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption[{Task distribution of Group 7}]{Task distribution of Group 7.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+\textbf{Team member} & \textbf{Sections} & \textbf{Content and responsibilities} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{\textit{Nuclear Engineering}}} \\
+Cem Kandemir & 1.1, 1.2, 2.1, 2.3, 4.8, 5.1 & Introduction; literature on the radon decay chain and fission products; interpretation of the nuclide attribution; conclusions. \\
+Batuhan G\"{u}nel & 3.1, 3.2, 4.6, 4.7, 4.11 & Joint study design and data sources; detectability of the March 2011 Fukushima plume; use in RESA and RadNet operation; release scenarios of the Akkuyu case study. \\
+Mustafa Punar & 3.3, 3.4, 4.1, 4.8 & Bateman decay model; detector response and check of the nuclear data against NuDat 3.0; decay rates after real storms; spectra of the withheld nuclides. \\
+Furkan So\u{g}ukp{\i}nar & 3.6, 3.7, 4.3, 4.8, 5.2 & Release scenarios S1--S4; calibration and evaluation of the Stage 2 rules; hybrid rules H1 and H2; limitations and future work. \\
+\multicolumn{3}{@{}l}{\textbf{\textit{Environmental Engineering}}} \\
+Necdet \"{O}mer Barut & Abstract, 1--5 & Software and repository \cite{Barut2026}; RadNet and weather data for 2017--2026; hybrid detector, nuclide attribution, drift monitor, Akkuyu case study and dashboard; integration of the report. \\
+Eren \"{U}g\"{u}n\"{u}k & 1.1, 2.2, 3.5, 4.1, 4.9 & Weather effects on the gamma background; processing of rain data from ISD, GHCNh and ERA5; comparison of weather sources. \\
+Heval Armut\c{c}uo\u{g}lu & 1.2, 2.4, 3.2, 4.2, 4.9 & Environmental objectives; review of weather-aware and learned methods; literature search; comparison of baselines and models, including 2026. \\
+Boran Dinlerg\"{u}ler & 3.3, 3.5, 4.2, 4.6, 4.9 & Filter changes of the monitors; rain-masked control experiment; review of 100 test alarms; catalog of the 2026 storms. \\
+Berkin Sarp Erkan & 1.3, 3.1, 4.5, 4.7, 4.10 & Scope and climate of the stations; transfer between climates; review of the drift monitor; summary of the work plan. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}
