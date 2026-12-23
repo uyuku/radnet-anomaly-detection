@@ -1,0 +1,214 @@
+{
+  "Masson2011": {
+    "intext_author": "Masson et al.",
+    "full_ref": "Masson, O., Baeza, A., Bieringer, J., Brudecki, K., Bucci, S., Cappai, M., et al. (2011). Tracking of Airborne Radionuclides from the Damaged Fukushima Dai-Ichi Nuclear Reactors by European Networks. Environ. Sci. Technol., 45, 7670–7677. https://doi.org/10.1021/es2017158"
+  },
+  "Stohl2012": {
+    "intext_author": "Stohl et al.",
+    "full_ref": "Stohl, A., Seibert, P., Wotawa, G., Arnold, D., Burkhart, J. F., Eckhardt, S., et al. (2012). Xenon-133 and caesium-137 releases into the atmosphere from the Fukushima Dai-ichi nuclear power plant: determination of the source term, atmospheric dispersion, and deposition. Atmos. Chem. Phys., 12, 2313–2343. https://doi.org/10.5194/acp-12-2313-2012"
+  },
+  "Breitkreutz2023": {
+    "intext_author": "Breitkreutz et al.",
+    "full_ref": "Breitkreutz, H., Mayr, J., Bleher, M., Seifert, S., and Stöhlker, U. (2023). Identification and quantification of anomalies in environmental gamma dose rate time series using artificial intelligence. J. Environ. Radioact., 259–260, 107082. https://doi.org/10.1016/j.jenvrad.2022.107082"
+  },
+  "USEPA2021": {
+    "intext_author": "US EPA",
+    "full_ref": "US EPA (2026). RadNet CSV File Downloads. U.S. Environmental Protection Agency. https://www.epa.gov/radnet/radnet-csv-file-downloads (accessed 23 December 2026)."
+  },
+  "Knoll2010": {
+    "intext_author": "Knoll",
+    "full_ref": "Knoll, G. F. (2010). Radiation Detection and Measurement, 4th ed. John Wiley & Sons, Hoboken, NJ. ISBN 978-0-470-13148-0."
+  },
+  "Burnett2010": {
+    "intext_author": "Burnett et al.",
+    "full_ref": "Burnett, J. L., Croudace, I. W., and Warwick, P. E. (2010). Short-lived variations in the background gamma-radiation dose. J. Radiol. Prot., 30, 525–533. https://doi.org/10.1088/0952-4746/30/3/007"
+  },
+  "Cetnar2006": {
+    "intext_author": "Cetnar",
+    "full_ref": "Cetnar, J. (2006). General solution of Bateman equations for nuclear transmutations. Ann. Nucl. Energy, 33, 640–645. https://doi.org/10.1016/j.anucene.2006.02.004"
+  },
+  "Melintescu2018": {
+    "intext_author": "Melintescu et al.",
+    "full_ref": "Melintescu, A., Chambers, S., Crawford, J., Williams, A., Zorila, B., and Galeriu, D. (2018). Radon-222 related influence on ambient gamma dose. J. Environ. Radioact., 189, 67–78. https://doi.org/10.1016/j.jenvrad.2018.03.012"
+  },
+  "NNDC2023": {
+    "intext_author": "NNDC",
+    "full_ref": "NNDC (2023). NuDat 3.0: Evaluated Nuclear Structure and Decay Data (ENSDF). Brookhaven National Laboratory. https://www.nndc.bnl.gov/nudat3/"
+  },
+  "Minato1980": {
+    "intext_author": "Minato",
+    "full_ref": "Minato, S. (1980). Analysis of Time Variations in Natural Background Gamma Radiation Flux Density. J. Nucl. Sci. Technol., 17, 461–469. https://doi.org/10.1080/18811248.1980.9732610"
+  },
+  "Sportisse2007": {
+    "intext_author": "Sportisse",
+    "full_ref": "Sportisse, B. (2007). A review of parameterizations for modelling dry deposition and scavenging of radionuclides. Atmos. Environ., 41, 2683–2698. https://doi.org/10.1016/j.atmosenv.2006.11.057"
+  },
+  "Mercier2009": {
+    "intext_author": "Mercier et al.",
+    "full_ref": "Mercier, J. F., Tracy, B., d'Amours, R., Chagnon, F., Hoffman, I., Korpach, E., et al. (2009). Increased environmental gamma-ray dose rate during precipitation: a strong correlation with contributing air mass. J. Environ. Radioact., 100, 527–533. https://doi.org/10.1016/j.jenvrad.2009.03.002"
+  },
+  "Hsieh2026": {
+    "intext_author": "Hsieh et al.",
+    "full_ref": "Hsieh, C. W., Li, W. M., Li, Y. J., Fang, C. Y., Lee, C. P., Tsai, Y. C., et al. (2026). A Minute-Level Analysis Between Environmental Gamma Dose Rate and Precipitation. IEEE Access, 14, 16625–16639. https://doi.org/10.1109/ACCESS.2025.3649414"
+  },
+  "Takeuchi1982": {
+    "intext_author": "Takeuchi and Katase",
+    "full_ref": "Takeuchi, N., and Katase, A. (1982). Rainout-Washout Model for Variation of Environmental Gamma-Ray Intensity by Precipitation. J. Nucl. Sci. Technol., 19, 393–409. https://doi.org/10.1080/18811248.1982.9734160"
+  },
+  "Currie1968": {
+    "intext_author": "Currie",
+    "full_ref": "Currie, L. A. (1968). Limits for qualitative detection and quantitative determination. Application to radiochemistry. Anal. Chem., 40, 586–593. https://doi.org/10.1021/ac60259a007"
+  },
+  "Detwiler2015": {
+    "intext_author": "Detwiler et al.",
+    "full_ref": "Detwiler, R., Pfund, D., Myjak, M., Kulisek, J., and Seifert, C. (2015). Spectral anomaly methods for aerial detection using KUT nuisance rejection. Nucl. Instrum. Methods Phys. Res. A, 784, 339–345. https://doi.org/10.1016/j.nima.2015.01.040"
+  },
+  "Bandstra2023": {
+    "intext_author": "Bandstra et al.",
+    "full_ref": "Bandstra, M. S., Curtis, J. C., Ghawaly, J. M., Jones, A. C., and Joshi, T. H. Y. (2023). Explaining machine-learning models for gamma-ray detection and identification. PLOS ONE, 18, e0286829. https://doi.org/10.1371/journal.pone.0286829"
+  },
+  "Smith2011": {
+    "intext_author": "Smith et al.",
+    "full_ref": "Smith, A., Lott, N., and Vose, R. (2011). The Integrated Surface Database: Recent Developments and Partnerships. Bull. Amer. Meteor. Soc., 92, 704–708. https://doi.org/10.1175/2011BAMS3015.1"
+  },
+  "Thakur2012": {
+    "intext_author": "Thakur et al.",
+    "full_ref": "Thakur, P., Ballard, S., and Nelson, R. (2012). Radioactive fallout in the United States due to the Fukushima nuclear plant accident. J. Environ. Monit., 14, 1317–1324. https://doi.org/10.1039/c2em11011c"
+  },
+  "Paatero2000": {
+    "intext_author": "Paatero",
+    "full_ref": "Paatero, J. (2000). Wet Deposition of Radon-222 Progeny in Northern Finland Measured with an Automatic Precipitation Gamma Analyser. Radiat. Prot. Dosimetry, 87, 273–280. https://doi.org/10.1093/oxfordjournals.rpd.a033008"
+  },
+  "Frankemolle2025": {
+    "intext_author": "Frankemölle et al.",
+    "full_ref": "Frankemölle, J. P. K. W., Camps, J., De Meutter, P., and Meyers, J. (2025). A Bayesian method for predicting background radiation at environmental monitoring stations in local-scale networks. Geosci. Model Dev., 18, 1989–2003. https://doi.org/10.5194/gmd-18-1989-2025"
+  },
+  "Ayoub2024a": {
+    "intext_author": "Ayoub et al.",
+    "full_ref": "Ayoub, A., Wainwright, H. M., and Sansavini, G. (2024a). Machine learning-enabled weather forecasting for real-time radioactive transport and contamination prediction. Prog. Nucl. Energy, 173, 105255. https://doi.org/10.1016/j.pnucene.2024.105255"
+  },
+  "ICRP74": {
+    "intext_author": "ICRP",
+    "full_ref": "ICRP (1996). Conversion Coefficients for Use in Radiological Protection against External Radiation (ICRP Publication 74). Ann. ICRP, 26, 1–205."
+  },
+  "Eckerman1993": {
+    "intext_author": "Eckerman and Ryman",
+    "full_ref": "Eckerman, K. F., and Ryman, J. C. (1993). External Exposure to Radionuclides in Air, Water, and Soil. Federal Guidance Report No. 12, EPA 402-R-93-081. U.S. Environmental Protection Agency."
+  },
+  "Meng2000": {
+    "intext_author": "Meng and Ramsden",
+    "full_ref": "Meng, L., and Ramsden, D. (2000). An inter-comparison of three spectral-deconvolution algorithms for gamma-ray spectroscopy. IEEE Trans. Nucl. Sci., 47, 1329–1336. https://doi.org/10.1109/23.872973"
+  },
+  "Fjeldsted2024": {
+    "intext_author": "Fjeldsted et al.",
+    "full_ref": "Fjeldsted, A. P., Morrow, T. J., Scott, C., Zhu, Y., Holland, D. E., Hanks, E. M., et al. (2024). A novel methodology for gamma-ray spectra dataset procurement over varying standoff distances and source activities. Nucl. Instrum. Methods Phys. Res. A, 1067, 169681. https://doi.org/10.1016/j.nima.2024.169681"
+  },
+  "Buckton2025": {
+    "intext_author": "Buckton et al.",
+    "full_ref": "Buckton, C., Wyngaardt, S., and Ngxande, M. (2025). Radioisotope compositional analysis using Monte Carlo γ-ray simulations and regression neural network. Appl. Radiat. Isot., 220, 111746. https://doi.org/10.1016/j.apradiso.2025.111746"
+  },
+  "Moszynski2006": {
+    "intext_author": "Moszyński et al.",
+    "full_ref": "Moszyński, M., Nassalski, A., Syntfeld-Każuch, A., Szczęśniak, T., Czarnacki, W., Wolski, D., et al. (2006). Temperature dependences of LaBr3(Ce), LaCl3(Ce) and NaI(Tl) scintillators. Nucl. Instrum. Methods Phys. Res. A, 568, 739–751. https://doi.org/10.1016/j.nima.2006.06.039"
+  },
+  "Wen2024": {
+    "intext_author": "Wen and Zhou",
+    "full_ref": "Wen, S., and Zhou, R. (2024). Temperature Peak-Drift Correction Method for NaI(Tl) Detectors Using the Background Peak. Sensors, 24, 2621. https://doi.org/10.3390/s24082621"
+  },
+  "Ayoub2024b": {
+    "intext_author": "Ayoub et al.",
+    "full_ref": "Ayoub, A., Wainwright, H. M., Wang, L., and Sansavini, G. (2024b). An enhanced Fourier neural operator surrogate for radioactive plume transport forecasting. Stoch. Environ. Res. Risk Assess., 38, 3165–3175. https://doi.org/10.1007/s00477-024-02738-8"
+  },
+  "Bilton2019": {
+    "intext_author": "Bilton et al.",
+    "full_ref": "Bilton, K. J., Joshi, T. H., Bandstra, M. S., Curtis, J. C., Quiter, B. J., Cooper, R. J., et al. (2019). Non-negative matrix factorization of gamma-ray spectra for background modeling, detection, and source identification. IEEE Trans. Nucl. Sci., 66, 827–837. https://doi.org/10.1109/TNS.2019.2907267"
+  },
+  "Sangiorgi2020": {
+    "intext_author": "Sangiorgi et al.",
+    "full_ref": "Sangiorgi, M., Hernández-Ceballos, M. A., Jackson, K., Cinelli, G., Bogucarskis, K., De Felice, L., et al. (2020). The European Radiological Data Exchange Platform (EURDEP): 25 years of monitoring data exchange. Earth Syst. Sci. Data, 12, 109–118. https://doi.org/10.5194/essd-12-109-2020"
+  },
+  "Alamaniotis2024": {
+    "intext_author": "Alamaniotis",
+    "full_ref": "Alamaniotis, M. (2024). Mode-driven explainable artificial intelligence approach for estimating background radiation spectrum in a measurement applicable to nuclear security. Ann. Nucl. Energy, 209, 110849. https://doi.org/10.1016/j.anucene.2024.110849"
+  },
+  "Sun2024": {
+    "intext_author": "Sun et al.",
+    "full_ref": "Sun, J., Niu, D., Liang, J., Hou, X., and Li, L. (2024). Rapid nuclide identification algorithm based on self-attention mechanism neural network. Ann. Nucl. Energy, 207, 110708. https://doi.org/10.1016/j.anucene.2024.110708"
+  },
+  "Abdelhakim2025": {
+    "intext_author": "Abdelhakim",
+    "full_ref": "Abdelhakim, A. (2025). Anomaly detection in gamma-ray radiation spectra using artificial neural network and ant colony optimization. J. Environ. Radioact., 290, 107790. https://doi.org/10.1016/j.jenvrad.2025.107790"
+  },
+  "Karafasoulis2026": {
+    "intext_author": "Karafasoulis and Kyriakis",
+    "full_ref": "Karafasoulis, K., and Kyriakis, A. (2026). Anomaly detection in gamma-ray spectra using autoencoders with small form factor CZT detectors. Appl. Radiat. Isot., 229, 112409. https://doi.org/10.1016/j.apradiso.2025.112409"
+  },
+  "Lalor2026": {
+    "intext_author": "Lalor et al.",
+    "full_ref": "Lalor, P., Adams, H., and Hagen, A. (2026). Sim-to-real supervised domain adaptation for radioisotope identification. Nucl. Instrum. Methods Phys. Res. A, 1083, 171159. https://doi.org/10.1016/j.nima.2025.171159"
+  },
+  "Lye2025": {
+    "intext_author": "Lye et al.",
+    "full_ref": "Lye, A., Ong, T. K. C., Xiao, S., and Chung, K. Y. (2025). Physics-enhanced machine learning for probabilistic risk assessment in nuclear safety: An overview, recent developments, and perspectives. Ann. Nucl. Energy, 222, 111562. https://doi.org/10.1016/j.anucene.2025.111562"
+  },
+  "Ke2017": {
+    "intext_author": "Ke et al.",
+    "full_ref": "Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., et al. (2017). LightGBM: A Highly Efficient Gradient Boosting Decision Tree. Advances in Neural Information Processing Systems (NeurIPS 2017), 30, 3146–3154. https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html"
+  },
+  "Steinhauser2014": {
+    "intext_author": "Steinhauser et al.",
+    "full_ref": "Steinhauser, G., Brandl, A., and Johnson, T. E. (2014). Comparison of the Chernobyl and Fukushima nuclear accidents: a review of the environmental impacts. Sci. Total Environ., 470–471, 800–817."
+  },
+  "Livesay2014": {
+    "intext_author": "Livesay et al.",
+    "full_ref": "Livesay, R. J., Blessinger, C. S., Guzzardo, T. F., and Hausladen, P. A. (2014). Rain-induced increase in background radiation detected by Radiation Portal Monitors. J. Environ. Radioact., 137, 137–141."
+  },
+  "Porstendorfer1994": {
+    "intext_author": "Porstendörfer",
+    "full_ref": "Porstendörfer, J. (1994). Properties and behaviour of radon and thoron and their decay products in the air. J. Aerosol Sci., 25, 219–263."
+  },
+  "Das2025": {
+    "intext_author": "Das et al.",
+    "full_ref": "Das, S., Abgrall, N., Bandstra, M. S., Cooper, R. J., Kim, Y., Rofors, E., et al. (2025). Characterization of precipitation-induced radon progeny deposition events using a city-scale sensor network. arXiv preprint arXiv:2511.17542."
+  },
+  "UNSCEAR2000": {
+    "intext_author": "UNSCEAR",
+    "full_ref": "UNSCEAR (2000). Sources and Effects of Ionizing Radiation. UNSCEAR 2000 Report, Volume II, Annex J: Exposures and Effects of the Chernobyl Accident. United Nations, New York."
+  },
+  "UNSCEAR2014": {
+    "intext_author": "UNSCEAR",
+    "full_ref": "UNSCEAR (2014). Sources, Effects and Risks of Ionizing Radiation. UNSCEAR 2013 Report, Volume I, Annex A: Levels and Effects of Radiation Exposure due to the Nuclear Accident after the 2011 Great East-Japan Earthquake and Tsunami. United Nations, New York."
+  },
+  "Pfund2016": {
+    "intext_author": "Pfund et al.",
+    "full_ref": "Pfund, D. M., Anderson, K. K., Detwiler, R. S., Jarman, K. D., McDonald, B. S., Milbrath, B. D., et al. (2016). Improvements in the method of radiation anomaly detection by spectral comparison ratios. Appl. Radiat. Isot., 110, 174–182. https://doi.org/10.1016/j.apradiso.2015.12.063"
+  },
+  "Barut2026": {
+    "intext_author": "Barut",
+    "full_ref": "Barut, N. Ö. (2026). RadNet Anomaly Detection, Version 1.1.0. Group 7 Open-Source Code Repository."
+  },
+  "Berger1987": {
+    "intext_author": "Berger and Hubbell",
+    "full_ref": "Berger, M. J., and Hubbell, J. H. (1987). XCOM: Photon Cross Sections on a Personal Computer. NBSIR 87-3597, National Bureau of Standards, Gaithersburg, MD."
+  },
+  "Bateman1910": {
+    "intext_author": "Bateman",
+    "full_ref": "Bateman, H. (1910). The solution of a system of differential equations occurring in the theory of radioactive transformations. Proc. Camb. Philos. Soc., 15, 423–427."
+  },
+  "Montgomery2019": {
+    "intext_author": "Montgomery",
+    "full_ref": "Montgomery, D. C. (2019). Introduction to Statistical Quality Control, 8th ed. John Wiley & Sons, Hoboken, NJ."
+  },
+  "Lawson1995": {
+    "intext_author": "Lawson and Hanson",
+    "full_ref": "Lawson, C. L., and Hanson, R. J. (1995). Solving Least Squares Problems (Classics in Applied Mathematics, Vol. 15). Society for Industrial and Applied Mathematics (SIAM), Philadelphia, PA."
+  },
+  "Hersbach2020": {
+    "intext_author": "Hersbach et al.",
+    "full_ref": "Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A., Muñoz-Sabater, J., Nicolas, J., Peubey, C., Radu, R., Schepers, D., Simmons, A., Soci, C., Abdalla, S., Abellan, X., Balsamo, G., Bechtold, P., Biavati, G., Bidlot, J., Bonavita, M., ... Thépaut, J.-N. (2020). The ERA5 global reanalysis. Quarterly Journal of the Royal Meteorological Society, 146(730), 1999–2049."
+  },
+  "Page1954": {
+    "intext_author": "Page",
+    "full_ref": "Page, E. S. (1954). Continuous inspection schemes. Biometrika, 41(1–2), 100–115."
+  }
+}
