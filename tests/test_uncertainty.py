@@ -142,7 +142,8 @@ def test_uncertainty_committed_outputs_exist_and_valid():
     assert (single_df["det_pct_point"] <= single_df["det_boot_ci_high_pct"]).all()
 
     paired_df = pd.read_csv("data/processed/uncertainty_paired_comparisons.csv")
-    assert len(paired_df) == 7
+    assert list(paired_df["comparison_family"]).count("Primary_PreSpecified") == 1
+    assert len(paired_df) == paired_df["comparison_label"].nunique() == 11
     assert "holm_adj_pvalue_det" in paired_df.columns
     assert "holm_adj_pvalue_fa" in paired_df.columns
 

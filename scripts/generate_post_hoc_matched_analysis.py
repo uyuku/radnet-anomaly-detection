@@ -23,12 +23,12 @@ Outputs:
 
 import sys
 from pathlib import Path
-import shutil
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+HOURS_PER_YEAR = 8766.0
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -97,9 +97,25 @@ MODELS = [
 ]
 
 
+class PlumeHours:
+    """Clean and injected scores in the plume hours of one detector, for paired detection."""
+
+    def __init__(self, df_h: pd.DataFrame, plume_ids: pd.Series, det_id: str):
+        sub = df_h[df_h["is_plume_active"] & df_h["is_valid"] & df_h["plume_id"].notna()]
+        self.n_plumes = len(plume_ids)
+        self.plume_index = sub["plume_id"].map({pid: i for i, pid in enumerate(plume_ids)}).to_numpy(dtype=int)
+        self.injected = sub[f"score_inj__{det_id}"].to_numpy(dtype=float)
+        self.clean = sub[f"score_cln__{det_id}"].to_numpy(dtype=float)
+
+    def detected_at(self, tau: float) -> np.ndarray:
+        """1 when some plume hour alarms with the plume and does not alarm without it."""
+        net_alarm = (self.injected >= tau) & (self.clean < tau)
+        return (np.bincount(self.plume_index[net_alarm], minlength=self.n_plumes) > 0).astype(int)
+
+
 def evaluate_detector_at_tau(
     tau: float,
-    det_id: str,
+    plume_hours: "PlumeHours",
     df_p: pd.DataFrame,
     st_groups: dict,
     st_years: float,
@@ -109,9 +125,8 @@ def evaluate_detector_at_tau(
 ) -> dict:
     """Evaluates detection and false alarm rate with true bootstrap CIs at threshold tau."""
     # 1. Detection rate on 200 Family B test plumes
-    plume_peaks = df_p[f"peak_score__{det_id}"].to_numpy()
     p_df = df_p[["station_id", "environment"]].copy()
-    p_df["detected"] = (plume_peaks >= tau).astype(int)
+    p_df["detected"] = plume_hours.detected_at(tau)
 
     if compute_ci:
         det_res = cluster_bootstrap_detection(
@@ -145,7 +160,7 @@ def evaluate_detector_at_tau(
                 m_sub = (s_ym == ym)
                 blocks.append({
                     "false_alarm_episodes": int(ep_start[m_sub].sum()),
-                    "exposure_station_years": float(s_val[m_sub].sum() / 8760.0),
+                    "exposure_station_years": float(s_val[m_sub].sum() / HOURS_PER_YEAR),
                 })
 
     fa_point = round(float(tot_episodes / st_years), 2)
@@ -189,7 +204,7 @@ def main():
     df_p = pd.read_csv(plume_path)
 
     total_valid_hours = float(df_h["is_valid"].sum())
-    st_years = total_valid_hours / 8760.0
+    st_years = total_valid_hours / HOURS_PER_YEAR
     print(f"Total valid test hours: {total_valid_hours:,.0f} ({st_years:.2f} station-years across 5 stations)")
     print(f"Total test plumes: {len(df_p)} (Family B Monte Carlo injections)")
 
@@ -214,21 +229,23 @@ def main():
                 "ym": grp["year_month"].to_numpy(),
             }
 
-        # Sweep a fine candidate threshold grid
+        plume_hours = PlumeHours(df_h, df_p["plume_id"], det_id)
+
+        # Candidate thresholds, dense in the top five percent, where the false-alarm budgets lie
         scores_cln = df_h[f"score_cln__{det_id}"].to_numpy()
         valid_m = df_h["is_valid"].to_numpy(dtype=bool)
         plume_peaks = df_p[f"peak_score__{det_id}"].to_numpy()
 
         all_scores = np.concatenate([scores_cln[valid_m], plume_peaks])
         all_scores = all_scores[np.isfinite(all_scores)]
-        taus = np.unique(np.percentile(all_scores, np.linspace(20, 99.99, 400)))
+        taus = np.unique(np.percentile(all_scores, np.concatenate([np.linspace(20, 95, 100), np.linspace(95, 100, 600)])))
 
         # Fast sweep to map out ROC trajectory
         sweep_pts = []
         for tau in taus:
             eval_fast = evaluate_detector_at_tau(
                 tau=tau,
-                det_id=det_id,
+                plume_hours=plume_hours,
                 df_p=df_p,
                 st_groups=st_groups,
                 st_years=st_years,
@@ -243,7 +260,7 @@ def main():
             best_tau = float(df_sweep.loc[idx, "tau"])
             res = evaluate_detector_at_tau(
                 tau=best_tau,
-                det_id=det_id,
+                plume_hours=plume_hours,
                 df_p=df_p,
                 st_groups=st_groups,
                 st_years=st_years,
@@ -271,7 +288,7 @@ def main():
             tau_c = float(df_sweep.loc[idx, "tau"])
             res_c = evaluate_detector_at_tau(
                 tau=tau_c,
-                det_id=det_id,
+                plume_hours=plume_hours,
                 df_p=df_p,
                 st_groups=st_groups,
                 st_years=st_years,
@@ -325,7 +342,7 @@ def main():
     plt.xlabel(r"Clean Test False Alarms per Station-Year ($\mathrm{yr}^{-1}$)", fontsize=11, fontweight="bold")
     plt.ylabel("Test Plume Detection Rate (%)", fontsize=11, fontweight="bold")
     plt.title(
-        "Post-Hoc Matched Test Detection vs. False-Alarm Curves\n(2023–2025 Test Split, 200 Family B Test Plumes, 12.16 Station-Years)",
+        f"Post-Hoc Matched Test Detection vs. False-Alarm Curves\n(2023–2025 Test Split, {len(df_p)} Family B Test Plumes, {st_years:.2f} Station-Years)",
         fontsize=12,
         pad=12,
     )
@@ -362,7 +379,7 @@ def main():
         "## 2. Methodology & Statistical Rigor",
         "- **Detection CIs:** Stratified cluster bootstrap over test plumes stratified by station and environment ($B = 2{,}000$).",
         "- **False-Alarm Rate CIs:** Station-month block bootstrap on continuous clean test observations ($B = 2{,}000$), counting discrete episode starts before monthly aggregation.",
-        "- **Ground Rules Adherence:** Zero hand-typed values; 100% computed from out-of-sample test scores in `data/processed/test_scores_hourly.csv.gz` and `data/processed/test_scores_per_plume.csv.gz`.",
+        "- **Detection rule:** paired, as in the main tables: at least one plume hour alarms with the plume and does not alarm without it. Data: `data/processed/test_scores_hourly.csv.gz` and `data/processed/test_scores_per_plume.csv.gz`.",
     ])
     out_md = DOCS_DIR / "post_hoc_matched_analysis.md"
     out_md.write_text("\n".join(md_content) + "\n", encoding="utf-8")

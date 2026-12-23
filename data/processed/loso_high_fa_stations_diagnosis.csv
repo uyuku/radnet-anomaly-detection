@@ -1,21 +1,26 @@
 tier_name,held_out_station,episode_category,episode_count,share_pct,modal_top1_feature
-Tier 3 (Weather Fusion),ne_omaha,baseline or gain drift,39,76.47,ratio_r05_r03
-Tier 3 (Weather Fusion),ne_omaha,filter-change adjacent,9,17.65,ratio_r05_r03
-Tier 3 (Weather Fusion),ne_omaha,missing-data adjacent,3,5.88,ratio_r05_r03
-Tier 3 (Weather Fusion),hi_honolulu,baseline or gain drift,105,86.07,ratio_r05_r03
-Tier 3 (Weather Fusion),hi_honolulu,missing-data adjacent,5,4.1,ratio_r05_r03
-Tier 3 (Weather Fusion),hi_honolulu,post-rain,12,9.84,ratio_r05_r03
-Tier 4 (Physics-Motivated Nuclear),hi_honolulu,baseline or gain drift,97,80.83,stripped_excess_r07_z
-Tier 4 (Physics-Motivated Nuclear),hi_honolulu,filter-change adjacent,3,2.5,stripped_excess_r07_z
-Tier 4 (Physics-Motivated Nuclear),hi_honolulu,instrument glitch,1,0.83,stripped_excess_r07_z
-Tier 4 (Physics-Motivated Nuclear),hi_honolulu,missing-data adjacent,13,10.83,stripped_excess_r07_z
-Tier 4 (Physics-Motivated Nuclear),hi_honolulu,post-rain,6,5.0,stripped_excess_r07_z
-Tier 3 (Weather Fusion),ak_anchorage,baseline or gain drift,19,40.43,ratio_r05_r03
-Tier 3 (Weather Fusion),ak_anchorage,filter-change adjacent,5,10.64,share_r07
-Tier 3 (Weather Fusion),ak_anchorage,missing-data adjacent,11,23.4,ratio_r05_r03
-Tier 3 (Weather Fusion),ak_anchorage,post-rain,11,23.4,ratio_r05_r03
-Tier 3 (Weather Fusion),ak_anchorage,rain-coincident,1,2.13,ratio_r05_r03
-Tier 4 (Physics-Motivated Nuclear),ak_anchorage,baseline or gain drift,9,52.94,stripped_excess_r07_z
-Tier 4 (Physics-Motivated Nuclear),ak_anchorage,filter-change adjacent,1,5.88,stripped_excess_r07_z
-Tier 4 (Physics-Motivated Nuclear),ak_anchorage,missing-data adjacent,4,23.53,stripped_excess_r07_z
-Tier 4 (Physics-Motivated Nuclear),ak_anchorage,post-rain,3,17.65,stripped_excess_r07_z
+Tier 3 (Weather Fusion),ne_omaha,baseline or gain drift,31,46.97,ratio_r05_r03
+Tier 3 (Weather Fusion),ne_omaha,filter-change adjacent,14,21.21,ratio_r05_r03
+Tier 3 (Weather Fusion),ne_omaha,missing-data adjacent,4,6.06,share_r07
+Tier 3 (Weather Fusion),ne_omaha,post-rain,8,12.12,share_r07
+Tier 3 (Weather Fusion),ne_omaha,rain-coincident,9,13.64,share_r07
+Tier 3 (Weather Fusion),hi_honolulu,baseline or gain drift,906,69.32,ratio_r05_r03
+Tier 3 (Weather Fusion),hi_honolulu,filter-change adjacent,14,1.07,ratio_r05_r03
+Tier 3 (Weather Fusion),hi_honolulu,instrument glitch,4,0.31,ratio_r05_r03
+Tier 3 (Weather Fusion),hi_honolulu,missing-data adjacent,112,8.57,ratio_r05_r03
+Tier 3 (Weather Fusion),hi_honolulu,post-rain,229,17.52,ratio_r05_r03
+Tier 3 (Weather Fusion),hi_honolulu,rain-coincident,42,3.21,ratio_r05_r03
+Tier 4 (Physics-Motivated Nuclear),hi_honolulu,baseline or gain drift,921,73.92,stripped_excess_r07_z
+Tier 4 (Physics-Motivated Nuclear),hi_honolulu,filter-change adjacent,13,1.04,stripped_excess_r07_z
+Tier 4 (Physics-Motivated Nuclear),hi_honolulu,instrument glitch,3,0.24,stripped_excess_r07_z
+Tier 4 (Physics-Motivated Nuclear),hi_honolulu,missing-data adjacent,138,11.08,stripped_excess_r07_z
+Tier 4 (Physics-Motivated Nuclear),hi_honolulu,post-rain,144,11.56,stripped_excess_r07_z
+Tier 4 (Physics-Motivated Nuclear),hi_honolulu,rain-coincident,27,2.17,stripped_excess_r07_z
+Tier 3 (Weather Fusion),ak_anchorage,baseline or gain drift,5,29.41,ratio_r05_r03
+Tier 3 (Weather Fusion),ak_anchorage,filter-change adjacent,1,5.88,share_r07
+Tier 3 (Weather Fusion),ak_anchorage,missing-data adjacent,6,35.29,ratio_r05_r03
+Tier 3 (Weather Fusion),ak_anchorage,post-rain,4,23.53,ratio_r05_r03
+Tier 3 (Weather Fusion),ak_anchorage,rain-coincident,1,5.88,ratio_r05_r03
+Tier 3 (Weather Fusion),vt_burlington,baseline or gain drift,1,14.29,diff_share_r07_3h
+Tier 3 (Weather Fusion),vt_burlington,filter-change adjacent,3,42.86,share_r03
+Tier 3 (Weather Fusion),vt_burlington,missing-data adjacent,3,42.86,share_r07

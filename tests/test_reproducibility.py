@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 
+@pytest.mark.integration
 def test_readme_claims_match_generated_csvs():
     """Ensures all numbers quoted in README match generated CSVs via recompute_claims.py."""
     result = subprocess.run(

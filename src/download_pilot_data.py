@@ -8,9 +8,63 @@ and logged in DATA_LOG.md per Section 2 Operating Rules.
 import hashlib
 import os
 import stat
+import threading
+import time
 from pathlib import Path
 from datetime import datetime
 import requests
+
+# Generic client identification: no names, course codes or contact details are sent to the data servers.
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; python-requests)"}
+MAX_ATTEMPTS = 5
+
+
+def _reject_unexpected_html(temp_path: Path, target_path: Path) -> None:
+    """Moved archives often answer HTTP 200 with a web page; that must never be saved as data."""
+    with open(temp_path, "rb") as f:
+        head = f.read(64).lstrip().lower()
+    if target_path.suffix != ".html" and head.startswith((b"<!doctype", b"<html", b"<?xml")):
+        raise OSError(f"server returned a web page instead of {target_path.suffix} data")
+
+
+def fetch_to_file(url: str, target_path: Path, timeout: int = 90) -> str:
+    """Stream `url` to `target_path` atomically with exponential backoff; return the SHA-256."""
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = target_path.with_name(f"{target_path.name}.{os.getpid()}-{threading.get_ident()}.tmp")
+    last_error: Exception | None = None
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            hasher = hashlib.sha256()
+            with requests.get(url, headers=HEADERS, stream=True, timeout=timeout) as resp:
+                resp.raise_for_status()
+                with open(temp_path, "wb") as f:
+                    for chunk in resp.iter_content(chunk_size=65536):
+                        if chunk:
+                            f.write(chunk)
+                            hasher.update(chunk)
+            _reject_unexpected_html(temp_path, target_path)
+            if target_path.exists():
+                os.chmod(target_path, stat.S_IRUSR | stat.S_IWUSR)
+            os.replace(temp_path, target_path)
+            os.chmod(target_path, stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
+            time.sleep(0.5)  # stay polite between consecutive requests
+            return hasher.hexdigest()
+        except (requests.RequestException, OSError) as exc:
+            last_error = exc
+            temp_path.unlink(missing_ok=True)
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            if status is not None and 400 <= status < 500 and status != 429:
+                break  # a missing file will not appear on retry
+            if attempt < MAX_ATTEMPTS - 1:
+                wait = 2.0 ** (attempt + 1)
+                print(f"  Attempt {attempt + 1} failed for {url}: {exc}; retrying in {wait:.0f} s")
+                time.sleep(wait)
+    raise RuntimeError(f"Failed to download {url}: {last_error}")
+
+
+def format_size(path: Path) -> str:
+    size = path.stat().st_size
+    return f"{size / (1024 * 1024):.2f} MB" if size >= 1024 * 1024 else f"{size / 1024:.1f} KB"
 
 
 # Master inventory of raw data targets
@@ -81,7 +135,7 @@ DOWNLOAD_TARGETS = [
     # NOAA verification file
     {
         "station": "Birmingham, AL (NOAA KBHM)",
-        "url": "https://www.ncei.noaa.gov/data/global-hourly/access/2024/72228013876.csv",
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/72228013876.csv",
         "filename": "noaa_kbhm_2024.csv",
         "notes": "NOAA NCEI Global-Hourly 2024 for KBHM (72228013876)",
     },
@@ -100,7 +154,7 @@ def update_manifest(filename: str, sha256_hash: str):
                     manifest[parts[1]] = parts[0]
 
     manifest[filename] = sha256_hash
-    with open(manifest_path, "w", encoding="utf-8") as f:
+    with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("# SHA256 Manifest of Raw Downloaded Files\n")
         for fn in sorted(manifest.keys()):
             f.write(f"{manifest[fn]}  {fn}\n")
@@ -132,34 +186,15 @@ def download_raw_file(station: str, url: str, target_filename: str, notes: str) 
     if target_path.exists():
         os.chmod(target_path, stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
         sha256 = hashlib.sha256(target_path.read_bytes()).hexdigest()
-        size_mb = target_path.stat().st_size / (1024 * 1024)
-        size_str = f"{size_mb:.2f} MB" if size_mb >= 1 else f"{target_path.stat().st_size / 1024:.1f} KB"
+        size_str = format_size(target_path)
         update_manifest(target_filename, sha256)
         log_download(station, url, target_filename, sha256, size_str, notes)
         return target_path
 
     print(f"Downloading {url} to {target_path}...")
-    headers = {"User-Agent": "RadNet-Research/1.0 (Mozilla/5.0 compatible)"}
-    resp = requests.get(url, headers=headers, stream=True, timeout=60)
-    resp.raise_for_status()
-
-    temp_path = target_path.with_suffix(".tmp")
-    hasher = hashlib.sha256()
-    with open(temp_path, "wb") as f:
-        for chunk in resp.iter_content(chunk_size=65536):
-            if chunk:
-                f.write(chunk)
-                hasher.update(chunk)
-
-    temp_path.rename(target_path)
-    os.chmod(target_path, stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
-
-    file_hash = hasher.hexdigest()
-    size_mb = target_path.stat().st_size / (1024 * 1024)
-    size_str = f"{size_mb:.2f} MB" if size_mb >= 1 else f"{target_path.stat().st_size / 1024:.1f} KB"
-
+    file_hash = fetch_to_file(url, target_path)
     update_manifest(target_filename, file_hash)
-    log_download(station, url, target_filename, file_hash, size_str, notes)
+    log_download(station, url, target_filename, file_hash, format_size(target_path), notes)
     return target_path
 
 

@@ -1,241 +1,241 @@
 tier_name,detector_id,operating_point,catalog_seed,model_seed,threshold_tau,test_detection_pct,test_fa_per_yr
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,100,42,0.61,86.5,258.22
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,100,42,0.96,43.0,2.22
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,100,42,0.9945,78.0,4.52
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,100,42,0.83,86.0,132.52
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,100,42,0.993,76.5,4.36
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,100,42,0.78,86.5,59.6
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,100,42,0.9905,85.0,8.96
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,100,42,0.97,88.5,14.39
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,100,43,0.62,88.0,241.95
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,100,43,0.96,40.5,2.22
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,100,43,0.99,80.0,8.06
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,100,43,0.8,86.0,63.38
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,100,43,0.988,80.0,6.0
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,100,43,0.81,85.5,45.3
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,100,43,0.9865,85.0,10.69
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,100,43,0.96,88.5,15.7
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,100,44,0.63,88.0,237.34
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,100,44,0.95,45.5,4.36
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,100,44,0.9875,80.5,10.03
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,100,44,0.81,86.5,122.49
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,100,44,0.988,79.5,7.15
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,100,44,0.79,85.5,63.14
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,100,44,0.987,85.5,9.45
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,100,44,0.95,90.5,17.02
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,101,42,0.62,90.5,272.04
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,101,42,0.95,43.0,4.27
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,101,42,0.9915,79.0,2.63
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,101,42,0.98,83.0,13.24
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,101,42,0.9975,69.5,0.25
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,101,42,0.97,84.0,16.44
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,101,42,0.9955,84.0,2.3
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,101,42,0.93,92.0,66.18
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,101,43,0.59,92.0,302.54
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,101,43,0.95,44.0,4.03
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,101,43,0.988,81.5,3.7
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,101,43,0.96,85.5,79.5
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,101,43,0.9875,81.0,2.3
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,101,43,0.95,84.5,47.68
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,101,43,0.9965,80.5,1.64
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,101,43,0.93,91.5,90.51
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,101,44,0.63,90.5,263.65
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,101,44,0.95,43.0,4.11
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,101,44,0.9925,78.0,0.9
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,101,44,0.98,84.0,7.97
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,101,44,0.992,79.5,2.47
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,101,44,0.98,82.5,16.52
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,101,44,0.9915,85.0,6.17
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,101,44,0.91,92.0,72.02
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,102,42,0.68,86.5,211.61
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,102,42,0.95,47.0,3.04
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,102,42,0.997,68.5,1.97
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,102,42,0.97,82.5,20.31
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,102,42,0.98,78.5,11.84
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,102,42,0.88,86.5,154.39
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,102,42,0.99,83.0,6.25
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,102,42,0.96,90.0,13.07
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,102,43,0.69,85.0,207.09
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,102,43,0.95,45.0,3.29
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,102,43,0.997,69.5,1.48
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,102,43,0.96,85.0,34.2
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,102,43,0.984,78.5,5.84
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,102,43,0.89,86.0,94.05
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,102,43,0.987,86.0,7.15
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,102,43,0.92,91.5,19.73
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,102,44,0.69,85.0,203.72
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,102,44,0.95,46.5,3.29
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,102,44,0.9975,68.0,1.48
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,102,44,0.97,83.0,15.87
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,102,44,0.9925,74.5,3.45
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,102,44,0.91,86.0,108.27
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,102,44,0.984,86.5,9.62
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,102,44,0.94,91.0,19.48
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,103,42,0.6,90.5,251.57
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,103,42,0.96,35.0,2.06
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,103,42,0.9815,77.5,4.19
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,103,42,0.96,81.5,63.96
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,103,42,0.96,80.0,8.22
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,103,42,0.87,84.5,83.94
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,103,42,0.995,78.0,3.04
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,103,42,0.88,94.5,52.94
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,103,43,0.6,91.0,249.51
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,103,43,0.96,36.0,2.22
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,103,43,0.994,74.5,1.73
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,103,43,0.981,78.0,13.32
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,103,43,0.96,80.0,7.81
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,103,43,0.89,83.0,66.51
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,103,43,0.994,80.0,3.37
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,103,43,0.86,95.5,36.42
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,103,44,0.61,90.0,248.11
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,103,44,0.96,36.0,2.14
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,103,44,0.996,72.0,0.33
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,103,44,0.95,83.0,16.2
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,103,44,0.98,78.0,5.18
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,103,44,0.9,83.5,69.47
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,103,44,0.993,79.5,3.12
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,103,44,0.86,96.0,43.98
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,104,42,0.63,88.5,231.34
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,104,42,0.95,45.0,4.03
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,104,42,0.97,84.0,21.54
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,104,42,0.93,87.0,129.07
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,104,42,0.985,80.0,15.29
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,104,42,0.88,87.5,143.7
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,104,42,0.9885,88.5,6.91
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,104,42,0.97,91.0,12.58
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,104,43,0.61,89.0,255.59
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,104,43,0.95,44.5,3.21
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,104,43,0.98,82.5,13.65
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,104,43,0.91,87.5,190.98
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,104,43,0.98,82.0,15.78
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,104,43,0.89,89.5,162.53
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,104,43,0.992,87.0,4.85
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,104,43,0.96,92.0,16.52
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,104,44,0.62,90.0,243.18
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,104,44,0.95,45.0,4.19
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,104,44,0.9825,81.0,15.95
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,104,44,0.89,87.5,146.5
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,104,44,0.98,82.5,16.36
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,104,44,0.87,89.0,176.34
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,104,44,0.993,88.5,5.51
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,104,44,0.97,92.5,16.2
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,105,42,0.61,91.0,250.83
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,105,42,0.95,45.5,4.03
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,105,42,0.992,78.5,5.92
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,105,42,0.98,85.0,10.11
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,105,42,0.9885,80.0,7.15
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,105,42,0.97,86.0,30.99
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,105,42,0.982,91.0,8.47
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,105,42,0.84,96.0,30.91
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,105,43,0.55,91.5,312.48
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,105,43,0.95,46.0,4.27
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,105,43,0.9855,82.0,6.91
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,105,43,0.96,87.5,12.99
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,105,43,0.9875,81.0,10.03
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,105,43,0.96,87.5,89.12
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,105,43,0.97,93.0,10.77
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,105,43,0.85,96.0,23.68
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,105,44,0.58,91.0,285.11
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,105,44,0.95,43.5,3.95
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,105,44,0.994,78.0,4.11
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,105,44,0.984,83.0,9.04
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,105,44,0.986,81.5,10.11
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,105,44,0.97,84.0,23.02
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,105,44,0.98,91.0,9.37
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,105,44,0.87,96.0,28.28
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,106,42,0.65,88.5,222.3
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,106,42,0.96,38.0,1.64
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,106,42,0.98,80.0,7.89
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,106,42,0.94,84.0,79.17
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,106,42,0.984,77.0,4.69
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,106,42,0.92,85.0,70.95
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,106,42,0.993,81.0,4.44
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,106,42,0.97,87.5,12.25
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,106,43,0.64,89.0,226.08
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,106,43,0.96,36.0,1.48
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,106,43,0.97,82.0,37.57
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,106,43,0.95,83.0,96.02
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,106,43,0.98,78.0,6.08
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,106,43,0.94,84.5,43.08
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,106,43,0.994,80.0,3.12
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,106,43,0.94,89.0,17.51
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,106,44,0.66,88.0,213.09
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,106,44,0.96,37.5,1.48
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,106,44,0.97,81.5,8.3
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,106,44,0.94,83.0,37.08
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,106,44,0.9825,78.0,5.34
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,106,44,0.93,84.5,54.51
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,106,44,0.9935,82.0,4.85
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,106,44,0.93,91.5,22.85
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,107,42,0.6,94.5,266.53
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,107,42,0.96,37.0,2.14
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,107,42,0.994,76.5,2.8
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,107,42,0.98,83.0,6.33
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,107,42,0.9885,80.0,3.95
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,107,42,0.96,84.5,13.24
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,107,42,0.981,89.0,9.62
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,107,42,0.91,92.0,25.16
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,107,43,0.59,93.5,277.46
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,107,43,0.96,35.5,2.06
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,107,43,0.988,80.0,4.93
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,107,43,0.97,85.0,8.47
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,107,43,0.98,82.5,5.59
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,107,43,0.95,85.0,19.98
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,107,43,0.9935,85.0,5.51
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,107,43,0.9,91.5,22.11
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,107,44,0.6,94.0,264.8
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,107,44,0.96,36.0,2.47
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,107,44,0.9855,80.5,5.67
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,107,44,0.97,85.5,8.71
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,107,44,0.9905,80.0,3.78
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,107,44,0.92,87.5,68.4
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,107,44,0.987,85.5,8.06
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,107,44,0.93,90.5,20.14
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,108,42,0.63,89.0,253.13
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,108,42,0.96,41.5,4.77
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,108,42,0.98,78.5,20.47
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,108,42,0.9,83.5,161.79
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,108,42,0.981,76.5,22.53
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,108,42,0.84,84.5,128.58
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,108,42,0.991,81.0,6.58
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,108,42,0.95,89.0,14.14
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,108,43,0.64,89.0,247.62
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,108,43,0.97,33.0,2.55
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,108,43,0.982,79.0,42.01
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,108,43,0.9,83.5,171.9
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,108,43,0.996,70.0,2.06
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,108,43,0.86,84.5,126.93
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,108,43,0.9905,81.0,6.58
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,108,43,0.93,91.0,18.74
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,108,44,0.61,89.0,275.08
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,108,44,0.97,33.5,2.47
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,108,44,0.9975,68.5,1.81
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,108,44,0.91,75.5,44.56
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,108,44,0.989,75.0,21.95
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,108,44,0.87,84.0,148.39
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,108,44,0.994,78.0,6.08
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,108,44,0.91,93.0,21.87
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,109,42,0.57,89.5,300.73
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,109,42,0.96,40.5,2.88
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,109,42,0.982,79.5,9.87
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,109,42,0.88,88.0,194.43
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,109,42,0.9825,79.0,7.48
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,109,42,0.89,87.5,160.8
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,109,42,0.99,84.5,8.06
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,109,42,0.86,94.0,34.28
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,109,43,0.57,89.5,298.84
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,109,43,0.96,39.5,2.96
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,109,43,0.9915,77.5,21.46
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,109,43,0.9,86.0,80.48
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,109,43,0.987,78.0,4.93
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,109,43,0.87,86.5,183.17
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,109,43,0.9925,82.5,6.08
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,109,43,0.83,95.0,36.58
-Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,109,44,0.57,91.0,296.78
-Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,109,44,0.96,38.5,3.12
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,109,44,0.992,77.0,14.88
-Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,109,44,0.89,82.5,56.56
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,109,44,0.991,77.5,4.11
-Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,109,44,0.9,85.5,201.25
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,109,44,0.9875,85.5,8.96
-Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,109,44,0.84,95.0,41.6
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,100,42,0.55,91.5,319.72
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,100,42,0.96,27.0,1.64
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,100,42,0.9955,74.0,0.66
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,100,42,0.93,85.0,127.43
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,100,42,0.98,83.5,17.68
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,100,42,0.93,86.0,99.31
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,100,42,0.9885,86.0,8.39
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,100,42,0.95,91.5,20.63
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,100,43,0.52,92.5,362.8
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,100,43,0.96,27.5,1.64
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,100,43,0.994,76.0,1.07
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,100,43,0.95,84.0,104.41
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,100,43,0.9965,70.0,0.99
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,100,43,0.93,86.0,86.32
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,100,43,0.9915,84.5,7.07
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,100,43,0.9,94.0,34.78
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,100,44,0.51,93.0,377.1
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,100,44,0.96,28.0,1.32
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,100,44,0.989,80.0,4.85
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,100,44,0.95,83.5,170.51
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,100,44,0.9885,80.5,3.7
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,100,44,0.94,85.5,36.34
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,100,44,0.9885,86.0,8.47
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,100,44,0.89,93.5,35.76
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,101,42,0.54,93.0,330.74
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,101,42,0.96,36.0,1.56
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,101,42,0.9905,81.0,2.38
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,101,42,0.95,87.5,33.79
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,101,42,0.9935,77.0,1.64
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,101,42,0.91,88.0,28.94
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,101,42,0.9925,85.5,5.26
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,101,42,0.91,92.5,27.21
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,101,43,0.56,91.0,300.56
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,101,43,0.96,36.0,1.64
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,101,43,0.9905,80.0,4.11
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,101,43,0.96,87.5,18.17
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,101,43,0.9905,81.0,1.64
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,101,43,0.93,87.5,18.17
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,101,43,0.9895,86.5,7.32
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,101,43,0.9,92.0,24.99
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,101,44,0.56,92.5,305.74
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,101,44,0.96,35.5,1.07
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,101,44,0.987,82.5,4.69
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,101,44,0.95,88.0,39.87
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,101,44,0.9865,82.0,3.86
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,101,44,0.91,88.0,25.9
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,101,44,0.9945,83.5,4.85
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,101,44,0.92,91.0,22.77
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,102,42,0.54,93.0,362.8
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,102,42,0.95,41.0,2.06
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,102,42,0.99,77.5,47.02
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,102,42,0.94,84.5,167.14
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,102,42,0.988,78.0,103.75
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,102,42,0.89,81.0,78.18
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,102,42,0.992,85.0,4.85
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,102,42,0.91,94.5,33.3
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,102,43,0.52,95.0,385.73
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,102,43,0.96,34.0,1.07
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,102,43,0.991,76.5,50.56
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,102,43,0.94,83.0,148.97
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,102,43,0.9875,77.0,32.14
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,102,43,0.9,84.0,134.42
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,102,43,0.984,86.0,9.37
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,102,43,0.9,94.5,37.82
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,102,44,0.53,93.0,369.87
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,102,44,0.96,31.5,0.58
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,102,44,0.9935,74.5,60.1
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,102,44,0.96,77.5,94.62
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,102,44,0.984,79.5,129.73
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,102,44,0.92,81.0,94.71
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,102,44,0.988,86.0,8.88
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,102,44,0.92,92.0,34.78
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,103,42,0.62,88.5,255.1
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,103,42,0.96,34.0,1.56
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,103,42,0.9935,76.5,4.44
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,103,42,0.97,81.5,110.16
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,103,42,0.9945,74.5,4.6
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,103,42,0.95,83.0,125.21
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,103,42,0.9965,77.5,3.86
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,103,42,0.92,95.0,58.95
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,103,43,0.62,87.5,256.91
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,103,43,0.96,36.0,1.89
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,103,43,0.9915,78.5,5.43
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,103,43,0.97,82.0,84.76
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,103,43,0.992,77.0,5.18
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,103,43,0.96,81.5,63.55
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,103,43,0.9955,79.0,6.41
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,103,43,0.92,95.0,54.67
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,103,44,0.59,89.5,288.4
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,103,44,0.96,34.5,1.81
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,103,44,0.9935,76.5,4.27
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,103,44,0.97,82.0,87.14
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,103,44,0.9935,75.0,6.58
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,103,44,0.96,82.5,107.53
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,103,44,0.995,79.5,5.1
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,103,44,0.92,95.0,42.83
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,104,42,0.55,94.5,325.88
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,104,42,0.95,41.0,3.7
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,104,42,0.998,73.0,1.15
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,104,42,0.88,85.0,161.13
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,104,42,0.9965,74.0,3.45
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,104,42,0.88,80.5,92.98
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,104,42,0.9835,88.5,9.87
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,104,42,0.92,93.0,21.79
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,104,43,0.56,93.0,312.57
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,104,43,0.95,41.5,3.95
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,104,43,0.9935,79.5,1.81
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,104,43,0.88,86.5,161.05
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,104,43,0.9975,73.5,1.97
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,104,43,0.85,87.0,146.5
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,104,43,0.9895,86.0,8.47
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,104,43,0.86,94.0,39.71
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,104,44,0.51,95.0,362.96
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,104,44,0.95,41.0,3.12
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,104,44,0.9965,76.5,0.41
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,104,44,0.89,86.5,126.28
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,104,44,0.9965,74.5,2.71
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,104,44,0.84,82.5,114.52
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,104,44,0.9885,86.0,8.63
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,104,44,0.89,94.5,26.88
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,105,42,0.54,93.5,317.33
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,105,42,0.96,32.5,1.32
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,105,42,0.993,76.0,1.4
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,105,42,0.9,86.5,172.48
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,105,42,0.992,75.0,3.37
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,105,42,0.93,85.5,180.95
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,105,42,0.9955,81.5,4.77
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,105,42,0.92,94.5,30.91
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,105,43,0.53,93.5,339.86
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,105,43,0.95,38.0,3.21
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,105,43,0.9935,76.0,1.64
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,105,43,0.95,85.0,162.78
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,105,43,0.986,79.0,24.09
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,105,43,0.94,85.0,158.67
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,105,43,0.993,83.5,7.15
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,105,43,0.9,95.0,35.84
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,105,44,0.51,94.5,355.4
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,105,44,0.95,39.0,3.45
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,105,44,0.9905,79.0,2.71
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,105,44,0.92,87.0,153.49
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,105,44,0.995,73.0,3.21
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,105,44,0.95,83.5,160.15
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,105,44,0.994,83.5,9.13
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,105,44,0.9,95.0,42.42
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,106,42,0.53,93.5,352.27
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,106,42,0.95,32.5,2.3
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,106,42,0.983,78.0,9.95
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,106,42,0.92,84.5,200.76
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,106,42,0.98,77.5,17.18
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,106,42,0.92,84.5,145.02
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,106,42,0.9935,79.5,5.43
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,106,42,0.87,92.5,43.41
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,106,43,0.55,93.0,321.69
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,106,43,0.95,32.5,2.3
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,106,43,0.9925,72.5,4.77
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,106,43,0.91,85.0,161.79
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,106,43,0.97,81.0,12.33
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,106,43,0.9,85.5,140.25
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,106,43,0.996,76.0,2.14
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,106,43,0.85,94.0,42.5
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,106,44,0.56,92.0,310.02
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,106,44,0.95,30.5,1.97
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,106,44,0.991,76.0,9.21
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,106,44,0.93,81.5,110.49
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,106,44,0.98,76.0,6.91
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,106,44,0.93,84.5,80.48
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,106,44,0.993,81.0,5.34
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,106,44,0.88,93.0,40.04
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,107,42,0.58,94.0,320.71
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,107,42,0.96,37.5,1.56
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,107,42,0.91,87.0,105.48
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,107,42,0.85,81.5,70.7
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,107,42,0.89,85.0,98.24
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,107,42,0.82,83.0,71.11
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,107,42,0.9915,84.0,8.3
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,107,42,0.85,95.0,54.59
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,107,43,0.59,92.5,299.99
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,107,43,0.96,39.5,1.64
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,107,43,0.95,86.5,153.41
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,107,43,0.86,84.5,90.1
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,107,43,0.97,82.5,34.69
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,107,43,0.82,88.5,137.95
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,107,43,0.9905,86.0,7.65
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,107,43,0.84,95.5,51.96
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,107,44,0.63,91.5,257.98
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,107,44,0.96,37.0,1.56
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,107,44,0.93,88.0,166.72
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,107,44,0.86,83.0,87.47
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,107,44,0.95,83.5,87.14
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,107,44,0.83,87.5,135.57
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,107,44,0.9945,81.5,4.69
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,107,44,0.84,94.5,53.11
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,108,42,0.59,92.5,278.12
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,108,42,0.95,41.5,3.95
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,108,42,0.9885,77.0,45.87
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,108,42,0.89,71.5,48.92
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,108,42,0.9925,72.5,9.54
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,108,42,0.85,82.0,119.86
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,108,42,0.9965,76.0,4.93
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,108,42,0.9,93.5,28.53
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,108,43,0.59,93.0,274.75
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,108,43,0.96,38.0,2.88
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,108,43,0.9975,69.5,0.9
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,108,43,0.86,77.5,78.1
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,108,43,0.9935,73.0,12.74
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,108,43,0.85,83.0,142.39
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,108,43,0.992,80.5,6.66
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,108,43,0.91,93.0,25.07
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,108,44,0.59,92.5,275.0
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,108,44,0.95,42.5,4.44
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,108,44,0.997,68.5,0.41
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,108,44,0.85,70.5,53.93
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,108,44,0.9945,70.5,5.51
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,108,44,0.83,83.0,111.48
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,108,44,0.9965,77.0,3.78
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,108,44,0.92,91.5,24.17
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,109,42,0.56,91.5,325.31
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,109,42,0.95,40.0,4.11
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,109,42,0.9975,64.5,3.62
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,109,42,0.993,73.0,44.64
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,109,42,0.996,70.0,1.07
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,109,42,0.989,74.5,9.37
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,109,42,0.9975,77.5,1.89
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,109,42,0.89,94.0,41.85
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,109,43,0.51,92.5,370.53
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,109,43,0.95,41.0,4.36
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,109,43,0.997,65.5,2.47
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,109,43,0.988,76.0,83.53
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,109,43,0.9975,67.5,0.49
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,109,43,0.9915,73.0,4.6
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,109,43,0.9945,81.5,8.88
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,109,43,0.91,93.5,42.5
+Tier 1 (Gross),ML_Tier1_Gross,Val_Target_95pct,109,44,0.5,92.5,387.71
+Tier 1 (Gross),ML_Tier1_Gross,Val_FA_Budget_5_per_yr,109,44,0.95,38.5,3.7
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_Target_95pct,109,44,0.9975,64.0,0.33
+Tier 2 (Spectral),ML_Tier2_Spectral,Val_FA_Budget_5_per_yr,109,44,0.99,74.0,35.27
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_Target_95pct,109,44,0.996,69.0,1.56
+Tier 3 (Weather Fusion),ML_Tier3_WeatherFusion,Val_FA_Budget_5_per_yr,109,44,0.988,73.5,15.46
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_Target_95pct,109,44,0.9965,80.0,4.19
+Tier 4 (Physics-Motivated Nuclear),ML_Tier4_PhysicsNuclear,Val_FA_Budget_5_per_yr,109,44,0.92,92.5,39.38

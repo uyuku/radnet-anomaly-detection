@@ -14,8 +14,8 @@ Our findings:
 1. **Fukushima Daiichi Trans-Pacific Fallout (March–May 2011)** is the single documented continental-scale atmospheric fission-product transport event captured by the modern EPA RadNet network.
 2. **Data Availability for 2011**: Hourly 8-channel gamma spectrometry count rates ($R_{02}$–$R_{09}$) and gross counts are **fully available** in EPA RadNet archive files for Pacific and continental stations (e.g., Honolulu, HI; Anchorage, AK; San Diego, CA; Phoenix, AZ; Dallas, TX). Hourly meteorological observations (precipitation, pressure, temperature, dew point) are **fully available** in NOAA ISD AWS Open Data.
 3. **Key Schema Discrepancy**: The `DOSE EQUIVALENT RATE (nSv/h)` field is **completely absent (null)** in all RadNet CSV records prior to 2017. Ambient exposure-rate scintillation probes were deployed nationally in 2017–2019. Consequently, pre-2017 evaluations must test detectors under missing-dose imputation (`dose_present = 0.0`), which our validation pipelines already explicitly accommodate.
-4. **Physical Detectability Reality**: Peak atmospheric activity in the contiguous United States and Hawaii reached $31\text{ mBq/m}^3$ particulate $^{131}\text{I}$ and $96\text{ mBq/m}^3$ total volatile $^{131}\text{I}$ (Thakur et al., 2012). In an ambient semi-infinite cloud geometry, $0.096\text{ Bq/m}^3$ of $^{131}\text{I}$ delivers an immersion dose rate of $\sim 3.6 \times 10^{-5}\text{ nSv/h}$, corresponding to $\approx 0.0005\text{ CPM}$ on a standard 2"$\times$2" $\text{NaI(Tl)}$ detector. Because the ambient background is $1,000–3,000\text{ CPM}$ with single-hour counting Poisson standard deviation $\sigma \approx 4–5\text{ CPM}$, the true ambient immersion excess was $\sim 8,000\times$ below the single-station hourly detection limit. RadNet detections in 2011 were achieved exclusively by high-volume air particulate filters ($>10,000\text{ m}^3$ air volume) analyzed via 24-hour laboratory High-Purity Germanium (HPGe) spectrometry at NAREL.
-5. **Operational Feasibility**: Despite this physical threshold reality, running the frozen models and baselines on the 2011 event window is methodologically mandatory to verify whether detectors avoid false alarms during real-world trans-Pacific events and to confirm theoretical minimum detectable activity (MDA) boundaries.
+4. **Physical Detectability**: Peak concentrations in the United States were $31\text{ mBq/m}^3$ particulate and $96\text{ mBq/m}^3$ gaseous $^{131}\text{I}$ (Thakur et al., 2012). The dose rate from the passing cloud was a few pSv/h, far below the counting noise of one hour (Section 4). The activity collected on the filter gives a larger signal, which depends on the air flow and the local concentration; neither is known for the fixed stations (`docs/fukushima_physics_derivation.md`). RadNet identified the fallout with laboratory analysis of the filters.
+5. **Operational Feasibility**: Running the frozen models and baselines on the 2011 event window is methodologically mandatory to verify whether detectors avoid false alarms during real-world trans-Pacific events and to confirm theoretical minimum detectable activity (MDA) boundaries.
 
 ---
 
@@ -45,7 +45,7 @@ We examined the raw historical ZIP archives downloaded directly from EPA RadNet 
 ```csv
 LOCATION_NAME,SAMPLE COLLECTION TIME,DOSE EQUIVALENT RATE (nSv/h),GAMMA COUNT RATE R02 (CPM),GAMMA COUNT RATE R03 (CPM),GAMMA COUNT RATE R04 (CPM),GAMMA COUNT RATE R05 (CPM),GAMMA COUNT RATE R06 (CPM),GAMMA COUNT RATE R07 (CPM),GAMMA COUNT RATE R08 (CPM),GAMMA COUNT RATE R09 (CPM),STATUS
 ```
-- Energy channels $R_{02}$ ($100–250\text{ keV}$), $R_{03}$ ($250–500\text{ keV}$), $R_{04}$ ($500–750\text{ keV}$), $R_{05}$ ($750–1000\text{ keV}$), $R_{06}$ ($1000–1250\text{ keV}$), $R_{07}$ ($1250–1500\text{ keV}$), $R_{08}$ ($1500–2000\text{ keV}$), $R_{09}$ ($2000–3000\text{ keV}$) are present and populated.
+- Energy channels R02–R09 (100–200, 200–400, 400–600, 600–800, 800–1000, 1000–1400, 1400–1800 and 1800–2200 keV) are present and populated.
 - `DOSE EQUIVALENT RATE (nSv/h)` is 100% empty across all rows in 2011.
 
 ### 3.2 NOAA Integrated Surface Database (ISD) Weather
@@ -75,15 +75,13 @@ Could any near-real-time fixed gamma monitor have detected the Fukushima plume i
    - $^{131}\text{I}$ immersion dose rate coefficient: $h_{sub} = 1.82 \times 10^{-14}\text{ Sv}\cdot\text{m}^3/(\text{Bq}\cdot\text{s}) = 6.552 \times 10^{-2}\text{ nSv/h per Bq/m}^3$.
    - At measured peak particulate $C = 0.031\text{ Bq/m}^3$ (and total volatile $C = 0.096\text{ Bq/m}^3$), the ambient submersion dose rate excess is:
      $$\dot{D}_{sub} = 0.031 \times 0.06552 = 2.03 \times 10^{-3}\text{ nSv/h} = 2.03\text{ pSv/h} \quad (\text{total volatile: } 6.29\text{ pSv/h})$$
-   - Converting to detector count rate via the empirical station calibration slope ($0.0134\text{ nSv/h per CPM}$):
-     $$\Delta \text{CPM}_{cloud} = \frac{0.00203\text{ nSv/h}}{0.0134\text{ nSv/h per CPM}} \approx 0.15\text{ CPM} \quad (\text{total volatile: } \approx 0.47\text{ CPM})$$
+   - The conversion to count rates and the signal of the activity on the filter are calculated by `scripts/compute_fukushima_physics.py` (output `data/processed/fukushima_physics_recomputation.json`, discussed in Section 4.6 of the report).
 
 3. **Ground Deposition via Precipitation**:
    Precipitation scavenging deposited trace $^{131}\text{I}$ and $^{134/137}\text{Cs}$ onto the ground surface in precipitation events during late March and April 2011. Peak rainwater concentrations in the Pacific Northwest reached $\approx 10–50\text{ Bq/L}$. However, distributed across ground area, the surface terrestrial excess remained $< 0.1\text{ CPM}$, completely swamped by the $+200\text{ to }+800\text{ CPM}$ natural radon daughter ($^{214}\text{Pb}$, $^{214}\text{Bi}$) washout that accompanies any rainfall.
 
 4. **Conclusion on Detectability**:
-   The physical reality is that **no ambient single-station near-real-time gross gamma detector in North America could have registered the 2011 Fukushima plume immersion above natural environmental noise**. While single-hour Poisson counting noise is $\sigma_{\text{Poisson}} = \sqrt{\text{rate}/60} \approx 4.5\text{--}5.7\text{ CPM}$, natural environmental radon baseline variations ($\sigma_{\text{env}} \approx 130\text{ CPM}$ at Honolulu) swamp the $0.15\text{ CPM}$ immersion excess by three orders of magnitude. Active filter accumulation produces $\approx 17\text{ CPM}$ in Channel 3 after 24h, but automatic periodic filter tape advances prevent sustained multi-day integration.
-   Consequently, if an anomaly detector flags an alarm during March–April 2011, it is responding to either (a) natural radon washout during coincident precipitation, or (b) an operational/background artifact, **not** to the radiological excess of the Fukushima plume. Demonstrating this empirically in our frozen detector test provides vital real-world grounding for the project's limitation analysis.
+   The passing cloud cannot be seen by a single station. The activity on the filter could be visible in R03 at a concentration of several mBq/m³ during a whole day, until the filter is changed. The concentration at the fixed stations is not known hour by hour, so neither an alarm nor its absence in March and April 2011 proves anything about the detectors.
 
 ---
 

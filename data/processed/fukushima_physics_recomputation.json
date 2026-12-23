@@ -1,86 +1,68 @@
 {
   "submersion_dose": {
-    "source": "Federal Guidance Report No. 12 (EPA 402-R-93-081, 1993), Table III.1",
-    "nuclide": "I-131",
-    "h_sub_sv_m3_per_bq_s": 1.82e-14,
-    "h_sub_nsvh_per_bq_m3": 0.06552,
-    "c_air_bq_m3": 0.031,
-    "dose_rate_submersion_nsvh": 0.00203112,
+    "air_concentration_mbq_m3": 31.0,
+    "coefficient_sv_m3_per_bq_s": 1.82e-14,
     "dose_rate_submersion_psvh": 2.031,
-    "previous_flawed_value_nsvh": 6.3e-06,
-    "discrepancy_factor": 322.4,
-    "ambient_excess_cpm_submersion": 0.1516,
-    "conclusion": "Immersion dose rate (2.03 pSv/h) corresponds to ~0.15 CPM ambient excess (at 0.0134 nSv/h per CPM), completely undetectable against 50-100 nSv/h background."
+    "slope_nsvh_per_cpm": 0.01349,
+    "ambient_excess_cpm_submersion": 0.1506
   },
   "filter_accumulation": {
-    "flow_rate_m3_per_h": 60.0,
-    "flow_rate_range_cfm": [
-      30.0,
-      40.0
-    ],
-    "flow_rate_range_m3_h": [
+    "hours": 24.0,
+    "flow_m3_h": 60.0,
+    "flow_range_m3_h": [
       51.0,
       68.0
     ],
-    "flow_rate_status": "UNVERIFIED: EPA RadNet continuous sampler nominal flow rate ~35 CFM / ~60 m^3/h",
-    "f_particulate_nominal": 0.25,
-    "f_particulate_range": [
-      0.15,
-      0.35
+    "retention": 0.95,
+    "retention_range": [
+      0.9,
+      1.0
     ],
-    "photopeak_eff_r03_nominal": 0.025,
-    "photopeak_eff_r03_range": [
-      0.015,
-      0.035
-    ],
-    "activity_drawn_24h_bq": 44.64,
-    "activity_particulate_24h_bq": 11.16,
-    "cpm_excess_channel3_24h_nominal": 16.7,
-    "cpm_excess_channel3_24h_range": [
-      5.1,
-      37.2
-    ],
-    "cpm_excess_gross_24h_nominal": 30.1,
-    "cpm_excess_gross_24h_range": [
-      10.2,
-      63.7
-    ],
-    "cpm_excess_channel3_100h": 69.8,
-    "cpm_excess_gross_100h": 125.5,
-    "poisson_hourly_sd_honolulu_cpm": 5.66,
-    "poisson_hourly_sd_network_cpm_range": [
-      5.77,
-      10.8
-    ],
-    "natural_environmental_sd_honolulu_cpm": 129.7,
-    "conclusion": "Filter accumulation could produce a measurable signal (nominal ~17 CPM in Ch3 after 24h, range 7-36 CPM) exceeding hourly Poisson counting noise (~5.7 CPM), but remains masked by natural environmental baseline variability (~130 CPM SD at Honolulu) and periodic filter tape advances."
-  },
-  "honolulu_march21_alarms": {
-    "alarms_count": 2,
-    "first_alarm_utc": "2011-03-21 07:00:00",
-    "alarm_records": [
-      {
-        "dt": "2011-03-21 07:00:00",
-        "gross_cpm": 2432.0,
-        "precip_1h_mm": 0.0,
-        "hours_since_rain": 37.0,
-        "score_t4": 0.9156874890822644,
-        "score_t3": 0.0189294851728975,
-        "alarm_t4": 1
+    "activity_on_filter_bq": 42.41,
+    "counts_per_decay": {
+      "A": {
+        "r03": 0.1696,
+        "gross": 0.2056
       },
+      "B": {
+        "r03": 0.0566,
+        "gross": 0.0793
+      }
+    },
+    "r03_cpm": 287.8,
+    "r03_cpm_range": [
+      115.9,
+      515.0
+    ],
+    "gross_cpm": 362.5,
+    "gross_cpm_range": [
+      162.4,
+      624.2
+    ],
+    "limit_mbq_m3": 10.64
+  },
+  "honolulu_before_event": {
+    "dry_hours": 1529,
+    "r03_mean_cpm": 690.5,
+    "r03_counting_noise_cpm": 3.39,
+    "r03_natural_sd_cpm": 32.9,
+    "gross_mean_cpm": 2421.0,
+    "gross_counting_noise_cpm": 6.35,
+    "gross_natural_sd_cpm": 109.8
+  },
+  "honolulu_event_alarms": {
+    "event_alarms": 1,
+    "first_alarm_utc": "2011-03-21 08:00:00",
+    "threshold": 0.9483,
+    "alarm_hours": [
       {
         "dt": "2011-03-21 08:00:00",
         "gross_cpm": 2452.0,
         "precip_1h_mm": 0.0,
-        "hours_since_rain": 38.0,
-        "score_t4": 0.9529795855618964,
-        "score_t3": 0.0149106008539116,
-        "alarm_t4": 1
+        "hours_since_rain": NaN,
+        "score_t4": 0.9622,
+        "other_detector": false
       }
-    ],
-    "threshold_actually_loaded": 0.8719,
-    "threshold_written_in_protocol": 0.5802,
-    "threshold_discrepancy_documented": true,
-    "interpretation": "Honolulu triggered 2 alarms under Tier 4 on March 21 (07:00 and 08:00 UTC) with scores 0.9157 and 0.9530. Both occurred during dry weather (precip = 0 mm, 37-38 hours after rain). These alarms reflect subtle PMT baseline shifts in the maritime background rather than verified Fukushima plume detection, as Tier 3, Tier 2, and B4c remained unalarmed."
+    ]
   }
 }

@@ -31,6 +31,7 @@ import numpy as np
 import lightgbm as lgb
 import time
 
+from src.classifier import fit_classifier, make_classifier
 from src.feature_engineering import (
     compute_features_for_series,
     TIER_1_FEATURES,
@@ -39,7 +40,6 @@ from src.feature_engineering import (
     TIER_4_NUCLEAR_FEATURES,
     STATION_DRY_BASELINES,
 )
-
 STATIONS = [
     {"id": "al_birmingham", "name": "Birmingham, AL"},
     {"id": "dc_washington", "name": "Washington, DC"},
@@ -114,20 +114,8 @@ def train_tier_model(X_train: pd.DataFrame, y_train: pd.Series, tier_name: str) 
     """
     print(f"Training {tier_name} model on {len(X_train)} samples with {X_train.shape[1]} features...")
     t0 = time.time()
-    clf = lgb.LGBMClassifier(
-        n_estimators=150,
-        learning_rate=0.05,
-        num_leaves=31,
-        max_depth=6,
-        min_child_samples=50,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        class_weight="balanced",
-        random_state=42,
-        n_jobs=1,
-        verbose=-1,
-    )
-    clf.fit(X_train, y_train)
+    clf = make_classifier(42)
+    clf = fit_classifier(clf, X_train, y_train)
     print(f"Finished {tier_name} training in {time.time() - t0:.2f}s.")
     return clf
 

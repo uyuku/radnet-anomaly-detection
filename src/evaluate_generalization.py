@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from src.classifier import fit_classifier, make_classifier
 from src.baselines import score_b4c_radon_projection_combined
 from src.detector_response import (
     apply_counting_noise,
@@ -32,6 +33,7 @@ from src.feature_engineering import (
     TIER_4_NUCLEAR_FEATURES,
     compute_features_for_series,
 )
+from src.frame_store import FrameStore
 from src.generalization_tampa import (
     SPECTRAL_SHARE_COLS,
     apply_normalization_variant,
@@ -49,7 +51,6 @@ from src.nuclear_physics import (
 )
 from src.synthetic_injection import classify_snr_bin
 from src.uncertainty import clopper_pearson_ci, exact_poisson_rate_ci
-
 HOURS_PER_YEAR = 8766.0
 LABEL_MAP = {"normal": 0, "radon_washout": 1, "fission_product": 2}
 
@@ -165,7 +166,7 @@ def _generate_extended_station_catalog(
     preceding 24 h, rain plumes have at least one hour >= 1 mm during passage.
 
     Known differences from the pilot catalog (documented in
-    docs/phase6_generalization_summary.md): no filter-reset steps are modelled for
+    Section 4.5 of the report): no filter-reset steps are modelled for
     extended stations, and `hours_since_last_detected_drop` is not computed (NaN).
     """
     rng = np.random.default_rng(seed)
@@ -183,7 +184,7 @@ def _generate_extended_station_catalog(
         valid = (df_m["has_radnet_obs"].fillna(False).astype(bool) & df_m["rad_complete_channels"].fillna(False).astype(bool)).to_numpy()
         precip = df_m["precip_1h_mm"].fillna(0.0).to_numpy(dtype=float)
         precip_24 = pd.Series(precip).rolling(24, min_periods=1).sum().to_numpy()
-        sigma_168h = df_m["gross_cpm"].rolling(168, min_periods=24).std().bfill().fillna(250.0).to_numpy()
+        sigma_168h = df_m["gross_cpm"].rolling(168, min_periods=24).std().ffill().fillna(250.0).to_numpy()
         n = len(df_m)
         occupied = np.zeros(n, dtype=bool)
         st_b = all_baselines[st_id]
@@ -266,13 +267,13 @@ def _build_11station_features(
     catalog_df: pd.DataFrame,
     merged_by_station: dict[str, pd.DataFrame],
     all_baselines: dict[str, Any],
+    store: FrameStore,
     seed: int = 42,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     """
     Constructs train/val and test feature packages across all 11 stations.
-    For stations with existing `labeled_{st_id}_{train|test}.csv.gz` on disk, loads
-    those directly; for newly added extended stations, injects the realistic plumes
-    and caches `labeled_{st_id}_{train|test}.csv.gz`.
+    Pilot stations use the labelled files written by `artifact_tests.py`. The extended
+    stations are rebuilt on every run, so a changed catalog can never meet old files.
     """
     STATION_DRY_BASELINES.update(all_baselines)
     rng = np.random.RandomState(seed + 777)
@@ -288,13 +289,13 @@ def _build_11station_features(
         tr_path = Path(f"data/processed/labeled_{st_id}_train.csv.gz")
         te_path = Path(f"data/processed/labeled_{st_id}_test.csv.gz")
 
-        if tr_path.exists() and te_path.exists():
+        if st in PILOT_STATIONS:
             df_tr = pd.read_csv(tr_path)
             df_te = pd.read_csv(te_path)
             df_tr["dt"] = pd.to_datetime(df_tr["dt"])
             df_te["dt"] = pd.to_datetime(df_te["dt"])
         else:
-            df = merged_by_station[st_id]
+            df = merged_by_station.pop(st_id)
             st_base = all_baselines[st_id]
             mu_dry = float(st_base["mu"])
             sigma_dry = float(st_base["sigma"])
@@ -391,6 +392,10 @@ def _build_11station_features(
                 feats_te_inj[rc] = df_te[rc].to_numpy(dtype=float)
                 feats_te_cln[rc] = df_te[rc].to_numpy(dtype=float)
 
+        feats_tr_inj, feats_tr_cln, feats_te_inj, feats_te_cln, df_tr, df_te = (
+            store.put(frame) for frame in (feats_tr_inj, feats_tr_cln, feats_te_inj, feats_te_cln, df_tr, df_te)
+        )
+
         valid_tr = (feats_tr_inj["has_radnet_obs"].astype(bool) & feats_tr_inj["rad_complete_channels"].astype(bool))
         m_tr = (valid_tr & (df_tr["dt"] < "2021-01-01") & feats_tr_inj["label"].isin(LABEL_MAP.keys())).to_numpy(dtype=bool)
         m_val_calendar = ((df_tr["dt"] >= "2021-01-01") & (df_tr["dt"] < "2023-01-01")).to_numpy(dtype=bool)
@@ -450,22 +455,8 @@ def _build_11station_features(
 
 
 def _train_lgbm(X: pd.DataFrame, y: np.ndarray, seed: int = 42) -> lgb.LGBMClassifier:
-    clf = lgb.LGBMClassifier(
-        objective="multiclass",
-        num_class=3,
-        n_estimators=150,
-        learning_rate=0.05,
-        num_leaves=31,
-        max_depth=6,
-        min_child_samples=50,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        class_weight="balanced",
-        random_state=seed,
-        n_jobs=4,
-        verbose=-1,
-    )
-    clf.fit(X, y)
+    clf = make_classifier(seed)
+    clf = fit_classifier(clf, X, y)
     return clf
 
 
@@ -504,7 +495,7 @@ def _select_val_threshold(
     return float(grid[best_i])
 
 
-def run_generalization_pipeline() -> None:
+def run_generalization_pipeline(store: FrameStore) -> None:
     print("=== Loading 11 Stations (5 Pilot + 6 Extended) & Computing Baselines/Features ===")
     with open("data/processed/station_dry_baselines_train_only.json", "r") as f:
         all_baselines = json.load(f)
@@ -518,7 +509,8 @@ def run_generalization_pipeline() -> None:
         df_m = pd.read_csv(f"data/processed/merged_{st_id}_2017_2025.csv.gz")
         df_m["dt"] = pd.to_datetime(df_m["utc_hour"])
         df_m = df_m.sort_values("dt").reset_index(drop=True)
-        merged_by_station[st_id] = df_m
+        if st in EXTENDED_STATIONS:
+            merged_by_station[st_id] = df_m
 
         if st_id not in all_baselines:
             all_baselines[st_id] = _compute_station_dry_baseline_from_window(df_m, "2017-01-01", "2021-01-01")
@@ -539,17 +531,15 @@ def run_generalization_pipeline() -> None:
 
     base_catalog = pd.read_csv("data/processed/synthetic_injection_catalog.csv")
     ext_cat_path = Path("data/processed/extended_synthetic_injection_catalog.csv")
-    if ext_cat_path.exists():
-        full_catalog = pd.read_csv(ext_cat_path)
-    else:
-        full_catalog = _generate_extended_station_catalog(merged_by_station, base_catalog, all_baselines, seed=42)
-        full_catalog.to_csv(ext_cat_path, index=False)
+    full_catalog = _generate_extended_station_catalog(merged_by_station, base_catalog, all_baselines, seed=42)
+    full_catalog.to_csv(ext_cat_path, index=False)
     print(f"Full 11-station catalog ready ({len(full_catalog)} plumes)")
 
     tr_all, te_all = _build_11station_features(
         full_catalog,
         merged_by_station,
         all_baselines,
+        store,
         seed=42,
     )
 
@@ -564,10 +554,10 @@ def run_generalization_pipeline() -> None:
         f_cln = tr_all[st_id]["feats_cln"]
         m_fit = tr_all[st_id]["m_tr"] & f_cln["gross_cpm"].notna().to_numpy()
         station_fit_clean_stats[st_id] = compute_clean_feature_stats(f_cln, m_fit, TIER_4_NUCLEAR_FEATURES)
-        tr_168h_inj[st_id] = apply_normalization_variant(tr_all[st_id]["feats_inj"], "local_168h_baseline")
-        tr_168h_cln[st_id] = apply_normalization_variant(tr_all[st_id]["feats_cln"], "local_168h_baseline")
-        te_168h_inj[st_id] = apply_normalization_variant(te_all[st_id]["feats_inj"], "local_168h_baseline")
-        te_168h_cln[st_id] = apply_normalization_variant(te_all[st_id]["feats_cln"], "local_168h_baseline")
+        tr_168h_inj[st_id] = store.put(apply_normalization_variant(tr_all[st_id]["feats_inj"], "local_168h_baseline"), TIER_4_NUCLEAR_FEATURES)
+        tr_168h_cln[st_id] = store.put(apply_normalization_variant(tr_all[st_id]["feats_cln"], "local_168h_baseline"), TIER_4_NUCLEAR_FEATURES)
+        te_168h_inj[st_id] = store.put(apply_normalization_variant(te_all[st_id]["feats_inj"], "local_168h_baseline"), TIER_4_NUCLEAR_FEATURES)
+        te_168h_cln[st_id] = store.put(apply_normalization_variant(te_all[st_id]["feats_cln"], "local_168h_baseline"), TIER_4_NUCLEAR_FEATURES)
 
     # -------------------------------------------------------------------------
     # Part A: Diagnose Held-Out Tampa (Tier 3 and Tier 4) + Gain-Drift Hypothesis
@@ -678,7 +668,7 @@ def run_generalization_pipeline() -> None:
     tampa_test_slices = [{"indices": sl[1]} for sl in te_all["fl_tampa"]["test_inj_slices"]]
     tampa_vm = te_all["fl_tampa"]["valid"].to_numpy(dtype=bool)
     pool_clean_stats_4st = compute_clean_feature_stats(
-        pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"]] for s in non_tampa_ids], ignore_index=True),
+        pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"], TIER_4_NUCLEAR_FEATURES] for s in non_tampa_ids], ignore_index=True),
         np.ones(sum(int(tr_all[s]["m_tr"].sum()) for s in non_tampa_ids), dtype=bool),
         TIER_4_NUCLEAR_FEATURES,
     )
@@ -804,8 +794,9 @@ def run_generalization_pipeline() -> None:
                 train_ids = [s for s in pilot_ids if s != held_id]
 
                 # Compute pool stats on the 4 training stations' 2017-2020 clean fit hours
-                pool_df = pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"]] for s in train_ids], ignore_index=True)
+                pool_df = pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"], TIER_4_NUCLEAR_FEATURES] for s in train_ids], ignore_index=True)
                 pool_stats = compute_clean_feature_stats(pool_df, np.ones(len(pool_df), dtype=bool), TIER_4_NUCLEAR_FEATURES)
+                del pool_df
 
                 x_tr_list, y_tr_list = [], []
                 val_cln_v, val_inj_v, val_vm_v = {}, {}, {}
@@ -849,8 +840,9 @@ def run_generalization_pipeline() -> None:
     for held_st in PILOT_STATIONS:
         held_id = held_st["id"]
         train_ids = [s for s in pilot_ids if s != held_id]
-        pool_df = pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"]] for s in train_ids], ignore_index=True)
+        pool_df = pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"], TIER_4_NUCLEAR_FEATURES] for s in train_ids], ignore_index=True)
         pool_stats = compute_clean_feature_stats(pool_df, np.ones(len(pool_df), dtype=bool), TIER_4_NUCLEAR_FEATURES)
+        del pool_df
 
         x_tr_b = pd.concat([tr_all[s]["feats_inj"].loc[tr_all[s]["m_tr"], TIER_4_NUCLEAR_FEATURES] for s in train_ids], ignore_index=True)
         y_tr_b = np.concatenate([tr_all[s]["feats_inj"].loc[tr_all[s]["m_tr"], "label"].map(LABEL_MAP).to_numpy(dtype=int) for s in train_ids])
@@ -934,8 +926,9 @@ def run_generalization_pipeline() -> None:
         held_id = held_st["id"]
         train_ids = [s for s in all_11_ids if s != held_id]
 
-        pool_df = pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"]] for s in train_ids], ignore_index=True)
+        pool_df = pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"], TIER_4_NUCLEAR_FEATURES] for s in train_ids], ignore_index=True)
         pool_stats = compute_clean_feature_stats(pool_df, np.ones(len(pool_df), dtype=bool), TIER_4_NUCLEAR_FEATURES)
+        del pool_df
 
         x_tr_11 = pd.concat([tr_all[s]["feats_inj"].loc[tr_all[s]["m_tr"], TIER_4_NUCLEAR_FEATURES] for s in train_ids], ignore_index=True)
         y_tr_11 = np.concatenate([tr_all[s]["feats_inj"].loc[tr_all[s]["m_tr"], "label"].map(LABEL_MAP).to_numpy(dtype=int) for s in train_ids])
@@ -1032,6 +1025,7 @@ def run_generalization_pipeline() -> None:
             # Also evaluate Zero-Shot Local-168h Normalized transfer on 11-station LOSO
             x_tr_168 = pd.concat([tr_168h_inj[s].loc[tr_all[s]["m_tr"], f_cols] for s in train_ids], ignore_index=True)
             clf_168 = _train_lgbm(x_tr_168, y_tr_11, seed=42)
+            del x_tr_168
             vp_cln_168 = {s: clf_168.predict_proba(tr_168h_cln[s][f_cols])[tr_all[s]["m_val_calendar"], 2] for s in train_ids}
             vp_inj_168 = {s: clf_168.predict_proba(tr_168h_inj[s][f_cols])[:, 2] for s in train_ids}
             tau_168 = _select_val_threshold(vp_cln_168, vp_inj_168, val_vm_11, v_slices_11, target_det=0.90)
@@ -1100,15 +1094,16 @@ def run_generalization_pipeline() -> None:
                 })
         pd.DataFrame(hfa_rows).to_csv("data/processed/loso_high_fa_stations_diagnosis.csv", index=False)
 
-    # Leave-One-Climate-Out (LOCO) across the 7 climate groups
+    # Leave-One-Climate-Out (LOCO) across the climate groups
     climate_groups = sorted(list({s["climate_group"] for s in ALL_11_STATIONS}))
     loco_rows = []
     for c_grp in climate_groups:
         held_ids = [s["id"] for s in ALL_11_STATIONS if s["climate_group"] == c_grp]
         train_ids = [s["id"] for s in ALL_11_STATIONS if s["climate_group"] != c_grp]
 
-        pool_df = pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"]] for s in train_ids], ignore_index=True)
+        pool_df = pd.concat([tr_all[s]["feats_cln"].loc[tr_all[s]["m_tr"], TIER_4_NUCLEAR_FEATURES] for s in train_ids], ignore_index=True)
         pool_stats = compute_clean_feature_stats(pool_df, np.ones(len(pool_df), dtype=bool), TIER_4_NUCLEAR_FEATURES)
+        del pool_df
         x_tr_c = pd.concat([tr_all[s]["feats_inj"].loc[tr_all[s]["m_tr"], TIER_4_NUCLEAR_FEATURES] for s in train_ids], ignore_index=True)
         y_tr_c = np.concatenate([tr_all[s]["feats_inj"].loc[tr_all[s]["m_tr"], "label"].map(LABEL_MAP).to_numpy(dtype=int) for s in train_ids])
         v_slices_c = [sl for s in train_ids for sl in tr_all[s]["val_inj_slices"]]
@@ -1125,6 +1120,7 @@ def run_generalization_pipeline() -> None:
 
             x_tr_c_168 = pd.concat([tr_168h_inj[s].loc[tr_all[s]["m_tr"], f_cols] for s in train_ids], ignore_index=True)
             clf_c_168 = _train_lgbm(x_tr_c_168, y_tr_c, seed=42)
+            del x_tr_c_168
             vp_cln_c168 = {s: clf_c_168.predict_proba(tr_168h_cln[s][f_cols])[tr_all[s]["m_val_calendar"], 2] for s in train_ids}
             vp_inj_c168 = {s: clf_c_168.predict_proba(tr_168h_inj[s][f_cols])[:, 2] for s in train_ids}
             tau_c_168 = _select_val_threshold(vp_cln_c168, vp_inj_c168, val_vm_c, v_slices_c, target_det=0.90)
@@ -1204,8 +1200,14 @@ def run_generalization_pipeline() -> None:
     temp_st_year_rows = []
 
     detectors_temporal: list[tuple[str, Any, list[str], float, float]] = []
-    # Add B4c
-    detectors_temporal.append(("B4c: Radon Projection + Peak Channel Z (Non-ML)", None, [], 1.155291, 0.888908))
+    # B4c thresholds come from the same validation tables as every other baseline.
+    b4c_det = pd.read_csv("data/processed/baseline_matched_detection_table.csv").query(
+        "detector_id == 'B4c_RadonProjection_Combined' and val_target_detection_pct == 95.0"
+    )["threshold_tau"].item()
+    b4c_fa = pd.read_csv("data/processed/baseline_matched_fa_table.csv").query(
+        "detector_id == 'B4c_RadonProjection_Combined' and val_fa_budget_per_yr == 5.0"
+    )["threshold_tau"].item()
+    detectors_temporal.append(("B4c: Radon Projection + Peak Channel Z (Non-ML)", None, [], b4c_det, b4c_fa))
     for t_name, f_cols in [
         ("Tier 2 (Spectral)", TIER_2_FEATURES),
         ("Tier 3 (Weather Fusion)", TIER_3_FEATURES),
@@ -1475,4 +1477,4 @@ def _plot_tampa_spectral_drift_and_calibration(
 
 
 if __name__ == "__main__":
-    run_generalization_pipeline()
+    run_generalization_pipeline(FrameStore())

@@ -1,7 +1,7 @@
 """
-Computes FROZEN train-only dry baselines (2017-2022) and fit-fold (2017-2020)
-8-channel Radon Washout Basis Spectra per station, writing
-data/processed/station_dry_baselines_train_only.json.
+Computes the frozen station baselines from the 2017-2020 fit fold only: dry gross, dose and
+channel statistics, the 8-channel radon washout basis, and the dose-rate coupling slope.
+Writes data/processed/station_dry_baselines_train_only.json.
 
 These baselines are used by:
   - feature_engineering.py  (z_score_global_dry, dose_to_gross_ratio,
@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import numpy as np
 import pandas as pd
 
+from src.calibrate_dose_coupling import fit_dose_slope
 from src.nuclear_physics import (
     CHANNELS,
     DEFAULT_RADON_BASIS,
@@ -32,16 +33,7 @@ from src.nuclear_physics import (
 
 STATIONS = ["al_birmingham", "dc_washington", "ca_san_diego", "tx_dallas", "fl_tampa"]
 FIT_FOLD_END = "2021-01-01"
-TRAIN_END = "2021-01-01"
 OUT_FILE = Path(__file__).resolve().parent.parent / "data" / "processed" / "station_dry_baselines_train_only.json"
-
-DEFAULT_SLOPES = {
-    "al_birmingham": 0.01389,
-    "dc_washington": 0.01668,
-    "ca_san_diego": 0.02359,
-    "tx_dallas": 0.01238,
-    "fl_tampa": 0.01142,
-}
 
 
 def main() -> None:
@@ -49,6 +41,7 @@ def main() -> None:
     pooled_washout_excess = np.zeros(8, dtype=float)
     station_washout_excess: dict[str, np.ndarray] = {}
     station_washout_hours: dict[str, int] = {}
+    slopes: dict[str, float] = {}
 
     # Pass 1: Compute dry baselines and collect fit-fold (2017-2020) radon washout channel excesses
     for st_id in STATIONS:
@@ -59,29 +52,19 @@ def main() -> None:
 
         df["precip_24h"] = df["precip_1h_mm"].rolling(24, min_periods=12).sum()
 
-        # Pre-test freeze (2017-2022) for gross/dose dry baseline normalizers
-        train = df[df["dt"] < TRAIN_END]
-        valid = (
-            train["has_radnet_obs"].fillna(False).astype(bool)
-            & train["rad_complete_channels"].fillna(False).astype(bool)
-        )
-        dry_mask = (train["precip_1h_mm"] == 0.0) & (train["precip_24h"] == 0.0) & valid
-
-        dry = train[dry_mask]
-        dose = dry["dose_rate_nsvh"]
-        dose = dose[dose.notna() & (dose > 0)]
-
-        # Strictly fit-fold (2017-2020) channel dry baselines and radon washout spectrum
+        slopes[st_id] = round(float(fit_dose_slope(df)[0].slope), 5)
         fit_df = df[df["dt"] < FIT_FOLD_END]
         fit_valid = (
             fit_df["has_radnet_obs"].fillna(False).astype(bool)
             & fit_df["rad_complete_channels"].fillna(False).astype(bool)
         )
-        fit_dry_mask = (fit_df["precip_1h_mm"] == 0.0) & (fit_df["precip_24h"] == 0.0) & fit_valid
-        fit_dry = fit_df[fit_dry_mask]
+        dry_mask = (fit_df["precip_1h_mm"] == 0.0) & (fit_df["precip_24h"] == 0.0) & fit_valid
+        dry = fit_df[dry_mask]
+        dose = dry["dose_rate_nsvh"]
+        dose = dose[dose.notna() & (dose > 0)]
 
-        ch_mu_dry = [round(float(fit_dry[c].mean()), 2) for c in CHANNELS]
-        ch_sigma_dry = [round(max(1.0, float(fit_dry[c].std())), 2) for c in CHANNELS]
+        ch_mu_dry = [round(float(dry[c].mean()), 2) for c in CHANNELS]
+        ch_sigma_dry = [round(max(1.0, float(dry[c].std())), 2) for c in CHANNELS]
 
         # Fit-fold rain washout hours: precip >= 1.0 mm/h and gross excess > 100 CPM above dry mean
         rain_mask = (fit_df["precip_1h_mm"] >= 1.0) & fit_valid
@@ -119,16 +102,6 @@ def main() -> None:
         pooled_basis = pooled_washout_excess / np.sum(pooled_washout_excess)
     else:
         pooled_basis = DEFAULT_RADON_BASIS.copy()
-
-    # Read empirical slopes if available
-    dose_csv = Path(__file__).resolve().parent.parent / "data" / "processed" / "dose_rate_cpm_regression_summary.csv"
-    slopes = dict(DEFAULT_SLOPES)
-    if dose_csv.exists():
-        dose_df = pd.read_csv(dose_csv)
-        for _, r in dose_df.iterrows():
-            sid = str(r["Station_ID"])
-            if sid in slopes:
-                slopes[sid] = float(r["Slope_nSvh_per_CPM"])
 
     # Pass 2: Finalize station radon washout basis s_Rn (shrunk with pooled prior for small-N stability)
     for st_id in STATIONS:

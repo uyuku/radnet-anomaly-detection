@@ -5,6 +5,8 @@
 **Target Event**: Fukushima Daiichi Atmospheric Trans-Pacific Transport (March–April 2011)  
 **Status**: PRE-REGISTERED (Committed prior to execution of any real-event model evaluation)
 
+> **Amendment, December 23, 2026.** Program errors that affect the models were corrected after this protocol was first executed (see `CHANGELOG.md`). The models were fitted again on 2017–2020, the thresholds chosen again on 2021–2022 by the same rule, and the 2011 evaluation was repeated with the same script, stations and windows. The threshold values listed in Section 2 are those of October 2026. The current values are in `data/processed/benchmark_fa_budget_operating_points.csv`. Because the first result was already known, the repeated run is not a one-shot test.
+
 ---
 
 ## 1. Objectives and Scope

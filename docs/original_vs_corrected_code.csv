@@ -1,0 +1,215 @@
+stage,detector_id,detector_name,operating_point,target,original_code_detection_pct,corrected_code_detection_pct,original_code_fa_per_station_year,corrected_code_fa_per_station_year
+evaluate_baselines.py,B1a_Rolling168h_Z,B1a: Rolling 168h Gross Z-Score,validation detection (%),80.0,60.0,60.0,108.68,108.68
+evaluate_baselines.py,B1a_Rolling168h_Z,B1a: Rolling 168h Gross Z-Score,validation detection (%),90.0,80.5,80.5,187.36,187.36
+evaluate_baselines.py,B1a_Rolling168h_Z,B1a: Rolling 168h Gross Z-Score,validation detection (%),95.0,88.0,88.0,244.82,244.82
+evaluate_baselines.py,B1b_GlobalDry_Z,B1b: Global Dry Gross Z-Score (2017-2020),validation detection (%),80.0,66.5,66.5,77.77,77.77
+evaluate_baselines.py,B1b_GlobalDry_Z,B1b: Global Dry Gross Z-Score (2017-2020),validation detection (%),90.0,80.0,80.0,138.03,138.03
+evaluate_baselines.py,B1b_GlobalDry_Z,B1b: Global Dry Gross Z-Score (2017-2020),validation detection (%),95.0,85.5,85.5,159.16,159.16
+evaluate_baselines.py,B2a_RainMasked_Holdoff6h,B2a: Rain-Masked Dry Z (H=6h Holdoff),validation detection (%),80.0,63.5,63.5,54.75,54.75
+evaluate_baselines.py,B2a_RainMasked_Holdoff6h,B2a: Rain-Masked Dry Z (H=6h Holdoff),validation detection (%),90.0,82.5,82.5,115.67,115.67
+evaluate_baselines.py,B2a_RainMasked_Holdoff6h,B2a: Rain-Masked Dry Z (H=6h Holdoff),validation detection (%),95.0,82.5,82.5,115.67,115.67
+evaluate_baselines.py,B2b_RainMasked_Holdoff12h,B2b: Rain-Masked Dry Z (H=12h Holdoff),validation detection (%),80.0,64.5,64.5,57.63,57.63
+evaluate_baselines.py,B2b_RainMasked_Holdoff12h,B2b: Rain-Masked Dry Z (H=12h Holdoff),validation detection (%),90.0,76.0,76.0,95.69,95.69
+evaluate_baselines.py,B2b_RainMasked_Holdoff12h,B2b: Rain-Masked Dry Z (H=12h Holdoff),validation detection (%),95.0,76.0,76.0,95.69,95.69
+evaluate_baselines.py,B3a_WeatherRegression_Linear,B3a: Weather Regression Residual (Linear),validation detection (%),80.0,53.5,57.0,32.56,34.53
+evaluate_baselines.py,B3a_WeatherRegression_Linear,B3a: Weather Regression Residual (Linear),validation detection (%),90.0,68.0,71.5,61.49,59.85
+evaluate_baselines.py,B3a_WeatherRegression_Linear,B3a: Weather Regression Residual (Linear),validation detection (%),95.0,84.0,86.5,126.93,134.5
+evaluate_baselines.py,B3b_WeatherRegression_SplineGAM,B3b: Weather Regression Residual (Spline GAM),validation detection (%),80.0,54.5,61.5,33.71,35.43
+evaluate_baselines.py,B3b_WeatherRegression_SplineGAM,B3b: Weather Regression Residual (Spline GAM),validation detection (%),90.0,65.5,69.5,51.63,54.83
+evaluate_baselines.py,B3b_WeatherRegression_SplineGAM,B3b: Weather Regression Residual (Spline GAM),validation detection (%),95.0,85.0,85.5,124.39,119.86
+evaluate_baselines.py,B4a_RadonProjection_Global,B4a: Radon-Direction Projection (Global Dry Basis),validation detection (%),80.0,64.0,64.0,419.36,419.36
+evaluate_baselines.py,B4a_RadonProjection_Global,B4a: Radon-Direction Projection (Global Dry Basis),validation detection (%),90.0,65.5,65.5,439.5,439.5
+evaluate_baselines.py,B4a_RadonProjection_Global,B4a: Radon-Direction Projection (Global Dry Basis),validation detection (%),95.0,65.5,65.5,439.5,439.5
+evaluate_baselines.py,B4b_RadonProjection_Local168h,B4b: Radon-Direction Projection (Local 168h Basis),validation detection (%),80.0,65.0,65.0,36.09,36.09
+evaluate_baselines.py,B4b_RadonProjection_Local168h,B4b: Radon-Direction Projection (Local 168h Basis),validation detection (%),90.0,81.5,81.5,63.22,63.22
+evaluate_baselines.py,B4b_RadonProjection_Local168h,B4b: Radon-Direction Projection (Local 168h Basis),validation detection (%),95.0,89.0,89.0,86.9,86.9
+evaluate_baselines.py,B4c_RadonProjection_Combined,B4c: Radon Projection + Stripped Channel Peak Z,validation detection (%),80.0,65.5,65.5,0.66,0.66
+evaluate_baselines.py,B4c_RadonProjection_Combined,B4c: Radon Projection + Stripped Channel Peak Z,validation detection (%),90.0,65.5,65.5,0.66,0.66
+evaluate_baselines.py,B4c_RadonProjection_Combined,B4c: Radon Projection + Stripped Channel Peak Z,validation detection (%),95.0,77.0,77.0,1.15,1.15
+evaluate_baselines.py,B5a_PCA_Subspace_Mahalanobis,B5a: Background PCA Subspace (Mahalanobis + Recon),validation detection (%),80.0,45.0,45.0,51.38,51.38
+evaluate_baselines.py,B5a_PCA_Subspace_Mahalanobis,B5a: Background PCA Subspace (Mahalanobis + Recon),validation detection (%),90.0,60.0,60.0,39.46,39.46
+evaluate_baselines.py,B5a_PCA_Subspace_Mahalanobis,B5a: Background PCA Subspace (Mahalanobis + Recon),validation detection (%),95.0,64.0,64.0,138.03,138.03
+evaluate_baselines.py,B5b_NMF_Background_Reconstruction,B5b: Background NMF 2-Component Reconstruction,validation detection (%),80.0,43.5,43.5,0.9,0.9
+evaluate_baselines.py,B5b_NMF_Background_Reconstruction,B5b: Background NMF 2-Component Reconstruction,validation detection (%),90.0,85.5,85.5,150.86,150.86
+evaluate_baselines.py,B5b_NMF_Background_Reconstruction,B5b: Background NMF 2-Component Reconstruction,validation detection (%),95.0,80.0,80.0,276.8,276.8
+evaluate_baselines.py,B6a_IsolationForest_Tier3_BgOnly,"B6a: Unsupervised Isolation Forest (Tier 3, Bg Only)",validation detection (%),80.0,54.5,54.5,50.31,50.31
+evaluate_baselines.py,B6a_IsolationForest_Tier3_BgOnly,"B6a: Unsupervised Isolation Forest (Tier 3, Bg Only)",validation detection (%),90.0,74.0,74.0,84.43,84.43
+evaluate_baselines.py,B6a_IsolationForest_Tier3_BgOnly,"B6a: Unsupervised Isolation Forest (Tier 3, Bg Only)",validation detection (%),95.0,76.5,76.5,104.0,104.0
+evaluate_baselines.py,B6b_IsolationForest_Tier4_BgOnly,"B6b: Unsupervised Isolation Forest (Tier 4, Bg Only)",validation detection (%),80.0,52.5,51.5,30.42,30.34
+evaluate_baselines.py,B6b_IsolationForest_Tier4_BgOnly,"B6b: Unsupervised Isolation Forest (Tier 4, Bg Only)",validation detection (%),90.0,79.0,79.5,81.55,83.36
+evaluate_baselines.py,B6b_IsolationForest_Tier4_BgOnly,"B6b: Unsupervised Isolation Forest (Tier 4, Bg Only)",validation detection (%),95.0,86.0,86.5,154.06,140.99
+evaluate_baselines.py,B6c_OneClassSVM_Tier4_BgOnly,"B6c: Unsupervised One-Class SVM (Tier 4, Bg Only)",validation detection (%),80.0,50.0,50.0,2.06,2.06
+evaluate_baselines.py,B6c_OneClassSVM_Tier4_BgOnly,"B6c: Unsupervised One-Class SVM (Tier 4, Bg Only)",validation detection (%),90.0,80.0,80.0,13.65,13.65
+evaluate_baselines.py,B6c_OneClassSVM_Tier4_BgOnly,"B6c: Unsupervised One-Class SVM (Tier 4, Bg Only)",validation detection (%),95.0,86.0,86.0,34.94,34.69
+evaluate_baselines.py,B7a_LogisticRegression_Tier3,B7a: Supervised Logistic Regression (Tier 3),validation detection (%),80.0,51.0,51.0,22.28,22.28
+evaluate_baselines.py,B7a_LogisticRegression_Tier3,B7a: Supervised Logistic Regression (Tier 3),validation detection (%),90.0,51.0,51.0,22.28,22.28
+evaluate_baselines.py,B7a_LogisticRegression_Tier3,B7a: Supervised Logistic Regression (Tier 3),validation detection (%),95.0,68.5,68.5,19.73,19.73
+evaluate_baselines.py,B7b_DecisionTreeDepth3_Tier3,B7b: Supervised Depth-3 Decision Tree (Tier 3),validation detection (%),80.0,73.5,73.5,49.0,49.0
+evaluate_baselines.py,B7b_DecisionTreeDepth3_Tier3,B7b: Supervised Depth-3 Decision Tree (Tier 3),validation detection (%),90.0,73.5,73.5,38.97,38.97
+evaluate_baselines.py,B7b_DecisionTreeDepth3_Tier3,B7b: Supervised Depth-3 Decision Tree (Tier 3),validation detection (%),95.0,73.5,73.5,38.97,38.97
+evaluate_baselines.py,B8_Operational_Screening_Approx_UNVERIFIED,B8: Operational Screening Approximation (Approximate EPA Threshold),validation detection (%),80.0,66.5,67.0,215.15,215.23
+evaluate_baselines.py,B8_Operational_Screening_Approx_UNVERIFIED,B8: Operational Screening Approximation (Approximate EPA Threshold),validation detection (%),90.0,66.5,67.0,215.15,215.23
+evaluate_baselines.py,B8_Operational_Screening_Approx_UNVERIFIED,B8: Operational Screening Approximation (Approximate EPA Threshold),validation detection (%),95.0,66.5,67.0,215.15,215.23
+evaluate_baselines.py,ML_Tier1_Gross,Tier 1: Gross GBDT (12 features),validation detection (%),80.0,70.5,70.5,33.95,33.95
+evaluate_baselines.py,ML_Tier1_Gross,Tier 1: Gross GBDT (12 features),validation detection (%),90.0,79.0,79.0,92.9,92.9
+evaluate_baselines.py,ML_Tier1_Gross,Tier 1: Gross GBDT (12 features),validation detection (%),95.0,91.0,91.0,228.79,228.79
+evaluate_baselines.py,ML_Tier1b_GrossWeather,Tier 1b: Gross + Weather GBDT (29 features),validation detection (%),80.0,59.0,59.0,6.91,6.91
+evaluate_baselines.py,ML_Tier1b_GrossWeather,Tier 1b: Gross + Weather GBDT (29 features),validation detection (%),90.0,80.0,80.0,35.02,35.02
+evaluate_baselines.py,ML_Tier1b_GrossWeather,Tier 1b: Gross + Weather GBDT (29 features),validation detection (%),95.0,83.5,83.5,51.55,51.55
+evaluate_baselines.py,ML_Tier2_Spectral,Tier 2: Spectral GBDT (30 features),validation detection (%),80.0,92.5,92.5,3.45,3.45
+evaluate_baselines.py,ML_Tier2_Spectral,Tier 2: Spectral GBDT (30 features),validation detection (%),90.0,92.5,92.5,3.45,3.45
+evaluate_baselines.py,ML_Tier2_Spectral,Tier 2: Spectral GBDT (30 features),validation detection (%),95.0,92.5,92.5,3.45,3.45
+evaluate_baselines.py,ML_Tier3_WeatherFusion,Tier 3: Weather Fusion GBDT (48 features),validation detection (%),80.0,91.0,91.0,15.87,15.87
+evaluate_baselines.py,ML_Tier3_WeatherFusion,Tier 3: Weather Fusion GBDT (48 features),validation detection (%),90.0,91.0,91.0,15.87,15.87
+evaluate_baselines.py,ML_Tier3_WeatherFusion,Tier 3: Weather Fusion GBDT (48 features),validation detection (%),95.0,91.0,91.0,15.87,15.87
+evaluate_baselines.py,ML_Tier4_PhysicsNuclear,Tier 4: Physics-Motivated Nuclear GBDT (59 features),validation detection (%),80.0,96.0,96.5,7.56,8.71
+evaluate_baselines.py,ML_Tier4_PhysicsNuclear,Tier 4: Physics-Motivated Nuclear GBDT (59 features),validation detection (%),90.0,96.0,96.5,7.56,8.71
+evaluate_baselines.py,ML_Tier4_PhysicsNuclear,Tier 4: Physics-Motivated Nuclear GBDT (59 features),validation detection (%),95.0,96.0,96.5,7.56,8.71
+evaluate_baselines.py,Ablation_Tier4_NoWeather,Ablation: Tier 4 without Weather/Bateman (39 features),validation detection (%),80.0,94.0,92.0,3.78,1.56
+evaluate_baselines.py,Ablation_Tier4_NoWeather,Ablation: Tier 4 without Weather/Bateman (39 features),validation detection (%),90.0,94.0,92.0,3.78,1.56
+evaluate_baselines.py,Ablation_Tier4_NoWeather,Ablation: Tier 4 without Weather/Bateman (39 features),validation detection (%),95.0,94.0,92.0,3.78,1.56
+evaluate_baselines.py,Ablation_Tier3_PlusStrippingOnly,Ablation: Tier 3 + Radon Stripping Only (57 features),validation detection (%),80.0,92.5,92.5,1.48,2.47
+evaluate_baselines.py,Ablation_Tier3_PlusStrippingOnly,Ablation: Tier 3 + Radon Stripping Only (57 features),validation detection (%),90.0,92.5,92.5,1.48,2.47
+evaluate_baselines.py,Ablation_Tier3_PlusStrippingOnly,Ablation: Tier 3 + Radon Stripping Only (57 features),validation detection (%),95.0,92.5,92.5,1.48,2.47
+evaluate_baselines.py,Ablation_Tier3_PlusBatemanOnly,Ablation: Tier 3 + Bateman Washout ODE Only (50 features),validation detection (%),80.0,90.5,90.5,11.76,11.76
+evaluate_baselines.py,Ablation_Tier3_PlusBatemanOnly,Ablation: Tier 3 + Bateman Washout ODE Only (50 features),validation detection (%),90.0,90.5,90.5,11.76,11.76
+evaluate_baselines.py,Ablation_Tier3_PlusBatemanOnly,Ablation: Tier 3 + Bateman Washout ODE Only (50 features),validation detection (%),95.0,90.5,90.5,11.76,11.76
+evaluate_baselines.py,B1a_Rolling168h_Z,B1a: Rolling 168h Gross Z-Score,validation false alarms per station-year,5.0,1.0,1.0,5.59,5.59
+evaluate_baselines.py,B1a_Rolling168h_Z,B1a: Rolling 168h Gross Z-Score,validation false alarms per station-year,10.0,6.0,6.0,11.18,11.18
+evaluate_baselines.py,B1a_Rolling168h_Z,B1a: Rolling 168h Gross Z-Score,validation false alarms per station-year,50.0,30.5,30.5,48.67,48.67
+evaluate_baselines.py,B1b_GlobalDry_Z,B1b: Global Dry Gross Z-Score (2017-2020),validation false alarms per station-year,5.0,7.0,7.0,3.37,3.37
+evaluate_baselines.py,B1b_GlobalDry_Z,B1b: Global Dry Gross Z-Score (2017-2020),validation false alarms per station-year,10.0,9.5,9.5,6.08,6.08
+evaluate_baselines.py,B1b_GlobalDry_Z,B1b: Global Dry Gross Z-Score (2017-2020),validation false alarms per station-year,50.0,37.0,37.0,27.21,27.21
+evaluate_baselines.py,B2a_RainMasked_Holdoff6h,B2a: Rain-Masked Dry Z (H=6h Holdoff),validation false alarms per station-year,5.0,14.0,14.0,3.45,3.45
+evaluate_baselines.py,B2a_RainMasked_Holdoff6h,B2a: Rain-Masked Dry Z (H=6h Holdoff),validation false alarms per station-year,10.0,20.0,20.0,5.34,5.34
+evaluate_baselines.py,B2a_RainMasked_Holdoff6h,B2a: Rain-Masked Dry Z (H=6h Holdoff),validation false alarms per station-year,50.0,48.0,48.0,29.35,29.35
+evaluate_baselines.py,B2b_RainMasked_Holdoff12h,B2b: Rain-Masked Dry Z (H=12h Holdoff),validation false alarms per station-year,5.0,15.0,15.0,3.86,3.86
+evaluate_baselines.py,B2b_RainMasked_Holdoff12h,B2b: Rain-Masked Dry Z (H=12h Holdoff),validation false alarms per station-year,10.0,23.5,23.5,6.25,6.25
+evaluate_baselines.py,B2b_RainMasked_Holdoff12h,B2b: Rain-Masked Dry Z (H=12h Holdoff),validation false alarms per station-year,50.0,47.0,47.0,30.09,30.09
+evaluate_baselines.py,B3a_WeatherRegression_Linear,B3a: Weather Regression Residual (Linear),validation false alarms per station-year,5.0,4.5,8.5,4.03,4.36
+evaluate_baselines.py,B3a_WeatherRegression_Linear,B3a: Weather Regression Residual (Linear),validation false alarms per station-year,10.0,15.5,20.0,7.65,7.32
+evaluate_baselines.py,B3a_WeatherRegression_Linear,B3a: Weather Regression Residual (Linear),validation false alarms per station-year,50.0,53.5,58.5,32.56,35.52
+evaluate_baselines.py,B3b_WeatherRegression_SplineGAM,B3b: Weather Regression Residual (Spline GAM),validation false alarms per station-year,5.0,4.5,7.5,3.95,4.11
+evaluate_baselines.py,B3b_WeatherRegression_SplineGAM,B3b: Weather Regression Residual (Spline GAM),validation false alarms per station-year,10.0,17.0,20.0,8.47,7.65
+evaluate_baselines.py,B3b_WeatherRegression_SplineGAM,B3b: Weather Regression Residual (Spline GAM),validation false alarms per station-year,50.0,54.5,56.0,33.46,31.9
+evaluate_baselines.py,B4a_RadonProjection_Global,B4a: Radon-Direction Projection (Global Dry Basis),validation false alarms per station-year,5.0,27.5,27.5,45.13,45.13
+evaluate_baselines.py,B4a_RadonProjection_Global,B4a: Radon-Direction Projection (Global Dry Basis),validation false alarms per station-year,10.0,27.5,27.5,45.13,45.13
+evaluate_baselines.py,B4a_RadonProjection_Global,B4a: Radon-Direction Projection (Global Dry Basis),validation false alarms per station-year,50.0,36.0,36.0,188.43,188.43
+evaluate_baselines.py,B4b_RadonProjection_Local168h,B4b: Radon-Direction Projection (Local 168h Basis),validation false alarms per station-year,5.0,24.5,24.5,9.54,9.54
+evaluate_baselines.py,B4b_RadonProjection_Local168h,B4b: Radon-Direction Projection (Local 168h Basis),validation false alarms per station-year,10.0,37.5,37.5,14.96,14.96
+evaluate_baselines.py,B4b_RadonProjection_Local168h,B4b: Radon-Direction Projection (Local 168h Basis),validation false alarms per station-year,50.0,73.0,73.0,47.02,47.02
+evaluate_baselines.py,B4c_RadonProjection_Combined,B4c: Radon Projection + Stripped Channel Peak Z,validation false alarms per station-year,5.0,94.5,94.5,9.45,9.45
+evaluate_baselines.py,B4c_RadonProjection_Combined,B4c: Radon Projection + Stripped Channel Peak Z,validation false alarms per station-year,10.0,94.5,94.5,9.45,9.45
+evaluate_baselines.py,B4c_RadonProjection_Combined,B4c: Radon Projection + Stripped Channel Peak Z,validation false alarms per station-year,50.0,94.5,94.5,9.45,9.45
+evaluate_baselines.py,B5a_PCA_Subspace_Mahalanobis,B5a: Background PCA Subspace (Mahalanobis + Recon),validation false alarms per station-year,5.0,61.5,61.5,49.66,49.66
+evaluate_baselines.py,B5a_PCA_Subspace_Mahalanobis,B5a: Background PCA Subspace (Mahalanobis + Recon),validation false alarms per station-year,10.0,66.5,66.5,174.78,174.78
+evaluate_baselines.py,B5a_PCA_Subspace_Mahalanobis,B5a: Background PCA Subspace (Mahalanobis + Recon),validation false alarms per station-year,50.0,66.0,66.0,112.3,112.3
+evaluate_baselines.py,B5b_NMF_Background_Reconstruction,B5b: Background NMF 2-Component Reconstruction,validation false alarms per station-year,5.0,53.0,53.0,13.56,13.56
+evaluate_baselines.py,B5b_NMF_Background_Reconstruction,B5b: Background NMF 2-Component Reconstruction,validation false alarms per station-year,10.0,58.5,58.5,103.01,103.01
+evaluate_baselines.py,B5b_NMF_Background_Reconstruction,B5b: Background NMF 2-Component Reconstruction,validation false alarms per station-year,50.0,74.0,74.0,103.75,103.75
+evaluate_baselines.py,B6a_IsolationForest_Tier3_BgOnly,"B6a: Unsupervised Isolation Forest (Tier 3, Bg Only)",validation false alarms per station-year,5.0,10.0,10.0,6.74,6.74
+evaluate_baselines.py,B6a_IsolationForest_Tier3_BgOnly,"B6a: Unsupervised Isolation Forest (Tier 3, Bg Only)",validation false alarms per station-year,10.0,20.5,20.5,16.85,16.85
+evaluate_baselines.py,B6a_IsolationForest_Tier3_BgOnly,"B6a: Unsupervised Isolation Forest (Tier 3, Bg Only)",validation false alarms per station-year,50.0,52.0,52.0,46.12,46.12
+evaluate_baselines.py,B6b_IsolationForest_Tier4_BgOnly,"B6b: Unsupervised Isolation Forest (Tier 4, Bg Only)",validation false alarms per station-year,5.0,27.5,28.5,6.74,8.14
+evaluate_baselines.py,B6b_IsolationForest_Tier4_BgOnly,"B6b: Unsupervised Isolation Forest (Tier 4, Bg Only)",validation false alarms per station-year,10.0,38.0,39.5,13.24,15.7
+evaluate_baselines.py,B6b_IsolationForest_Tier4_BgOnly,"B6b: Unsupervised Isolation Forest (Tier 4, Bg Only)",validation false alarms per station-year,50.0,80.5,80.5,84.84,89.45
+evaluate_baselines.py,B6c_OneClassSVM_Tier4_BgOnly,"B6c: Unsupervised One-Class SVM (Tier 4, Bg Only)",validation false alarms per station-year,5.0,50.0,50.0,2.06,2.06
+evaluate_baselines.py,B6c_OneClassSVM_Tier4_BgOnly,"B6c: Unsupervised One-Class SVM (Tier 4, Bg Only)",validation false alarms per station-year,10.0,70.5,70.5,8.06,8.06
+evaluate_baselines.py,B6c_OneClassSVM_Tier4_BgOnly,"B6c: Unsupervised One-Class SVM (Tier 4, Bg Only)",validation false alarms per station-year,50.0,84.5,84.5,64.04,64.62
+evaluate_baselines.py,B7a_LogisticRegression_Tier3,B7a: Supervised Logistic Regression (Tier 3),validation false alarms per station-year,5.0,54.5,54.5,20.88,20.88
+evaluate_baselines.py,B7a_LogisticRegression_Tier3,B7a: Supervised Logistic Regression (Tier 3),validation false alarms per station-year,10.0,66.0,66.0,19.57,19.57
+evaluate_baselines.py,B7a_LogisticRegression_Tier3,B7a: Supervised Logistic Regression (Tier 3),validation false alarms per station-year,50.0,74.0,74.0,21.21,21.21
+evaluate_baselines.py,B7b_DecisionTreeDepth3_Tier3,B7b: Supervised Depth-3 Decision Tree (Tier 3),validation false alarms per station-year,5.0,63.5,63.5,8.39,8.39
+evaluate_baselines.py,B7b_DecisionTreeDepth3_Tier3,B7b: Supervised Depth-3 Decision Tree (Tier 3),validation false alarms per station-year,10.0,63.5,63.5,8.39,8.39
+evaluate_baselines.py,B7b_DecisionTreeDepth3_Tier3,B7b: Supervised Depth-3 Decision Tree (Tier 3),validation false alarms per station-year,50.0,73.5,73.5,38.97,38.97
+evaluate_baselines.py,B8_Operational_Screening_Approx_UNVERIFIED,B8: Operational Screening Approximation (Approximate EPA Threshold),validation false alarms per station-year,5.0,4.0,4.0,2.38,2.38
+evaluate_baselines.py,B8_Operational_Screening_Approx_UNVERIFIED,B8: Operational Screening Approximation (Approximate EPA Threshold),validation false alarms per station-year,10.0,11.5,11.5,6.49,6.49
+evaluate_baselines.py,B8_Operational_Screening_Approx_UNVERIFIED,B8: Operational Screening Approximation (Approximate EPA Threshold),validation false alarms per station-year,50.0,44.0,44.0,36.5,36.5
+evaluate_baselines.py,ML_Tier1_Gross,Tier 1: Gross GBDT (12 features),validation false alarms per station-year,5.0,46.5,46.5,2.55,2.55
+evaluate_baselines.py,ML_Tier1_Gross,Tier 1: Gross GBDT (12 features),validation false alarms per station-year,10.0,54.5,54.5,8.06,8.06
+evaluate_baselines.py,ML_Tier1_Gross,Tier 1: Gross GBDT (12 features),validation false alarms per station-year,50.0,70.5,70.5,33.95,33.95
+evaluate_baselines.py,ML_Tier1b_GrossWeather,Tier 1b: Gross + Weather GBDT (29 features),validation false alarms per station-year,5.0,36.5,36.5,2.22,2.22
+evaluate_baselines.py,ML_Tier1b_GrossWeather,Tier 1b: Gross + Weather GBDT (29 features),validation false alarms per station-year,10.0,53.5,53.5,4.69,4.69
+evaluate_baselines.py,ML_Tier1b_GrossWeather,Tier 1b: Gross + Weather GBDT (29 features),validation false alarms per station-year,50.0,73.5,73.5,22.11,22.11
+evaluate_baselines.py,ML_Tier2_Spectral,Tier 2: Spectral GBDT (30 features),validation false alarms per station-year,5.0,92.5,92.5,3.45,3.45
+evaluate_baselines.py,ML_Tier2_Spectral,Tier 2: Spectral GBDT (30 features),validation false alarms per station-year,10.0,97.0,97.0,235.45,235.45
+evaluate_baselines.py,ML_Tier2_Spectral,Tier 2: Spectral GBDT (30 features),validation false alarms per station-year,50.0,97.0,97.0,235.45,235.45
+evaluate_baselines.py,ML_Tier3_WeatherFusion,Tier 3: Weather Fusion GBDT (48 features),validation false alarms per station-year,5.0,97.5,97.5,114.36,114.36
+evaluate_baselines.py,ML_Tier3_WeatherFusion,Tier 3: Weather Fusion GBDT (48 features),validation false alarms per station-year,10.0,97.5,97.5,114.36,114.36
+evaluate_baselines.py,ML_Tier3_WeatherFusion,Tier 3: Weather Fusion GBDT (48 features),validation false alarms per station-year,50.0,97.5,97.5,114.36,114.36
+evaluate_baselines.py,ML_Tier4_PhysicsNuclear,Tier 4: Physics-Motivated Nuclear GBDT (59 features),validation false alarms per station-year,5.0,96.0,97.0,7.56,9.29
+evaluate_baselines.py,ML_Tier4_PhysicsNuclear,Tier 4: Physics-Motivated Nuclear GBDT (59 features),validation false alarms per station-year,10.0,96.0,97.0,7.56,9.29
+evaluate_baselines.py,ML_Tier4_PhysicsNuclear,Tier 4: Physics-Motivated Nuclear GBDT (59 features),validation false alarms per station-year,50.0,96.0,97.0,7.56,9.29
+evaluate_baselines.py,Ablation_Tier4_NoWeather,Ablation: Tier 4 without Weather/Bateman (39 features),validation false alarms per station-year,5.0,94.0,95.5,3.78,7.15
+evaluate_baselines.py,Ablation_Tier4_NoWeather,Ablation: Tier 4 without Weather/Bateman (39 features),validation false alarms per station-year,10.0,94.0,95.5,3.78,7.15
+evaluate_baselines.py,Ablation_Tier4_NoWeather,Ablation: Tier 4 without Weather/Bateman (39 features),validation false alarms per station-year,50.0,94.0,95.5,3.78,7.15
+evaluate_baselines.py,Ablation_Tier3_PlusStrippingOnly,Ablation: Tier 3 + Radon Stripping Only (57 features),validation false alarms per station-year,5.0,92.5,92.5,1.48,2.47
+evaluate_baselines.py,Ablation_Tier3_PlusStrippingOnly,Ablation: Tier 3 + Radon Stripping Only (57 features),validation false alarms per station-year,10.0,92.5,92.5,1.48,2.47
+evaluate_baselines.py,Ablation_Tier3_PlusStrippingOnly,Ablation: Tier 3 + Radon Stripping Only (57 features),validation false alarms per station-year,50.0,92.5,92.5,1.48,2.47
+evaluate_baselines.py,Ablation_Tier3_PlusBatemanOnly,Ablation: Tier 3 + Bateman Washout ODE Only (50 features),validation false alarms per station-year,5.0,93.5,93.5,16.03,16.03
+evaluate_baselines.py,Ablation_Tier3_PlusBatemanOnly,Ablation: Tier 3 + Bateman Washout ODE Only (50 features),validation false alarms per station-year,10.0,93.5,93.5,16.03,16.03
+evaluate_baselines.py,Ablation_Tier3_PlusBatemanOnly,Ablation: Tier 3 + Bateman Washout ODE Only (50 features),validation false alarms per station-year,50.0,98.0,98.0,165.57,165.57
+stage2_nuclear_tests.py,Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),validation detection (%),80.0,39.0,39.0,45.05,45.05
+stage2_nuclear_tests.py,Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),validation detection (%),90.0,39.0,39.0,45.05,45.05
+stage2_nuclear_tests.py,Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),validation detection (%),95.0,39.0,39.0,45.05,45.05
+stage2_nuclear_tests.py,Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,validation detection (%),80.0,73.5,73.5,54.51,54.51
+stage2_nuclear_tests.py,Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,validation detection (%),90.0,88.5,88.5,117.48,117.48
+stage2_nuclear_tests.py,Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,validation detection (%),95.0,88.5,88.5,117.48,117.48
+stage2_nuclear_tests.py,Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",validation detection (%),80.0,62.5,62.5,0.74,0.74
+stage2_nuclear_tests.py,Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",validation detection (%),90.0,62.5,62.5,0.74,0.74
+stage2_nuclear_tests.py,Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",validation detection (%),95.0,83.5,83.5,2.38,2.38
+stage2_nuclear_tests.py,Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",validation detection (%),80.0,66.5,66.5,0.66,0.66
+stage2_nuclear_tests.py,Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",validation detection (%),90.0,66.5,66.5,0.66,0.66
+stage2_nuclear_tests.py,Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",validation detection (%),95.0,76.5,76.5,0.74,0.74
+stage2_nuclear_tests.py,Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),validation detection (%),80.0,73.0,75.0,0.49,0.66
+stage2_nuclear_tests.py,Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),validation detection (%),90.0,80.5,80.5,1.48,0.9
+stage2_nuclear_tests.py,Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),validation detection (%),95.0,84.5,82.0,2.22,0.99
+stage2_nuclear_tests.py,Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,validation detection (%),80.0,70.5,69.5,0.41,0.33
+stage2_nuclear_tests.py,Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,validation detection (%),90.0,70.5,69.5,0.41,0.33
+stage2_nuclear_tests.py,Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,validation detection (%),95.0,82.5,83.5,1.4,0.9
+stage2_nuclear_tests.py,Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,validation detection (%),80.0,65.5,65.5,0.66,0.66
+stage2_nuclear_tests.py,Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,validation detection (%),90.0,65.5,65.5,0.66,0.66
+stage2_nuclear_tests.py,Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,validation detection (%),95.0,77.0,77.0,1.15,1.15
+stage2_nuclear_tests.py,ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),validation detection (%),80.0,96.0,96.5,7.56,8.71
+stage2_nuclear_tests.py,ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),validation detection (%),90.0,96.0,96.5,7.56,8.71
+stage2_nuclear_tests.py,ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),validation detection (%),95.0,96.0,96.5,7.56,8.71
+stage2_nuclear_tests.py,Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),validation false alarms per station-year,1.0,4.5,4.5,0.9,0.9
+stage2_nuclear_tests.py,Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),validation false alarms per station-year,2.0,9.0,9.0,1.15,1.15
+stage2_nuclear_tests.py,Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),validation false alarms per station-year,5.0,16.5,16.5,2.96,2.96
+stage2_nuclear_tests.py,Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),validation false alarms per station-year,10.0,24.0,24.0,7.89,7.89
+stage2_nuclear_tests.py,Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),validation false alarms per station-year,50.0,25.5,25.5,9.13,9.13
+stage2_nuclear_tests.py,Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,validation false alarms per station-year,1.0,5.5,5.5,0.74,0.74
+stage2_nuclear_tests.py,Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,validation false alarms per station-year,2.0,9.0,9.0,1.15,1.15
+stage2_nuclear_tests.py,Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,validation false alarms per station-year,5.0,21.0,21.0,2.47,2.47
+stage2_nuclear_tests.py,Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,validation false alarms per station-year,10.0,30.0,30.0,5.26,5.26
+stage2_nuclear_tests.py,Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,validation false alarms per station-year,50.0,58.0,58.0,25.65,25.65
+stage2_nuclear_tests.py,Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",validation false alarms per station-year,1.0,83.5,83.5,2.38,2.38
+stage2_nuclear_tests.py,Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",validation false alarms per station-year,2.0,85.0,85.0,2.63,2.63
+stage2_nuclear_tests.py,Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",validation false alarms per station-year,5.0,89.0,89.0,4.69,4.69
+stage2_nuclear_tests.py,Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",validation false alarms per station-year,10.0,91.5,91.5,7.15,7.15
+stage2_nuclear_tests.py,Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",validation false alarms per station-year,50.0,91.5,91.5,7.15,7.15
+stage2_nuclear_tests.py,Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",validation false alarms per station-year,1.0,82.5,82.5,1.07,1.07
+stage2_nuclear_tests.py,Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",validation false alarms per station-year,2.0,89.5,89.5,3.45,3.45
+stage2_nuclear_tests.py,Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",validation false alarms per station-year,5.0,89.5,89.5,3.45,3.45
+stage2_nuclear_tests.py,Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",validation false alarms per station-year,10.0,89.5,89.5,3.45,3.45
+stage2_nuclear_tests.py,Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",validation false alarms per station-year,50.0,96.0,96.0,33.54,33.54
+stage2_nuclear_tests.py,Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),validation false alarms per station-year,1.0,85.0,82.0,2.14,1.07
+stage2_nuclear_tests.py,Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),validation false alarms per station-year,2.0,89.5,87.5,4.11,3.29
+stage2_nuclear_tests.py,Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),validation false alarms per station-year,5.0,89.5,92.5,4.11,6.33
+stage2_nuclear_tests.py,Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),validation false alarms per station-year,10.0,89.5,92.5,4.11,6.33
+stage2_nuclear_tests.py,Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),validation false alarms per station-year,50.0,89.5,92.5,4.11,6.33
+stage2_nuclear_tests.py,Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,validation false alarms per station-year,1.0,86.0,84.5,1.81,1.15
+stage2_nuclear_tests.py,Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,validation false alarms per station-year,2.0,86.0,84.5,1.81,1.15
+stage2_nuclear_tests.py,Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,validation false alarms per station-year,5.0,86.0,84.5,1.81,1.15
+stage2_nuclear_tests.py,Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,validation false alarms per station-year,10.0,86.0,95.5,1.81,12.17
+stage2_nuclear_tests.py,Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,validation false alarms per station-year,50.0,86.0,95.5,1.81,12.17
+stage2_nuclear_tests.py,Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,validation false alarms per station-year,1.0,85.5,85.5,2.3,2.3
+stage2_nuclear_tests.py,Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,validation false alarms per station-year,2.0,92.0,92.0,5.01,5.01
+stage2_nuclear_tests.py,Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,validation false alarms per station-year,5.0,94.5,94.5,9.45,9.45
+stage2_nuclear_tests.py,Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,validation false alarms per station-year,10.0,94.5,94.5,9.45,9.45
+stage2_nuclear_tests.py,Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,validation false alarms per station-year,50.0,94.5,94.5,9.45,9.45
+stage2_nuclear_tests.py,ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),validation false alarms per station-year,1.0,96.0,97.0,7.56,9.29
+stage2_nuclear_tests.py,ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),validation false alarms per station-year,2.0,96.0,97.0,7.56,9.29
+stage2_nuclear_tests.py,ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),validation false alarms per station-year,5.0,96.0,97.0,7.56,9.29
+stage2_nuclear_tests.py,ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),validation false alarms per station-year,10.0,96.0,97.0,7.56,9.29
+stage2_nuclear_tests.py,ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),validation false alarms per station-year,50.0,96.0,97.0,7.56,9.29

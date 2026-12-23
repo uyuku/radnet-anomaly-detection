@@ -1,7 +1,6 @@
 # Data Licenses, Terms of Use, and Redistribution Rights
 
-**Revision Step**: Phase 8, Part A.2  
-**Date**: October 31, 2026  
+**Date**: October 31, 2026; Section 3 added December 23, 2026  
 **Scope**: Legal status, copyright disclaimers, access policies, and attribution guidelines for public data sources utilized in this project.
 
 ---
@@ -45,7 +44,19 @@
 
 ---
 
-## 3. Project Derived Datasets and Code
+## 3. Weather data for 2026 and for the Akkuyu case study
+
+These sources were added for the 2026 window, because the ISD files used for 2017–2025 were not available for 2026, and for the coast near Akkuyu.
+
+- **IEM ASOS archive** (`https://mesonet.agron.iastate.edu/request/download.phtml`): hourly airport observations collected by the Iowa Environmental Mesonet of Iowa State University from public weather networks. Free to use; the IEM asks to be named as the source.
+- **NOAA GHCNh** (`https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly`): public domain, terms as in Section 2.
+- **Open-Meteo Historical Weather API** (`https://archive-api.open-meteo.com`): ERA5 reanalysis of the Copernicus Climate Change Service (Hersbach et al., 2020). Open-Meteo data are offered under CC BY 4.0, free of charge for non-commercial use, with attribution to Open-Meteo and Copernicus.
+
+Requests to these services contain only station identifiers or coordinates, variable names and dates. Data of all sources were downloaded again on December 22–23, 2026.
+
+---
+
+## 4. Project Derived Datasets and Code
 
 - **Software Code**: Licensed under the MIT License (`LICENSE`).
 - **Curated Datasets and Synthetic Catalogs**: Released under Creative Commons Attribution 4.0 International (CC-BY-4.0).

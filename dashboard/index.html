@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const q = new URLSearchParams(location.search).get("theme");
+      const saved = q === "light" || q === "dark" ? q : localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>RadNet Spectral Replay — Weather-Aware Gamma Monitoring</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --bg-sidebar: light-dark(#f4f4f5, #0f0f10);
+      --bg-page: light-dark(#fafafa, #141415);
+      --bg-card: light-dark(#ffffff, #19191b);
+      --bg-raised: light-dark(#f4f4f5, #232325);
+      --border: light-dark(rgba(23, 23, 23, 0.09), rgba(237, 237, 237, 0.08));
+      --border-strong: light-dark(rgba(23, 23, 23, 0.16), rgba(237, 237, 237, 0.16));
+
+      --text-primary: light-dark(#171717, #ededed);
+      --text-secondary: light-dark(#525252, #a1a1a6);
+      --text-muted: light-dark(#737373, #85858b);
+
+      --accent: light-dark(#0f5f9a, #58a6ff);
+      --accent-soft: light-dark(rgba(15, 95, 154, 0.10), rgba(88, 166, 255, 0.14));
+      --btn-primary-bg: light-dark(#171717, #ededed);
+      --btn-primary-fg: light-dark(#ffffff, #141415);
+
+      --ok: light-dark(#16a34a, #4cc38a);
+      --warn: light-dark(#b45309, #e5a93c);
+      --alarm: light-dark(#dc2626, #e5484d);
+      --rain: light-dark(#2563eb, #60a5fa);
+
+      --shadow-card: light-dark(0 1px 2px rgba(0, 0, 0, 0.04), none);
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-block-size: 100%;
+    }
+
+    body {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-layout {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      min-block-size: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-inline-end: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-inline: 4px;
+    }
+
+    .brand-mark {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 6px;
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-inline-size: 0;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-label {
+      margin: 0 0 4px;
+      padding-inline: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      inline-size: 100%;
+      min-block-size: 36px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      text-align: start;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .nav-item:hover {
+      background: var(--bg-raised);
+      color: var(--text-primary);
+    }
+
+    .nav-item:active {
+      transform: scale(0.985);
+    }
+
+    .nav-item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .nav-item.active {
+      background: var(--bg-raised);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .nav-item-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-inline-size: 0;
+    }
+
+    .nav-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .dot {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--text-muted);
+    }
+
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--warn); }
+    .dot.alarm { background: var(--alarm); }
+
+    .ledger {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    .ledger-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .ledger-val {
+      font-family: var(--mono);
+      color: var(--text-primary);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      inline-size: 100%;
+      block-size: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .theme-btn:hover {
+      background: var(--bg-raised);
+      color: var(--text-primary);
+    }
+
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .credit {
+      margin: 0;
+      padding-inline: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      padding: 24px;
+      min-inline-size: 0;
+    }
+
+    .workspace-inner {
+      max-inline-size: 1160px;
+      margin-inline: auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 4px;
+    }
+
+    .header-copy {
+      min-inline-size: 0;
+      flex: 1 1 480px;
+    }
+
+    .context-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-inline-size: 76ch;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      block-size: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-raised);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      border-color: transparent;
+    }
+
+    .btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* 4 Stat Cards */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-inline-size: 0;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .stat-value .unit {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-inline-start: 4px;
+    }
+
+    .stat-delta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .stat-delta.ok { color: var(--ok); }
+    .stat-delta.warn { color: var(--warn); }
+    .stat-delta.alarm { color: var(--alarm); }
+
+    /* Panels */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: 12px;
+      min-inline-size: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      inline-size: 12px;
+      block-size: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .swatch.dashed {
+      background: transparent;
+      border-top: 2px dashed var(--text-muted);
+    }
+
+    .swatch.bar {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 2px;
+      background: var(--rain);
+      opacity: 0.5;
+    }
+
+    .swatch.ok { background: var(--ok); }
+
+    .canvas-wrap {
+      position: relative;
+      min-inline-size: 0;
+    }
+
+    canvas.chart {
+      display: block;
+      inline-size: 100%;
+      block-size: 296px;
+      cursor: crosshair;
+    }
+
+    canvas.chart-sm {
+      block-size: 248px;
+    }
+
+    /* Integrated Transport Strip inside Timeline Card */
+    .transport {
+      display: grid;
+      grid-template-columns: auto minmax(180px, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+    }
+
+    .transport-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scrubber {
+      display: grid;
+      gap: 4px;
+      min-inline-size: 0;
+    }
+
+    .scrubber-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    input[type="range"] {
+      --slider-track-size: 6px;
+      --slider-thumb-size: 16px;
+      --slider-track-radius: 999px;
+      --slider-thumb-radius: 50%;
+      --slider-track-color: var(--border-strong);
+      --slider-fill-color: var(--accent);
+      --slider-thumb-color: var(--accent);
+      --slider-direction: to right;
+      --attr-min: 0;
+      --attr-max: 100;
+      --control-value: 0;
+      --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+      appearance: none;
+      inline-size: 100%;
+      block-size: 24px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    @supports not (opacity: progress(1, 0, 100)) {
+      input[type="range"] {
+        --slider-progress: calc(
+          (var(--control-value) - var(--attr-min)) / max(1, (var(--attr-max) - var(--attr-min))) * 100%
+        );
+      }
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: linear-gradient(
+        var(--slider-direction),
+        var(--slider-fill-color) var(--slider-progress),
+        var(--slider-track-color) var(--slider-progress)
+      );
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+      border: 2px solid var(--bg-raised);
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+    }
+
+    input[type="range"]::-moz-range-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-track-color);
+    }
+
+    input[type="range"]::-moz-range-progress {
+      block-size: var(--slider-track-size);
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-fill-color);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      border: 2px solid var(--bg-raised);
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--slider-fill-color);
+      outline-offset: 2px;
+    }
+
+    .shortcuts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 22px;
+      block-size: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Bottom Asymmetric Split: Spectrum (7fr) + Attribution & Triage (5fr) */
+    .split-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 16px;
+    }
+
+    /* The spectrum fills the height of the right-hand column */
+    .split-bottom > .panel { grid-template-rows: auto minmax(248px, 1fr) auto; }
+    .split-bottom > .panel .canvas-wrap { position: relative; }
+    .split-bottom > .panel canvas.chart-sm { position: absolute; inset: 0; block-size: 100%; }
+
+    .stack-right {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+      min-inline-size: 0;
+    }
+
+    /* Stage 3 Probability Bars */
+    .prob-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .prob-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr) 52px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .prob-name {
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .prob-track {
+      block-size: 8px;
+      border-radius: 4px;
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .prob-fill {
+      inline-size: 100%;
+      block-size: 100%;
+      background: var(--alarm);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 180ms var(--ease);
+    }
+
+    .prob-fill.radon {
+      background: var(--ok);
+    }
+
+    .prob-pct {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-align: right;
+      color: var(--text-primary);
+    }
+
+    .elem-line {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Detector Triage Table Ledger */
+    .triage-table {
+      display: grid;
+    }
+
+    .triage-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      min-block-size: 36px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .triage-row:last-child {
+      border-bottom: 0;
+    }
+
+    .triage-name {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .triage-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .triage-metric {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .triage-note {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--bg-raised);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1080px) {
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 16px;
+      }
+      .workspace {
+        padding: 16px;
+      }
+      .transport {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .shortcuts {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 16h3l2.5-8 3 11 3-14 2.5 11H21"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="brand-name">RadNet Replay</p>
+          <p class="brand-sub">NaI(Tl) 8-channel telemetry</p>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Replay Scenarios">
+        <p class="nav-label">Scenarios</p>
+        <div id="scenarioTabs" class="nav-group"></div>
+      </nav>
+
+      <div class="ledger">
+        <p class="ledger-title">Frozen thresholds (10 FA/yr)</p>
+        <div class="ledger-row"><span>Stage 1+2 score gate</span><span class="ledger-val" id="threshS12">--</span></div>
+        <div class="ledger-row"><span>Local-168h Tier 4 prob</span><span class="ledger-val" id="threshMl">--</span></div>
+        <div class="ledger-row"><span>Stage 3 Poisson LLR</span><span class="ledger-val" id="threshLlr">--</span></div>
+        <div class="ledger-row"><span>Core Page–Hinkley λ</span><span class="ledger-val" id="threshPh">--</span></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch color theme">
+          <span>Appearance</span>
+          <span id="themeLabel" class="nav-meta">Auto</span>
+        </button>
+        <p class="credit">MÜH401 Group 7 · Replay of stored results, no live data</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div class="workspace-inner">
+        <header class="page-header">
+          <div class="header-copy">
+            <p class="context-row">
+              <span class="dot" id="headerDot"></span>
+              <span id="headerStatusText">--</span>
+            </p>
+            <h1 class="page-title" id="scenTitle">Loading scenario</h1>
+            <p class="page-subtitle" id="scenSubtitle"></p>
+            <p class="context-row" id="dataKind"></p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn" id="jumpStartBtn">Start</button>
+            <button type="button" class="btn" id="jumpPeakBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/>
+              </svg>
+              <span>Event peak</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="stats-row" aria-label="Telemetry summary">
+          <div class="stat-card">
+            <span class="stat-label" id="kpi1Label">Gross count rate</span>
+            <span class="stat-value" id="kpiGross">--</span>
+            <span class="stat-delta" id="kpiGrossDelta">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" id="kpi2Label">168h causal baseline</span>
+            <span class="stat-value" id="kpiBase">--</span>
+            <span class="stat-delta" id="kpiBaseDelta">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" id="kpi3Label">Hourly precipitation</span>
+            <span class="stat-value" id="kpiRain">--</span>
+            <span class="stat-delta" id="kpiRainDelta">--</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" id="kpi4Label">Stage 3 Poisson LLR</span>
+            <span class="stat-value" id="kpiLlr">--</span>
+            <span class="stat-delta" id="kpiLlrDelta">--</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Primary telemetry chart">
+          <div class="panel-head">
+            <h2 class="panel-title" id="timelineTitle">Gross count rate and hourly rainfall</h2>
+            <div class="legend" id="timelineLegend">
+              <span class="legend-item"><span class="swatch"></span><span id="legPrimary">Count rate (CPM)</span></span>
+              <span class="legend-item"><span class="swatch dashed"></span><span id="legRef">Baseline</span></span>
+              <span class="legend-item" id="legRainItem"><span class="swatch bar"></span><span>Precipitation</span></span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas class="chart" id="timelineCanvas"></canvas>
+          </div>
+
+          <div class="transport" role="region" aria-label="Playback controls">
+            <div class="transport-btns">
+              <button type="button" class="btn btn-primary" id="playBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="playIcon">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <span id="playLabel">Play</span>
+              </button>
+              <button type="button" class="btn" id="prevBtn" aria-label="Previous step">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <button type="button" class="btn" id="nextBtn" aria-label="Next step">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+              <button type="button" class="btn" id="speedBtn">1x</button>
+            </div>
+
+            <div class="scrubber">
+              <label for="timeSlider" class="visually-hidden">Replay frame slider</label>
+              <div class="scrubber-meta">
+                <span id="curTimestamp">--</span>
+                <span id="frameCounter">0 / 0</span>
+              </div>
+              <input type="range" id="timeSlider" min="0" max="100" step="1" value="0">
+            </div>
+
+            <div class="shortcuts">
+              <kbd>Space</kbd>
+              <kbd>&larr;</kbd>
+              <kbd>&rarr;</kbd>
+            </div>
+          </div>
+        </section>
+
+        <section class="split-bottom">
+          <article class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">8-channel NaI(Tl) spectrum vs radon progeny basis</h2>
+              <div class="legend">
+                <span class="legend-item"><span class="swatch" id="specObservedSwatch"></span><span>Observed excess</span></span>
+                <span class="legend-item"><span class="swatch ok"></span><span>Radon basis</span></span>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas class="chart chart-sm" id="spectrumCanvas"></canvas>
+            </div>
+            <p class="panel-title" style="font-size:12px; color:var(--text-muted); font-weight:400;" id="specSubtitle">Excess counts above causal 168h background (101–2200 keV)</p>
+          </article>
+
+          <div class="stack-right">
+            <article class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Stage 3 attribution</h2>
+                <span class="nav-meta" id="attrTopBadge">--</span>
+              </div>
+              <div class="prob-list" id="probBars"></div>
+              <div class="elem-line" id="elemMix">--</div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Detector &amp; drift triage</h2>
+                <span class="nav-meta">10 FA/yr budget</span>
+              </div>
+              <div class="triage-table">
+                <div class="triage-row">
+                  <span class="triage-name">Rolling 7-day 3&sigma;</span>
+                  <span class="triage-state"><span class="dot" id="dotR3"></span><span id="stateR3">--</span></span>
+                  <span class="triage-metric" id="detailR3">--</span>
+                </div>
+                <div class="triage-row">
+                  <span class="triage-name" id="nameS12">Stage 1+2 physics</span>
+                  <span class="triage-state"><span class="dot" id="dotS12"></span><span id="stateS12">--</span></span>
+                  <span class="triage-metric" id="detailS12">--</span>
+                </div>
+                <div class="triage-row">
+                  <span class="triage-name" id="nameHyb">Hybrid H1 cascade</span>
+                  <span class="triage-state"><span class="dot" id="dotHyb"></span><span id="stateHyb">--</span></span>
+                  <span class="triage-metric" id="detailHyb">--</span>
+                </div>
+                <div class="triage-row">
+                  <span class="triage-name">Page–Hinkley monitor</span>
+                  <span class="triage-state"><span class="dot" id="dotDrift"></span><span id="stateDrift">--</span></span>
+                  <span class="triage-metric" id="detailDrift">--</span>
+                </div>
+              </div>
+              <div class="triage-note" id="triageNote">--</div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="replay_data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const CHANNEL_BANDS = [
+        { roi: "R02", kev: "101–200" },
+        { roi: "R03", kev: "201–400" },
+        { roi: "R04", kev: "401–600" },
+        { roi: "R05", kev: "601–800" },
+        { roi: "R06", kev: "801–1000" },
+        { roi: "R07", kev: "1001–1400" },
+        { roi: "R08", kev: "1401–1800" },
+        { roi: "R09", kev: "1801–2200" }
+      ];
+
+      const SCENARIO_SHORT = {
+        s1_birmingham: { name: "Birmingham storm", tag: "2023" },
+        s2_fission_plume: { name: "Rain and simulated plume", tag: "S2" },
+        s3_tampa_drift: { name: "Tampa gain drift", tag: "2022–23" },
+        s4_prospective_2026: { name: "Omaha storm", tag: "2026" },
+        s5_akkuyu_resa: { name: "Akkuyu / Mersin", tag: "simulated" }
+      };
+
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const themeBtn = document.getElementById("themeBtn");
+      const themeLabel = document.getElementById("themeLabel");
+
+      // Hidden probe element resolves CSS light-dark() vars into concrete rgb() for Canvas 2D
+      const colorProbe = document.createElement("span");
+      colorProbe.style.position = "absolute";
+      colorProbe.style.visibility = "hidden";
+      colorProbe.style.pointerEvents = "none";
+      document.body.appendChild(colorProbe);
+
+      function resolveColor(varName, fallback) {
+        colorProbe.style.color = `var(${varName})`;
+        const val = getComputedStyle(colorProbe).color;
+        return val && !val.includes("light-dark") ? val : fallback;
+      }
+
+      function withAlpha(rgbStr, alpha) {
+        const m = rgbStr.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (!m) return rgbStr;
+        return `rgba(${m[1]}, ${m[2]}, ${m[3]}, ${alpha})`;
+      }
+
+      function getPalette() {
+        return {
+          text: resolveColor("--text-primary", "#ededed"),
+          secondary: resolveColor("--text-secondary", "#a1a1a6"),
+          muted: resolveColor("--text-muted", "#85858b"),
+          border: resolveColor("--border", "rgba(237, 237, 237, 0.1)"),
+          card: resolveColor("--bg-card", "#19191b"),
+          accent: resolveColor("--accent", "#58a6ff"),
+          ok: resolveColor("--ok", "#4cc38a"),
+          warn: resolveColor("--warn", "#e5a93c"),
+          alarm: resolveColor("--alarm", "#e5484d"),
+          rain: resolveColor("--rain", "#60a5fa")
+        };
+      }
+
+      function updateThemeLabel() {
+        const cur = metaScheme.content || "light dark";
+        themeLabel.textContent = cur === "dark" ? "Dark" : cur === "light" ? "Light" : "Auto";
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const renderedDark = metaScheme.content === "dark" || (metaScheme.content !== "light" && sysDark);
+        const target = renderedDark ? "light" : "dark";
+        const matchesSys = (target === "dark" && sysDark) || (target === "light" && !sysDark);
+        try {
+          if (matchesSys) {
+            localStorage.removeItem("color-scheme");
+            metaScheme.content = "light dark";
+          } else {
+            localStorage.setItem("color-scheme", target);
+            metaScheme.content = target;
+          }
+        } catch (_) {
+          metaScheme.content = target;
+        }
+        updateThemeLabel();
+        renderFrame();
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "color-scheme") {
+          metaScheme.content = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "light dark";
+          updateThemeLabel();
+          renderFrame();
+        }
+      });
+      updateThemeLabel();
+
+      let DATA = window.REPLAY_DATA || null;
+      let curScenIdx = 0;
+      let curFrameIdx = 0;
+      let playing = false;
+      let speedMult = 1;
+      let timerId = null;
+      let timelineHoverIdx = null;
+      let spectrumHoverCh = null;
+      let isDraggingTimeline = false;
+
+      const slider = document.getElementById("timeSlider");
+      const playBtn = document.getElementById("playBtn");
+      const playLabel = document.getElementById("playLabel");
+      const playIcon = document.getElementById("playIcon");
+      const speedBtn = document.getElementById("speedBtn");
+      const timelineCanvas = document.getElementById("timelineCanvas");
+      const spectrumCanvas = document.getElementById("spectrumCanvas");
+
+      const fmtNum = (v, digits) => (v === null || v === undefined ? "no data" : v.toFixed(digits));
+      const fmtLlr = (v) => (v || 0).toLocaleString("en-US", { maximumFractionDigits: 1 });
+
+      function cleanClassName(cls) {
+        return String(cls || "")
+          .replace("Natural_Radon", "Natural radon")
+          .replace("Reactor_Mix", "Reactor mix");
+      }
+
+      function findPeakFrameIndex(sc) {
+        const fs = sc.frames || [];
+        if (!fs.length) return 0;
+        if (sc.mode === "drift_shares") {
+          const firstDrift = fs.findIndex(f => f.drift_status !== "NORMAL");
+          return firstDrift >= 0 ? Math.min(fs.length - 1, firstDrift + 18) : 0;
+        }
+        let bestLlrIdx = -1;
+        let bestLlr = -1;
+        let bestGrossIdx = 0;
+        let bestGross = -1;
+        fs.forEach((f, i) => {
+          if (f.hybrid_alarm && (f.max_llr || 0) > bestLlr) {
+            bestLlr = f.max_llr || 0;
+            bestLlrIdx = i;
+          }
+          if ((f.gross_cpm || 0) > bestGross) {
+            bestGross = f.gross_cpm || 0;
+            bestGrossIdx = i;
+          }
+        });
+        return bestLlrIdx >= 0 && bestLlr > 500 ? bestLlrIdx : bestGrossIdx;
+      }
+
+      function syncSliderCSS() {
+        slider.style.setProperty("--attr-min", slider.min || 0);
+        slider.style.setProperty("--attr-max", slider.max || 100);
+        slider.style.setProperty("--control-value", slider.value);
+      }
+
+      function setPlaying(next) {
+        playing = next;
+        playLabel.textContent = playing ? "Pause" : "Play";
+        playIcon.innerHTML = playing
+          ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+          : '<polygon points="6 4 20 12 6 20 6 4"/>';
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        if (playing && DATA) {
+          timerId = setInterval(() => {
+            const frames = DATA.scenarios[curScenIdx].frames;
+            curFrameIdx = curFrameIdx < frames.length - 1 ? curFrameIdx + 1 : 0;
+            renderFrame();
+          }, Math.round(320 / speedMult));
+        }
+      }
+
+      function selectScenario(idx, jumpToPeak = true) {
+        curScenIdx = idx;
+        const sc = DATA.scenarios[curScenIdx];
+        const frames = sc.frames;
+        curFrameIdx = jumpToPeak ? findPeakFrameIndex(sc) : 0;
+        timelineHoverIdx = null;
+        spectrumHoverCh = null;
+
+        slider.min = "0";
+        slider.max = String(Math.max(0, frames.length - 1));
+        slider.value = String(curFrameIdx);
+        syncSliderCSS();
+
+        document.querySelectorAll("#scenarioTabs .nav-item").forEach((b, i) => {
+          b.classList.toggle("active", i === idx);
+        });
+
+        document.getElementById("scenTitle").textContent = sc.title;
+        document.getElementById("scenSubtitle").textContent = sc.subtitle;
+        document.getElementById("dataKind").textContent = sc.data_kind;
+
+        const isDrift = sc.mode === "drift_shares";
+        document.getElementById("timelineTitle").textContent = isDrift
+          ? "Channel R02 share of the count rate, daily mean"
+          : "Gross count rate and hourly precipitation";
+        document.getElementById("legPrimary").textContent = isDrift ? "R02 spectral share (%)" : "Count rate (CPM)";
+        document.getElementById("legRef").textContent = isDrift ? `2017–2020 dry mean (${(sc.ref_share_r02 * 100).toFixed(1)}%)` : (frames[0]?.clean_gross_cpm !== undefined ? "Same hours without the plume" : "168h causal baseline");
+        document.getElementById("legRainItem").style.display = isDrift ? "none" : "inline-flex";
+        document.getElementById("specSubtitle").textContent = isDrift
+          ? "Daily channel shares (%) against the 2017–2020 dry mean"
+          : "Excess counts above 168h causal background (101–2200 keV)";
+
+        renderFrame();
+      }
+
+      function setupCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(260, Math.round(rect.width));
+        const h = Math.max(180, Math.round(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawTimeline(sc, frameIdx) {
+        const { ctx, w, h } = setupCanvas(timelineCanvas);
+        const pal = getPalette();
+        const frames = sc.frames;
+        ctx.clearRect(0, 0, w, h);
+
+        const isDrift = sc.mode === "drift_shares";
+        const padL = 56, padR = isDrift ? 16 : 62, padT = 22, padB = 26;
+        const pw = w - padL - padR;
+        const ph = h - padT - padB;
+        const xOf = (i) => padL + (i / Math.max(1, frames.length - 1)) * pw;
+
+        if (isDrift) {
+          const shareVals = frames.map(f => (f.share_r02 ?? 0) * 100);
+          let yMin = Math.floor(Math.min(25, ...shareVals) - 2);
+          let yMax = Math.ceil(Math.max(50, ...shareVals) + 2);
+          const yOf = (v) => padT + ph * (1 - (v - yMin) / (yMax - yMin));
+
+          // Period with a drift warning
+          shadeRuns(ctx, frames, (f) => f.drift_status !== "NORMAL", withAlpha(pal.warn, 0.12), xOf, pw / frames.length, padT, ph);
+
+          // Horizontal grid
+          ctx.strokeStyle = pal.border;
+          ctx.lineWidth = 1;
+          ctx.font = `11px ${getComputedStyle(document.body).getPropertyValue("--mono") || "monospace"}`;
+          ctx.fillStyle = pal.muted;
+          for (let i = 0; i <= 4; i++) {
+            const frac = i / 4;
+            const yy = padT + ph * (1 - frac);
+            ctx.beginPath();
+            ctx.moveTo(padL, yy);
+            ctx.lineTo(padL + pw, yy);
+            ctx.stroke();
+            ctx.textAlign = "right";
+            ctx.fillText((yMin + frac * (yMax - yMin)).toFixed(0) + "%", padL - 8, yy + 4);
+          }
+
+          // 2017–2020 reference share
+          ctx.strokeStyle = pal.muted;
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(padL, yOf(sc.ref_share_r02 * 100));
+          ctx.lineTo(padL + pw, yOf(sc.ref_share_r02 * 100));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // R02 share line
+          ctx.strokeStyle = pal.accent;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          frames.forEach((f, i) => {
+            const xx = xOf(i), yy = yOf((f.share_r02 ?? 0) * 100);
+            if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+          });
+          ctx.stroke();
+
+          // Days with false alarms (Tampa held out): without and with local re-referencing
+          frames.forEach((f, i) => {
+            if (f.loso_uncal_alarm_hours > 0) {
+              ctx.fillStyle = withAlpha(pal.warn, 0.85);
+              ctx.fillRect(xOf(i) - 1, padT, 2, 5);
+            }
+            if (f.loso_self_heal_alarm_hours > 0) {
+              ctx.fillStyle = pal.alarm;
+              ctx.fillRect(xOf(i) - 1, padT + 7, 2, 5);
+            }
+          });
+
+          drawPlayheadAndHover(ctx, frames, frameIdx, xOf, (i) => yOf((frames[i].share_r02 ?? 0) * 100), (f) => `${((f.share_r02 ?? 0) * 100).toFixed(1)}% R02`, padL, padT, pw, ph, h, pal);
+          return;
+        }
+
+        // Standard hourly_spectrum mode
+        const allY = frames.flatMap(f => [f.gross_cpm, f.baseline_cpm, f.clean_gross_cpm]).filter(v => v !== null && v !== undefined);
+        let yMin = Math.min(...allY) * 0.92;
+        let yMax = Math.max(...allY) * 1.07;
+        if (yMax <= yMin) yMax = yMin + 100;
+        const rainMax = Math.max(5.0, ...frames.map(f => f.precip_1h_mm || 0));
+        const yOf = (v) => padT + ph * (1 - (v - yMin) / (yMax - yMin));
+
+        // Subtle alarm background column ticks at top strip
+        shadeRuns(ctx, frames, (f) => f.hybrid_alarm, withAlpha(pal.alarm, 0.08), xOf, pw / frames.length, padT, ph);
+
+        // Gridlines
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 1;
+        ctx.font = `11px ${getComputedStyle(document.body).getPropertyValue("--mono") || "monospace"}`;
+        ctx.fillStyle = pal.muted;
+        for (let i = 0; i <= 4; i++) {
+          const frac = i / 4;
+          const yy = padT + ph * (1 - frac);
+          ctx.beginPath();
+          ctx.moveTo(padL, yy);
+          ctx.lineTo(padL + pw, yy);
+          ctx.stroke();
+          const val = Math.round(yMin + frac * (yMax - yMin));
+          ctx.textAlign = "right";
+          ctx.fillText(val.toLocaleString("en-US"), padL - 8, yy + 4);
+        }
+
+        // Precipitation bars (right axis)
+        const barW = Math.max(2, (pw / frames.length) * 0.78);
+        ctx.fillStyle = withAlpha(pal.rain, 0.35);
+        frames.forEach((f, i) => {
+          if ((f.precip_1h_mm || 0) > 0) {
+            const bh = (f.precip_1h_mm / rainMax) * (ph * 0.44);
+            ctx.fillRect(xOf(i) - barW / 2, padT + ph - bh, barW, bh);
+          }
+        });
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = "left";
+        ctx.fillText(rainMax.toFixed(0) + " mm/h", padL + pw + 6, padT + ph * 0.56);
+
+        // Baseline / clean storm reference trace
+        const hasClean = frames[0]?.clean_gross_cpm !== undefined;
+        ctx.strokeStyle = pal.muted;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        let penDown = false;
+        frames.forEach((f, i) => {
+          const val = hasClean ? f.clean_gross_cpm : f.baseline_cpm;
+          if (val === null || val === undefined) { penDown = false; return; }
+          if (penDown) ctx.lineTo(xOf(i), yOf(val)); else ctx.moveTo(xOf(i), yOf(val));
+          penDown = true;
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Observed gross CPM trace
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        penDown = false;
+        frames.forEach((f, i) => {
+          if (f.gross_cpm === null) { penDown = false; return; }
+          if (penDown) ctx.lineTo(xOf(i), yOf(f.gross_cpm)); else ctx.moveTo(xOf(i), yOf(f.gross_cpm));
+          penDown = true;
+        });
+        ctx.stroke();
+
+        // Top event strip ticks (quiet, readable)
+        frames.forEach((f, i) => {
+          if (f.hybrid_alarm) {
+            ctx.fillStyle = pal.alarm;
+            ctx.fillRect(xOf(i) - 1.5, padT, 3, 6);
+          } else if (f.r3_alarm) {
+            ctx.fillStyle = pal.warn;
+            ctx.fillRect(xOf(i) - 1, padT + 8, 2, 4);
+          }
+        });
+
+        drawPlayheadAndHover(
+          ctx,
+          frames,
+          frameIdx,
+          xOf,
+          (i) => yOf(frames[i].gross_cpm ?? yMin),
+          (f) => `${f.gross_cpm === null ? "no data" : Math.round(f.gross_cpm).toLocaleString("en-US") + " CPM"} · rain ${fmtNum(f.precip_1h_mm, 1)}`,
+          padL,
+          padT,
+          pw,
+          ph,
+          h,
+          pal
+        );
+      }
+
+      // Shades consecutive hours as one rectangle, so that narrow screens do not get overlapping strips
+      function shadeRuns(ctx, frames, test, color, xOf, step, padT, ph) {
+        ctx.fillStyle = color;
+        let start = -1;
+        for (let i = 0; i <= frames.length; i++) {
+          const on = i < frames.length && test(frames[i]);
+          if (on && start < 0) start = i;
+          if (!on && start >= 0) {
+            const x0 = xOf(start) - step / 2;
+            ctx.fillRect(x0, padT, Math.max(2, xOf(i - 1) + step / 2 - x0), ph);
+            start = -1;
+          }
+        }
+      }
+
+      function drawPlayheadAndHover(ctx, frames, frameIdx, xOf, yValOf, formatHover, padL, padT, pw, ph, h, pal) {
+        const px = xOf(frameIdx);
+        ctx.strokeStyle = pal.text;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px, padT);
+        ctx.lineTo(px, padT + ph);
+        ctx.stroke();
+
+        ctx.fillStyle = pal.accent;
+        ctx.beginPath();
+        ctx.arc(px, yValOf(frameIdx), 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = pal.card;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        if (timelineHoverIdx !== null && timelineHoverIdx !== frameIdx && frames[timelineHoverIdx]) {
+          const hx = xOf(timelineHoverIdx);
+          ctx.strokeStyle = pal.muted;
+          ctx.setLineDash([2, 3]);
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(hx, padT);
+          ctx.lineTo(hx, padT + ph);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const label = `${frames[timelineHoverIdx].t.slice(5, 16)} · ${formatHover(frames[timelineHoverIdx])}`;
+          ctx.font = `11px ${getComputedStyle(document.body).getPropertyValue("--mono") || "monospace"}`;
+          const tw = ctx.measureText(label).width + 14;
+          const bx = Math.min(Math.max(padL, hx - tw / 2), padL + pw - tw);
+          ctx.fillStyle = pal.card;
+          ctx.strokeStyle = pal.border;
+          ctx.fillRect(bx, padT + 4, tw, 20);
+          ctx.strokeRect(bx, padT + 4, tw, 20);
+          ctx.fillStyle = pal.text;
+          ctx.textAlign = "left";
+          ctx.fillText(label, bx + 7, padT + 17);
+        }
+
+        ctx.font = `11px ${getComputedStyle(document.body).getPropertyValue("--mono") || "monospace"}`;
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = "left";
+        // Shorter and fewer labels on narrow screens
+        const full = ctx.measureText(frames[0].t.slice(0, 16)).width + 12;
+        const chars = 2 * full <= pw ? 16 : 10;
+        ctx.fillText(frames[0].t.slice(0, chars), padL, h - 6);
+        if (3 * full <= pw) {
+          ctx.textAlign = "center";
+          ctx.fillText(frames[Math.floor(frames.length / 2)].t.slice(0, chars), padL + pw / 2, h - 6);
+        }
+        ctx.textAlign = "right";
+        ctx.fillText(frames[frames.length - 1].t.slice(0, chars), padL + pw, h - 6);
+      }
+
+      function drawSpectrum(sc, fr) {
+        const { ctx, w, h } = setupCanvas(spectrumCanvas);
+        const pal = getPalette();
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 52, padR = 16, padT = 16, padB = 38;
+        const pw = w - padL - padR;
+        const ph = h - padT - padB;
+
+        const obs = fr.excess_channels || [0, 0, 0, 0, 0, 0, 0, 0];
+        const ref = fr.radon_basis_scaled || [0, 0, 0, 0, 0, 0, 0, 0];
+        const maxV = Math.max(20, ...obs, ...ref) * 1.15;
+
+        const monoFont = `11px ${getComputedStyle(document.body).getPropertyValue("--mono") || "monospace"}`;
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 1;
+        ctx.font = monoFont;
+        ctx.fillStyle = pal.muted;
+
+        for (let i = 0; i <= 4; i++) {
+          const frac = i / 4;
+          const yy = padT + ph * (1 - frac);
+          ctx.beginPath();
+          ctx.moveTo(padL, yy);
+          ctx.lineTo(padL + pw, yy);
+          ctx.stroke();
+          ctx.textAlign = "right";
+          ctx.fillText(Math.round(frac * maxV).toLocaleString("en-US"), padL - 8, yy + 4);
+        }
+
+        const slotW = pw / 8;
+        const barW = slotW * 0.56;
+        const barColor = fr.hybrid_alarm ? withAlpha(pal.alarm, 0.82) : withAlpha(pal.accent, 0.78);
+
+        for (let k = 0; k < 8; k++) {
+          const cx = padL + slotW * (k + 0.5);
+          const bh = Math.max(0, (obs[k] / maxV) * ph);
+          ctx.fillStyle = spectrumHoverCh === k ? (fr.hybrid_alarm ? pal.alarm : pal.accent) : barColor;
+          ctx.fillRect(cx - barW / 2, padT + ph - bh, barW, bh);
+
+          ctx.fillStyle = spectrumHoverCh === k ? pal.text : pal.secondary;
+          ctx.textAlign = "center";
+          ctx.fillText(CHANNEL_BANDS[k].roi, cx, padT + ph + 15);
+          ctx.fillStyle = pal.muted;
+          ctx.font = `10px ${getComputedStyle(document.body).getPropertyValue("--mono") || "monospace"}`;
+          if (slotW >= 58) ctx.fillText(CHANNEL_BANDS[k].kev, cx, padT + ph + 28);
+          ctx.font = monoFont;
+        }
+
+        // Natural radon progeny basis overlay line
+        ctx.strokeStyle = pal.ok;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const cx = padL + slotW * (k + 0.5);
+          const ry = padT + ph - Math.max(0, (ref[k] / maxV) * ph);
+          if (k === 0) ctx.moveTo(cx, ry); else ctx.lineTo(cx, ry);
+        }
+        ctx.stroke();
+
+        for (let k = 0; k < 8; k++) {
+          const cx = padL + slotW * (k + 0.5);
+          const ry = padT + ph - Math.max(0, (ref[k] / maxV) * ph);
+          ctx.fillStyle = pal.ok;
+          ctx.beginPath();
+          ctx.arc(cx, ry, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (spectrumHoverCh !== null) {
+          const k = spectrumHoverCh;
+          const label = `${CHANNEL_BANDS[k].roi} (${CHANNEL_BANDS[k].kev} keV): Obs ${obs[k].toFixed(1)} vs Radon ${ref[k].toFixed(1)}`;
+          const tw = ctx.measureText(label).width + 14;
+          ctx.fillStyle = pal.card;
+          ctx.strokeStyle = pal.border;
+          ctx.fillRect(padL + pw - tw, padT + 2, tw, 20);
+          ctx.strokeRect(padL + pw - tw, padT + 2, tw, 20);
+          ctx.fillStyle = pal.text;
+          ctx.textAlign = "right";
+          ctx.fillText(label, padL + pw - 7, padT + 15);
+        }
+      }
+
+      function renderFrame() {
+        if (!DATA) return;
+        const sc = DATA.scenarios[curScenIdx];
+        const fr = sc.frames[curFrameIdx];
+        const isDrift = sc.mode === "drift_shares";
+        const drifted = fr.drift_status !== "NORMAL";
+
+        slider.value = String(curFrameIdx);
+        slider.setAttribute("aria-valuetext", fr.t);
+        syncSliderCSS();
+        document.getElementById("curTimestamp").textContent = fr.t;
+        document.getElementById("frameCounter").textContent = `${curFrameIdx + 1} / ${sc.frames.length}`;
+
+        // Top context pill
+        const hDot = document.getElementById("headerDot");
+        const hText = document.getElementById("headerStatusText");
+        if (fr.hybrid_alarm) {
+          hDot.className = "dot alarm";
+          hText.textContent = `${fr.t} · Hybrid H1 alarm (${cleanClassName(fr.attr_top1)})`;
+        } else if (drifted) {
+          hDot.className = "dot warn";
+          hText.textContent = `${fr.t} · Drift flag on, 168 h local reference in use`;
+        } else if (fr.r3_alarm) {
+          hDot.className = "dot warn";
+          hText.textContent = `${fr.t} · Rolling 3σ alarm only`;
+        } else {
+          hDot.className = "dot ok";
+          hText.textContent = `${fr.t} · No alarm`;
+        }
+
+        drawTimeline(sc, curFrameIdx);
+        drawSpectrum(sc, fr);
+        document.getElementById("specObservedSwatch").style.background = fr.hybrid_alarm ? "var(--alarm)" : "var(--accent)";
+
+        // Stat Cards with comparison references
+        const grossEl = document.getElementById("kpiGross");
+        const grossDeltaEl = document.getElementById("kpiGrossDelta");
+        const baseEl = document.getElementById("kpiBase");
+        const baseDeltaEl = document.getElementById("kpiBaseDelta");
+        const rainEl = document.getElementById("kpiRain");
+        const rainDeltaEl = document.getElementById("kpiRainDelta");
+        const llrEl = document.getElementById("kpiLlr");
+        const llrDeltaEl = document.getElementById("kpiLlrDelta");
+
+        if (isDrift) {
+          document.getElementById("kpi1Label").textContent = "Channel R02 share";
+          grossEl.innerHTML = `${((fr.share_r02 || 0) * 100).toFixed(1)}<span class="unit">%</span>`;
+          const dR02 = (fr.share_r02 - sc.ref_share_r02) * 100;
+          grossDeltaEl.textContent = `${dR02 >= 0 ? "+" : ""}${dR02.toFixed(1)} pp vs 2017–2020 baseline`;
+          grossDeltaEl.className = "stat-delta " + (drifted ? "warn" : "ok");
+
+          document.getElementById("kpi2Label").textContent = "Gross count rate";
+          baseEl.innerHTML = fr.gross_cpm !== null ? `${Math.round(fr.gross_cpm).toLocaleString("en-US")}<span class="unit">CPM</span>` : "--";
+          baseDeltaEl.textContent = fr.baseline_cpm ? `vs ${Math.round(fr.baseline_cpm).toLocaleString("en-US")} CPM ref` : "Daily mean";
+          baseDeltaEl.className = "stat-delta";
+
+          document.getElementById("kpi3Label").textContent = "Core Page–Hinkley";
+          rainEl.textContent = (fr.ph_core_score || 0).toLocaleString("en-US", { maximumFractionDigits: 1 });
+          rainDeltaEl.textContent = `Threshold λ = ${fr.lambda_ph_core.toFixed(1)}`;
+          rainDeltaEl.className = "stat-delta " + (drifted ? "warn" : "ok");
+
+          document.getElementById("kpi4Label").textContent = "Channel R05 share";
+          llrEl.textContent = `${((fr.share_r05 || 0) * 100).toFixed(2)}%`;
+          llrDeltaEl.textContent = "Mid-spectrum window (601–800 keV)";
+          llrDeltaEl.className = "stat-delta";
+        } else {
+          document.getElementById("kpi1Label").textContent = "Gross count rate";
+          grossEl.innerHTML = fr.gross_cpm !== null ? `${Math.round(fr.gross_cpm).toLocaleString("en-US")}<span class="unit">CPM</span>` : "--";
+          if (fr.gross_cpm !== null && fr.baseline_cpm) {
+            const pctDiff = ((fr.gross_cpm - fr.baseline_cpm) / fr.baseline_cpm) * 100;
+            grossDeltaEl.textContent = `${pctDiff >= 0 ? "+" : ""}${pctDiff.toFixed(1)}% vs 168h baseline`;
+            grossDeltaEl.className = "stat-delta " + (fr.hybrid_alarm ? "alarm" : pctDiff > 25 ? "warn" : "ok");
+          } else {
+            grossDeltaEl.textContent = "Hourly mean";
+            grossDeltaEl.className = "stat-delta";
+          }
+
+          document.getElementById("kpi2Label").textContent = "168h causal baseline";
+          baseEl.innerHTML = fr.baseline_cpm !== null ? `${Math.round(fr.baseline_cpm).toLocaleString("en-US")}<span class="unit">CPM</span>` : "--";
+          baseDeltaEl.textContent = fr.clean_gross_cpm !== undefined
+            ? `Without plume: ${fr.clean_gross_cpm === null ? "no data" : Math.round(fr.clean_gross_cpm).toLocaleString("en-US") + " CPM"}`
+            : `Z = ${fr.z_168h >= 0 ? "+" : ""}${fr.z_168h.toFixed(2)}σ`;
+          baseDeltaEl.className = "stat-delta";
+
+          document.getElementById("kpi3Label").textContent = "Hourly precipitation";
+          rainEl.innerHTML = fr.precip_1h_mm === null ? "no data" : `${fr.precip_1h_mm.toFixed(1)}<span class="unit">mm</span>`;
+          rainDeltaEl.textContent = fr.precip_era5_mm !== undefined
+            ? `Airport gauge · ERA5 ${fmtNum(fr.precip_era5_mm, 1)} mm`
+            : (fr.precip_1h_mm > 0 ? "Rain" : "No rain");
+          rainDeltaEl.className = "stat-delta";
+
+          document.getElementById("kpi4Label").textContent = "Stage 3 Poisson LLR";
+          llrEl.textContent = (fr.max_llr || 0).toLocaleString("en-US", { maximumFractionDigits: 1 });
+          const gate = DATA.thresholds.llr_gate;
+          const aboveGate = (fr.max_llr || 0) >= gate;
+          llrDeltaEl.textContent = `${aboveGate ? "Above" : "Below"} the radon gate (${fmtLlr(gate)})`;
+          llrDeltaEl.className = "stat-delta " + (aboveGate ? "alarm" : "ok");
+        }
+
+        // Detector table
+        const setRow = (dot, state, detail, dotClass, stateText, detailText) => {
+          document.getElementById(dot).className = "dot " + dotClass;
+          document.getElementById(state).textContent = stateText;
+          document.getElementById(detail).textContent = detailText;
+        };
+        if (isDrift) {
+          const inTest = fr.in_test_period;
+          setRow("dotR3", "stateR3", "detailR3", "", "Not replayed", "daily means");
+          setRow("dotS12", "stateS12", "detailS12", !inTest ? "" : fr.loso_uncal_alarm_hours > 0 ? "warn" : "ok",
+            inTest ? `${fr.loso_uncal_alarm_hours} h false alarm` : "Before test", "fixed reference");
+          setRow("dotHyb", "stateHyb", "detailHyb", !inTest ? "" : fr.loso_self_heal_alarm_hours > 0 ? "alarm" : "ok",
+            inTest ? `${fr.loso_self_heal_alarm_hours} h false alarm` : "Before test", "local reference");
+          setRow("dotDrift", "stateDrift", "detailDrift", drifted ? "warn" : "ok", drifted ? "Drift" : "No drift",
+            `PH ${fr.ph_core_score.toFixed(0)} / ${fr.lambda_ph_core.toFixed(0)}`);
+        } else {
+          setRow("dotR3", "stateR3", "detailR3", fr.r3_alarm ? "warn" : "ok", fr.r3_alarm ? "Alarm" : "Clear", `Z = ${fmtNum(fr.z_168h, 2)}`);
+          setRow("dotS12", "stateS12", "detailS12", fr.s12_alarm ? "alarm" : "ok", fr.s12_alarm ? "Alarm" : "Clear",
+            `${fr.s12_score.toFixed(2)} / ${DATA.thresholds.s12_10fa.toFixed(2)}`);
+          setRow("dotHyb", "stateHyb", "detailHyb", fr.hybrid_alarm ? "alarm" : "ok", fr.hybrid_alarm ? "Alarm" : "Clear", `T4 p = ${fr.ml_prob.toFixed(3)}`);
+          setRow("dotDrift", "stateDrift", "detailDrift", "", "Not replayed", "see scenario 3");
+        }
+        document.getElementById("nameS12").textContent = isDrift ? "Tier 4, Tampa held out" : "Stage 1+2 physics";
+        document.getElementById("nameHyb").textContent = isDrift ? "Same, re-referenced" : "Hybrid H1 cascade";
+
+        // Stage 3 Attribution bars (transform-based GPU animation)
+        document.getElementById("attrTopBadge").textContent = isDrift ? "Not run on daily means" : `Top-1: ${cleanClassName(fr.attr_top1)}`;
+        const classes = ["I-131", "Cs-137", "Co-60", "Reactor_Mix", "Natural_Radon"];
+        const fills = document.querySelectorAll("#probBars .prob-fill");
+        const pcts = document.querySelectorAll("#probBars .prob-pct");
+        classes.forEach((cls, idx) => {
+          const p = isDrift ? 0 : Math.max(0, Math.min(1, fr.attr_probs[cls] ?? 0));
+          if (fills[idx]) fills[idx].style.transform = `scaleX(${p.toFixed(4)})`;
+          if (pcts[idx]) pcts[idx].textContent = isDrift ? "–" : `${(p * 100).toFixed(1)}%`;
+        });
+
+        const maxExcess = Math.max(...(fr.excess_channels || [0]));
+        const el = fr.attr_elem || {};
+        const elemEl = document.getElementById("elemMix");
+        if (isDrift) {
+          elemEl.textContent = `R02 ${(fr.share_r02 * 100).toFixed(1)}% (reference ${(sc.ref_share_r02 * 100).toFixed(1)}%) · R05 ${(fr.share_r05 * 100).toFixed(2)}% (reference ${(sc.ref_share_r05 * 100).toFixed(2)}%)`;
+        } else if ((fr.max_llr || 0) < DATA.thresholds.llr_gate && maxExcess < 30) {
+          elemEl.textContent = "Excess too small for a mixture estimate";
+        } else {
+          elemEl.textContent =
+            `NNLS mix: Radon ${((el["Radon"] || 0) * 100).toFixed(0)}% · I-131 ${((el["I-131"] || 0) * 100).toFixed(0)}% · ` +
+            `Cs-137 ${((el["Cs-137"] || 0) * 100).toFixed(0)}% · Cs-134 ${((el["Cs-134"] || 0) * 100).toFixed(0)}% · Co-60 ${((el["Co-60"] || 0) * 100).toFixed(0)}%`;
+        }
+
+        const noteEl = document.getElementById("triageNote");
+        if (isDrift) {
+          noteEl.textContent = drifted
+            ? `The drift score is above λ = ${fr.lambda_ph_core.toFixed(0)}, so channel z-scores use the station's last 168 hours as reference.`
+            : "The drift score is below its threshold. The 2017–2020 reference is in use.";
+        } else if (fr.hybrid_alarm) {
+          const cause = sc.has_plume ? "" : " No release is known for this event, so this counts as a false alarm.";
+          noteEl.textContent = `Hybrid H1 alarms. Stage 3 names ${cleanClassName(fr.attr_top1)} (LLR ${fmtLlr(fr.max_llr)}).${cause}`;
+        } else if (fr.r3_alarm) {
+          noteEl.textContent = "The count rate is more than 3σ above the 168 h mean, but the channel ratios do not exceed the Hybrid H1 thresholds.";
+        } else {
+          noteEl.textContent = "All detectors are below their thresholds.";
+        }
+      }
+
+      function scrubTimelineAtClientX(clientX) {
+        if (!DATA) return;
+        const sc = DATA.scenarios[curScenIdx];
+        const rect = timelineCanvas.getBoundingClientRect();
+        const isDrift = sc.mode === "drift_shares";
+        const padL = 56, padR = isDrift ? 16 : 62;
+        const pw = Math.max(1, rect.width - padL - padR);
+        const rel = (clientX - rect.left - padL) / pw;
+        const clamped = Math.max(0, Math.min(1, rel));
+        return Math.round(clamped * Math.max(0, sc.frames.length - 1));
+      }
+
+      function initApp(payload) {
+        DATA = payload;
+        document.getElementById("threshS12").textContent = DATA.thresholds.s12_10fa.toFixed(2);
+        document.getElementById("threshMl").textContent = DATA.thresholds.h1_loc_ml_10fa.toFixed(3);
+        document.getElementById("threshLlr").textContent = fmtLlr(DATA.thresholds.llr_gate);
+        document.getElementById("threshPh").textContent = DATA.thresholds.lambda_ph_core.toFixed(1);
+
+        // Build static Stage 3 probability rows once so transform transitions animate smoothly
+        const classes = ["I-131", "Cs-137", "Co-60", "Reactor_Mix", "Natural_Radon"];
+        document.getElementById("probBars").innerHTML = classes.map(cls => {
+          const kind = cls === "Natural_Radon" ? "radon" : "";
+          return `<div class="prob-row">
+            <span class="prob-name">${cleanClassName(cls)}</span>
+            <div class="prob-track"><div class="prob-fill ${kind}"></div></div>
+            <span class="prob-pct">0.0%</span>
+          </div>`;
+        }).join("");
+
+        const tabsEl = document.getElementById("scenarioTabs");
+        tabsEl.innerHTML = "";
+        DATA.scenarios.forEach((sc, i) => {
+          const meta = SCENARIO_SHORT[sc.id] || { name: sc.short_label, tag: String(i + 1) };
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-item" + (i === 0 ? " active" : "");
+          const hasAlarm = sc.frames.some(f => f.hybrid_alarm);
+          const hasDrift = sc.frames.some(f => f.drift_status !== "NORMAL");
+          const dotClass = hasAlarm ? "alarm" : hasDrift ? "warn" : "ok";
+          btn.innerHTML = `<span class="nav-item-main"><span class="dot ${dotClass}"></span><span class="nav-title">${meta.name}</span></span><span class="nav-meta">${meta.tag}</span>`;
+          btn.addEventListener("click", () => {
+            setPlaying(false);
+            selectScenario(i, true);
+          });
+          tabsEl.appendChild(btn);
+        });
+
+        playBtn.addEventListener("click", () => setPlaying(!playing));
+        document.getElementById("prevBtn").addEventListener("click", () => {
+          setPlaying(false);
+          if (curFrameIdx > 0) { curFrameIdx--; renderFrame(); }
+        });
+        document.getElementById("nextBtn").addEventListener("click", () => {
+          setPlaying(false);
+          const n = DATA.scenarios[curScenIdx].frames.length;
+          if (curFrameIdx < n - 1) { curFrameIdx++; renderFrame(); }
+        });
+        document.getElementById("jumpStartBtn").addEventListener("click", () => {
+          setPlaying(false);
+          curFrameIdx = 0;
+          renderFrame();
+        });
+        document.getElementById("jumpPeakBtn").addEventListener("click", () => {
+          setPlaying(false);
+          curFrameIdx = findPeakFrameIndex(DATA.scenarios[curScenIdx]);
+          renderFrame();
+        });
+        speedBtn.addEventListener("click", () => {
+          speedMult = speedMult === 1 ? 2 : speedMult === 2 ? 5 : 1;
+          speedBtn.textContent = `${speedMult}x`;
+          speedBtn.classList.toggle("is-active", speedMult > 1);
+          if (playing) setPlaying(true);
+        });
+        slider.addEventListener("input", () => {
+          setPlaying(false);
+          curFrameIdx = Number(slider.value) || 0;
+          renderFrame();
+        });
+
+        // Interactive timeline canvas scrub & hover
+        timelineCanvas.addEventListener("pointerdown", (e) => {
+          isDraggingTimeline = true;
+          timelineCanvas.setPointerCapture(e.pointerId);
+          setPlaying(false);
+          curFrameIdx = scrubTimelineAtClientX(e.clientX);
+          renderFrame();
+        });
+        timelineCanvas.addEventListener("pointermove", (e) => {
+          const idx = scrubTimelineAtClientX(e.clientX);
+          if (isDraggingTimeline) {
+            curFrameIdx = idx;
+          } else {
+            timelineHoverIdx = idx;
+          }
+          renderFrame();
+        });
+        timelineCanvas.addEventListener("pointerup", () => { isDraggingTimeline = false; });
+        timelineCanvas.addEventListener("pointerleave", () => {
+          isDraggingTimeline = false;
+          if (timelineHoverIdx !== null) {
+            timelineHoverIdx = null;
+            renderFrame();
+          }
+        });
+
+        // Interactive spectrum bar hover readout
+        spectrumCanvas.addEventListener("pointermove", (e) => {
+          const rect = spectrumCanvas.getBoundingClientRect();
+          const padL = 52, padR = 16;
+          const pw = Math.max(1, rect.width - padL - padR);
+          const rel = (e.clientX - rect.left - padL) / pw;
+          const ch = rel >= 0 && rel <= 1 ? Math.min(7, Math.floor(rel * 8)) : null;
+          if (ch !== spectrumHoverCh) {
+            spectrumHoverCh = ch;
+            renderFrame();
+          }
+        });
+        spectrumCanvas.addEventListener("pointerleave", () => {
+          if (spectrumHoverCh !== null) {
+            spectrumHoverCh = null;
+            renderFrame();
+          }
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+          if (e.code === "Space") {
+            e.preventDefault();
+            setPlaying(!playing);
+          } else if (e.code === "ArrowLeft") {
+            setPlaying(false);
+            if (curFrameIdx > 0) { curFrameIdx--; renderFrame(); }
+          } else if (e.code === "ArrowRight") {
+            setPlaying(false);
+            const n = DATA.scenarios[curScenIdx].frames.length;
+            if (curFrameIdx < n - 1) { curFrameIdx++; renderFrame(); }
+          }
+        });
+
+        window.addEventListener("resize", () => renderFrame());
+
+        const reqScen = Number(new URLSearchParams(location.search).get("scenario"));
+        const startIdx = Number.isInteger(reqScen) && reqScen >= 0 && reqScen < DATA.scenarios.length ? reqScen : 0;
+        selectScenario(startIdx, true);
+      }
+
+      if (DATA) {
+        initApp(DATA);
+      } else {
+        document.getElementById("scenTitle").textContent = "replay_data.js is missing";
+        document.getElementById("scenSubtitle").textContent = "Run python run_pipeline.py --script export_dashboard_replays.py and reload the page.";
+      }
+    })();
+  </script>
+</body>
+</html>

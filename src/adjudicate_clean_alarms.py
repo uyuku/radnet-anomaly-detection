@@ -18,8 +18,10 @@ Computes exact Wilson score 95% confidence intervals and generates:
 
 from __future__ import annotations
 
-import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -35,13 +37,10 @@ from src.feature_engineering import (
     compute_features_for_series,
 )
 from src.merge_radnet_weather import CHANNEL_KEYS
+from src.operating_threshold import load_fa_budget_thresholds
 from src.train_and_evaluate_rigorous import STATIONS, load_dataset_folds, train_lgb
 
-FROZEN_THRESHOLDS = {
-    "Tier 4 (Physics-Motivated Nuclear)": 0.8719,
-    "Tier 3 (Weather Fusion)": 0.8726,
-    "Tier 2 (Spectral)": 0.9475,
-    "Tier 1 (Gross)": 0.9238,
+SIGMA_THRESHOLDS = {
     "Baseline: Rolling 7d 3-sigma": 3.0,
     "Baseline: Rolling 7d 4-sigma": 4.0,
     "Baseline: Global Dry 3-sigma": 3.0,
@@ -61,6 +60,8 @@ def wilson_score_interval(k: int, n: int, confidence: float = 0.95) -> tuple[flo
 
 
 def main():
+    # Tier thresholds: 5 false alarms per station-year on 2021-2022 validation
+    FROZEN_THRESHOLDS = {**load_fa_budget_thresholds(5.0), **SIGMA_THRESHOLDS}
     print("================================================================================")
     print("AUDIT & RULE-BASED CATEGORIZATION OF 100 CLEAN-BACKGROUND TEST ALARMS")
     print("================================================================================")
@@ -269,25 +270,25 @@ def main():
         # Classification Logic based on physical and operational markers
         if p1 >= 0.1 or p3 >= 0.2:
             cat = "rain_coincident"
-            rat = f"Active precipitation ({p1} mm/h, {p3} mm 3h); radon progeny scavenging elevated gross count rate."
+            rat = f"Rain at the alarm ({p1} mm in 1 h, {p3} mm in 3 h)."
         elif hrs_rain <= 6.0 and (sh_r05 > 0.050 or sh_r03 > 0.22):
             cat = "post_rain_washout"
-            rat = f"Rain ceased {hrs_rain}h ago; elevated R03/R05 shares reflect decaying Bi-214/Pb-214 washout residue."
+            rat = f"Rain ended {hrs_rain:.0f} h earlier and the R03 or R05 share is raised, as expected for decaying radon progeny."
         elif sid == "fl_tampa" and r["utc_hour"] >= "2023-01-01" and ("Tier 4" in models_trig or "Spectral" in models_trig) and (p1 == 0 and hrs_rain > 24):
             cat = "instrument_step_drift"
-            rat = "Tampa persistent 2023 hardware step change (35% lower gross baseline, distorted R02/R05 spectral shares)."
+            rat = f"Tampa after 1 January 2023, {hrs_rain:.0f} h without rain, spectral model alarm: assigned to the 2022-2023 gain shift."
         elif step > 0.25 and hrs_rain > 24 and p1 == 0:
             cat = "filter_change_artifact"
-            rat = f"Sharp 6h baseline step ({step:.2f} relative shift) coincident with filter change-out timing."
+            rat = f"Dry-weather step of {step:.0%} within 6 h, the size of a filter change."
         elif hrs_rain > 24 and p1 == 0 and r["rel_humidity_pct"] > 90 and r["temp_c"] < 10:
             cat = "other_natural"
-            rat = f"Strong nocturnal boundary-layer temperature inversion (RH {r['rel_humidity_pct']}%, Temp {r['temp_c']}C) trapping radon."
+            rat = f"Cool, humid, dry-weather hour ({r['rel_humidity_pct']:.0f}% RH, {r['temp_c']:.1f} C); radon build-up near the ground is possible."
         elif hrs_rain > 48 and p1 == 0 and abs(r["pressure_hpa"] - 1013) > 15:
             cat = "other_natural"
-            rat = f"Deep barometric pressure depression ({r['pressure_hpa']} hPa) enhancing terrestrial radon exhalation."
+            rat = f"Unusual air pressure ({r['pressure_hpa']:.0f} hPa) in dry weather; changed radon exhalation is possible."
         else:
             cat = "unexplained"
-            rat = "No coincident precipitation, filter maintenance, or severe barometric front; unexplained statistical fluctuation."
+            rat = "None of the rules applies."
 
         adjudicated_categories.append(cat)
         adjudication_rationales.append(rat)
@@ -341,10 +342,10 @@ def main():
     rep_categories = [
         ("rain_coincident", "Rain-Coincident Washout Spike"),
         ("post_rain_washout", "Post-Rain Radon Daughter Persistence"),
-        ("filter_change_artifact", "Air Filter Change Discontinuity"),
-        ("instrument_step_drift", "Tampa 2023 Hardware Step Drift"),
-        ("other_natural", "Atmospheric Inversion / Radon Trapping"),
-        ("unexplained", "Unexplained Baseline Fluctuation"),
+        ("filter_change_artifact", "Step the Size of a Filter Change"),
+        ("instrument_step_drift", "Tampa after 1 January 2023"),
+        ("other_natural", "Humid or Unusual-Pressure Hours"),
+        ("unexplained", "No Rule Applies"),
     ]
 
     for idx, (cat, title) in enumerate(rep_categories):

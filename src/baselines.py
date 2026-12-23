@@ -67,8 +67,10 @@ from sklearn.linear_model import LogisticRegression, Ridge, SGDOneClassSVM
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import SplineTransformer, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
+from threadpoolctl import threadpool_limits
 
 from src.feature_engineering import TIER_3_FEATURES, TIER_4_NUCLEAR_FEATURES
+from src.runtime_config import N_JOBS
 
 CHANNELS = [f"cpm_r0{i}" for i in range(2, 10)]
 SHARE_COLS = [f"share_r0{i}" for i in range(2, 10)]
@@ -93,11 +95,11 @@ def _extract_raw_channel_matrix(df: pd.DataFrame, use_injected: bool) -> np.ndar
 
 
 def _extract_gross_and_dose(df: pd.DataFrame, use_injected: bool) -> tuple[np.ndarray, np.ndarray]:
-    """Extracts gross_cpm and dose_rate_nsvh arrays."""
+    """Extracts gross_cpm (missing = 0, scored only where valid) and dose_rate_nsvh (missing = NaN)."""
     g_col = "inj_gross_cpm" if (use_injected and "inj_gross_cpm" in df.columns) else "gross_cpm"
     d_col = "inj_dose_rate_nsvh" if (use_injected and "inj_dose_rate_nsvh" in df.columns) else "dose_rate_nsvh"
     gross = np.nan_to_num(df[g_col].to_numpy(dtype=float), nan=0.0)
-    dose = np.nan_to_num(df[d_col].to_numpy(dtype=float), nan=0.0)
+    dose = df[d_col].to_numpy(dtype=float)
     return gross, dose
 
 
@@ -244,10 +246,11 @@ def fit_b3_weather_regression(
         ])
 
     gross_pipe.fit(X, y_gross)
-    dose_pipe.fit(X, y_dose)
+    has_dose = np.isfinite(y_dose)
+    dose_pipe.fit(X[has_dose], y_dose[has_dose])
 
     res_g = y_gross - gross_pipe.predict(X)
-    res_d = y_dose - dose_pipe.predict(X)
+    res_d = (y_dose - dose_pipe.predict(X))[has_dose]
     return B3WeatherRegressionModel(
         variant=variant,
         gross_pipeline=gross_pipe,
@@ -267,7 +270,7 @@ def score_b3_weather_regression(
     y_gross, y_dose = _extract_gross_and_dose(df, use_injected=use_injected)
     z_gross = (y_gross - model.gross_pipeline.predict(X)) / model.gross_res_std
     z_dose = (y_dose - model.dose_pipeline.predict(X)) / model.dose_res_std
-    return 0.7 * z_gross + 0.3 * z_dose
+    return np.where(np.isfinite(z_dose), 0.7 * z_gross + 0.3 * z_dose, z_gross)
 
 
 # ---------------------------------------------------------------------------
@@ -319,7 +322,7 @@ class B5PCASubspaceModel:
 def fit_b5a_pca_subspace(fit_clean_df: pd.DataFrame, n_components: int = 3) -> B5PCASubspaceModel:
     """
     Fits a per-station PCA subspace model strictly on 2017-2020 clean background
-    8-channel count excesses (local-168h subtracted) and spectral shares (16 inputs).
+    8-channel count rates and spectral shares (16 inputs).
     No synthetic plumes are used.
     """
     valid = (fit_clean_df["has_radnet_obs"].astype(bool)) & (fit_clean_df["rad_complete_channels"].astype(bool))
@@ -449,7 +452,7 @@ def fit_b6_unsupervised_background(
                 max_samples=2048,
                 contamination="auto",
                 random_state=seed,
-                n_jobs=4,
+                n_jobs=N_JOBS,
             )),
         ])
     else:
@@ -518,7 +521,8 @@ def fit_b7_simple_supervised(
             )),
         ])
 
-    pipe.fit(X, y_train)
+    with threadpool_limits(1):  # the last digits of L-BFGS otherwise depend on the number of BLAS threads
+        pipe.fit(X, y_train)
     classes = list(pipe.named_steps["clf"].classes_)
     fiss_idx = classes.index(2) if 2 in classes else len(classes) - 1
     return B7SimpleSupervisedModel(
@@ -563,4 +567,5 @@ def score_b8_operational_screening_approx(
     z_dose = (dose - stats.mu_all_dose) / stats.sigma_all_dose
     hi_share = np.nan_to_num(df["share_high_energy"].to_numpy(dtype=float), nan=stats.mu_hi_share)
     z_hi_radon = np.maximum(0.0, (hi_share - stats.mu_hi_share) / stats.sigma_hi_share)
-    return 0.5 * z_gross + 0.5 * z_dose - 0.5 * z_hi_radon
+    z_mean = np.where(np.isfinite(z_dose), 0.5 * z_gross + 0.5 * z_dose, z_gross)
+    return z_mean - 0.5 * z_hi_radon

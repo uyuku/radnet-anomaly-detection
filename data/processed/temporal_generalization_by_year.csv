@@ -1,41 +1,41 @@
 detector_name,operating_point,threshold_tau,year,split_role,observed_hours,exposure_station_years,false_alarm_episodes,fa_per_yr,fa_exact_poisson_ci_low,fa_exact_poisson_ci_high,n_plumes,n_detected,detection_pct,det_clopper_pearson_ci_low,det_clopper_pearson_ci_high
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.15529,2021,validation,39523,4.5087,0,0.0,0.0,0.82,37,36,97.3,85.84,99.93
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.15529,2022,validation,34676,3.9557,8,2.02,0.87,3.98,44,41,93.18,81.34,98.57
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.15529,2023,test,38468,4.3883,4,0.91,0.25,2.33,82,71,86.59,77.26,93.11
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.15529,2024,test,39150,4.4661,4,0.9,0.24,2.29,76,58,76.32,65.18,85.32
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.15529,2025,test,29010,3.3094,20,6.04,3.69,9.33,42,31,73.81,57.96,86.14
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.88891,2021,validation,39523,4.5087,6,1.33,0.49,2.9,37,36,97.3,85.84,99.93
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.88891,2022,validation,34676,3.9557,18,4.55,2.7,7.19,44,43,97.73,87.98,99.94
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.88891,2023,test,38468,4.3883,15,3.42,1.91,5.64,82,75,91.46,83.2,96.5
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.88891,2024,test,39150,4.4661,16,3.58,2.05,5.82,76,69,90.79,81.94,96.22
-B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.88891,2025,test,29010,3.3094,48,14.5,10.69,19.23,42,34,80.95,65.88,91.4
-Tier 2 (Spectral),Val_Target_95pct,0.994,2021,validation,39523,4.5087,0,0.0,0.0,0.82,37,36,97.3,85.84,99.93
-Tier 2 (Spectral),Val_Target_95pct,0.994,2022,validation,34676,3.9557,0,0.0,0.0,0.93,44,41,93.18,81.34,98.57
-Tier 2 (Spectral),Val_Target_95pct,0.994,2023,test,38468,4.3883,4,0.91,0.25,2.33,82,75,91.46,83.2,96.5
-Tier 2 (Spectral),Val_Target_95pct,0.994,2024,test,39150,4.4661,5,1.12,0.36,2.61,76,65,85.53,75.58,92.55
-Tier 2 (Spectral),Val_Target_95pct,0.994,2025,test,29010,3.3094,6,1.81,0.67,3.95,42,33,78.57,63.19,89.7
-Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.94036,2021,validation,39523,4.5087,0,0.0,0.0,0.82,37,37,100.0,90.51,100.0
-Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.94036,2022,validation,34676,3.9557,42,10.62,7.65,14.35,44,41,93.18,81.34,98.57
-Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.94036,2023,test,38468,4.3883,1403,319.71,303.2,336.89,82,80,97.56,91.47,99.7
-Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.94036,2024,test,39150,4.4661,766,171.51,159.58,184.1,76,72,94.74,87.07,98.55
-Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.94036,2025,test,29010,3.3094,156,47.14,40.03,55.14,42,39,92.86,80.52,98.5
-Tier 3 (Weather Fusion),Val_Target_95pct,0.97,2021,validation,39523,4.5087,0,0.0,0.0,0.82,37,37,100.0,90.51,100.0
-Tier 3 (Weather Fusion),Val_Target_95pct,0.97,2022,validation,34676,3.9557,0,0.0,0.0,0.93,44,41,93.18,81.34,98.57
-Tier 3 (Weather Fusion),Val_Target_95pct,0.97,2023,test,38468,4.3883,37,8.43,5.94,11.62,82,79,96.34,89.68,99.24
-Tier 3 (Weather Fusion),Val_Target_95pct,0.97,2024,test,39150,4.4661,65,14.55,11.23,18.55,76,71,93.42,85.31,97.83
-Tier 3 (Weather Fusion),Val_Target_95pct,0.97,2025,test,29010,3.3094,29,8.76,5.87,12.59,42,36,85.71,71.46,94.57
-Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.88576,2021,validation,39523,4.5087,3,0.67,0.14,1.94,37,37,100.0,90.51,100.0
-Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.88576,2022,validation,34676,3.9557,37,9.35,6.59,12.89,44,42,95.45,84.53,99.44
-Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.88576,2023,test,38468,4.3883,460,104.82,95.46,114.86,82,81,98.78,93.39,99.97
-Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.88576,2024,test,39150,4.4661,397,88.89,80.36,98.08,76,73,96.05,88.89,99.18
-Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.88576,2025,test,29010,3.3094,182,55.0,47.3,63.59,42,40,95.24,83.84,99.42
-Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.98,2021,validation,39523,4.5087,0,0.0,0.0,0.82,37,37,100.0,90.51,100.0
-Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.98,2022,validation,34676,3.9557,0,0.0,0.0,0.93,44,44,100.0,91.96,100.0
-Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.98,2023,test,38468,4.3883,16,3.65,2.08,5.92,82,81,98.78,93.39,99.97
-Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.98,2024,test,39150,4.4661,30,6.72,4.53,9.59,76,72,94.74,87.07,98.55
-Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.98,2025,test,29010,3.3094,58,17.53,13.31,22.66,42,40,95.24,83.84,99.42
-Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.87583,2021,validation,39523,4.5087,22,4.88,3.06,7.39,37,37,100.0,90.51,100.0
-Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.87583,2022,validation,34676,3.9557,17,4.3,2.5,6.88,44,44,100.0,91.96,100.0
-Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.87583,2023,test,38468,4.3883,130,29.62,24.75,35.18,82,82,100.0,95.6,100.0
-Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.87583,2024,test,39150,4.4661,144,32.24,27.19,37.96,76,74,97.37,90.82,99.68
-Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.87583,2025,test,29010,3.3094,186,56.2,48.42,64.89,42,42,100.0,91.59,100.0
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.35718,2021,validation,39523,4.5087,0,0.0,0.0,0.82,51,50,98.04,89.55,99.95
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.35718,2022,validation,34676,3.9557,3,0.76,0.16,2.22,41,38,92.68,80.08,98.46
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.35718,2023,test,38468,4.3883,2,0.46,0.06,1.65,82,63,76.83,66.2,85.44
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.35718,2024,test,39150,4.4661,4,0.9,0.24,2.29,78,58,74.36,63.21,83.58
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_Target_95pct,1.35718,2025,test,29010,3.3094,8,2.42,1.04,4.76,40,29,72.5,56.11,85.4
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.7812,2021,validation,39523,4.5087,15,3.33,1.86,5.49,51,51,100.0,93.02,100.0
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.7812,2022,validation,34676,3.9557,22,5.56,3.49,8.42,41,41,100.0,91.4,100.0
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.7812,2023,test,38468,4.3883,25,5.7,3.69,8.41,82,82,100.0,95.6,100.0
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.7812,2024,test,39150,4.4661,33,7.39,5.09,10.38,78,73,93.59,85.67,97.89
+B4c: Radon Projection + Peak Channel Z (Non-ML),Val_FA_Budget_5_per_yr,0.7812,2025,test,29010,3.3094,57,17.22,13.05,22.32,40,34,85.0,70.16,94.29
+Tier 2 (Spectral),Val_Target_95pct,0.9895,2021,validation,39523,4.5087,0,0.0,0.0,0.82,51,51,100.0,93.02,100.0
+Tier 2 (Spectral),Val_Target_95pct,0.9895,2022,validation,34676,3.9557,0,0.0,0.0,0.93,41,40,97.56,87.14,99.94
+Tier 2 (Spectral),Val_Target_95pct,0.9895,2023,test,38468,4.3883,16,3.65,2.08,5.92,82,79,96.34,89.68,99.24
+Tier 2 (Spectral),Val_Target_95pct,0.9895,2024,test,39150,4.4661,39,8.73,6.21,11.94,78,68,87.18,77.68,93.68
+Tier 2 (Spectral),Val_Target_95pct,0.9895,2025,test,29010,3.3094,6,1.81,0.67,3.95,40,32,80.0,64.35,90.95
+Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.79144,2021,validation,39523,4.5087,14,3.11,1.7,5.21,51,51,100.0,93.02,100.0
+Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.79144,2022,validation,34676,3.9557,24,6.07,3.89,9.03,41,40,97.56,87.14,99.94
+Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.79144,2023,test,38468,4.3883,675,153.82,142.43,165.87,82,80,97.56,91.47,99.7
+Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.79144,2024,test,39150,4.4661,567,126.96,116.72,137.85,78,78,100.0,95.38,100.0
+Tier 2 (Spectral),Val_FA_Budget_5_per_yr,0.79144,2025,test,29010,3.3094,765,231.16,215.07,248.14,40,38,95.0,83.08,99.39
+Tier 3 (Weather Fusion),Val_Target_95pct,0.98,2021,validation,39523,4.5087,0,0.0,0.0,0.82,51,51,100.0,93.02,100.0
+Tier 3 (Weather Fusion),Val_Target_95pct,0.98,2022,validation,34676,3.9557,0,0.0,0.0,0.93,41,40,97.56,87.14,99.94
+Tier 3 (Weather Fusion),Val_Target_95pct,0.98,2023,test,38468,4.3883,92,20.96,16.9,25.71,82,80,97.56,91.47,99.7
+Tier 3 (Weather Fusion),Val_Target_95pct,0.98,2024,test,39150,4.4661,95,21.27,17.21,26.0,78,71,91.03,82.38,96.32
+Tier 3 (Weather Fusion),Val_Target_95pct,0.98,2025,test,29010,3.3094,9,2.72,1.24,5.16,40,31,77.5,61.55,89.16
+Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.80633,2021,validation,39523,4.5087,16,3.55,2.03,5.76,51,51,100.0,93.02,100.0
+Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.80633,2022,validation,34676,3.9557,25,6.32,4.09,9.33,41,40,97.56,87.14,99.94
+Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.80633,2023,test,38468,4.3883,489,111.43,101.77,121.76,82,81,98.78,93.39,99.97
+Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.80633,2024,test,39150,4.4661,373,83.52,75.26,92.44,78,78,100.0,95.38,100.0
+Tier 3 (Weather Fusion),Val_FA_Budget_5_per_yr,0.80633,2025,test,29010,3.3094,212,64.06,55.73,73.29,40,37,92.5,79.61,98.43
+Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.986,2021,validation,39523,4.5087,0,0.0,0.0,0.82,51,51,100.0,93.02,100.0
+Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.986,2022,validation,34676,3.9557,0,0.0,0.0,0.93,41,41,100.0,91.4,100.0
+Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.986,2023,test,38468,4.3883,19,4.33,2.61,6.76,82,79,96.34,89.68,99.24
+Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.986,2024,test,39150,4.4661,26,5.82,3.8,8.53,78,75,96.15,89.17,99.2
+Tier 4 (Physics-Motivated Nuclear),Val_Target_95pct,0.986,2025,test,29010,3.3094,39,11.78,8.38,16.11,40,35,87.5,73.2,95.81
+Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.94532,2021,validation,39523,4.5087,31,6.88,4.67,9.76,51,51,100.0,93.02,100.0
+Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.94532,2022,validation,34676,3.9557,11,2.78,1.39,4.98,41,41,100.0,91.4,100.0
+Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.94532,2023,test,38468,4.3883,86,19.6,15.68,24.2,82,81,98.78,93.39,99.97
+Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.94532,2024,test,39150,4.4661,91,20.38,16.41,25.02,78,78,100.0,95.38,100.0
+Tier 4 (Physics-Motivated Nuclear),Val_FA_Budget_5_per_yr,0.94532,2025,test,29010,3.3094,80,24.17,19.17,30.09,40,38,95.0,83.08,99.39

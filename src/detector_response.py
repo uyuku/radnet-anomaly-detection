@@ -14,7 +14,7 @@ Provenance & External Data Sources:
      monitoring airborne particulates collected on a continuous/replaceable filter, binned
      into 9 energy windows (R01: 0-100 keV, R02: 101-200 keV, R03: 201-400 keV,
      R04: 401-600 keV, R05: 601-800 keV, R06: 801-1000 keV, R07: 1001-1400 keV,
-     R08: 1401-1800 keV, R09: 1801-2200 keV; see configs/config.yaml).
+     R08: 1401-1800 keV, R09: 1801-2200 keV).
    - Unpublished Geometric Parameters (not published in EPA public portal; treated as
      uncertain random parameters drawn from stated distributions):
      * Filter-to-crystal face standoff distance d_standoff_cm: nominal 1.5 cm,
@@ -51,6 +51,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import zlib
 
 import numpy as np
 import pandas as pd
@@ -70,7 +71,7 @@ GEOMETRY_STATUS = (
     "(0.04-0.14) are estimated and sampled as uncertain parameters."
 )
 
-# 9 RadNet energy windows from configs/config.yaml (keV)
+# The nine RadNet energy windows (keV)
 RADNET_WINDOWS_9: list[tuple[str, float, float]] = [
     ("R01", 0.0, 100.0),
     ("R02", 100.0, 200.0),
@@ -625,7 +626,7 @@ def _get_cached_nuclide_shares8(
             family=family,
             params=params,
             n_histories_per_line=6000,
-            seed=42 + abs(hash(key)) % 1000,
+            seed=42 + zlib.crc32(repr(key).encode()) % 1000,  # hash() of a string changes with every Python process
         )
         _BASE_NUCLIDE_CACHE[key] = s8
     return _BASE_NUCLIDE_CACHE[key].copy()

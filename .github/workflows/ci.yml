@@ -8,10 +8,13 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.12"]
+    env:
+      PYTHONUTF8: "1"
 
     steps:
       - uses: actions/checkout@v4
@@ -27,15 +30,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-lock.txt
 
-      - name: Run pipeline dry-run
+      - name: Check the pipeline plan
         run: |
           python run_pipeline.py --dry-run
           python run_pipeline.py --check
 
-      - name: Run claims recomputation check
-        run: |
-          python recompute_claims.py
+      # The station series are not in Git, so CI only checks the documents against the committed tables.
+      - name: Check report and README numbers
+        run: python recompute_claims.py --documents-only
 
-      - name: Run lightweight unit tests
-        run: |
-          python -m pytest -q -m "not integration"
+      - name: Run unit tests that need no station data
+        run: python -m pytest -q -m "not integration"

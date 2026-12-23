@@ -4,8 +4,8 @@ authors:
   - family-names: "Barut"
     given-names: "Necdet Ömer"
 title: "Physics-Motivated Environmental Radiation Anomaly Detection via Multi-Scale Weather Fusion and Multi-Channel Gamma Spectrometry"
-version: 1.0.0
-date-released: 2026-10-31
+version: 1.1.0
+date-released: 2026-12-23
 license: "MIT"
 repository-code: "https://github.com/omerbarut/radnet-anomaly-detection"
 keywords:

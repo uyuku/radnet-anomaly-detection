@@ -1,65 +1,65 @@
 detector_id,detector_name,operating_point_type,operating_target,threshold_tau,val_constraint_met,val_detection_pct,val_fa_per_station_year,test_detection_pct,test_detection_le_12h_pct,test_median_delay_hours,test_false_alarm_episodes,test_fa_per_station_year,test_rain_coincident_fa_pct
-Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,80.0,0.100171,False,28.4,95.69,42.5,33.0,9.0,1026,84.35,51.0
-Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,90.0,0.100171,False,28.4,95.69,42.5,33.0,9.0,1026,84.35,51.0
-Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,95.0,0.100171,False,28.4,95.69,42.5,33.0,9.0,1026,84.35,51.0
-Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,1.0,8.101888,True,13.58,0.71,8.0,2.5,15.0,9,0.74,0.0
-Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,2.0,6.837973,True,14.81,1.77,13.0,5.5,14.0,15,1.23,0.0
-Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,5.0,5.126653,True,19.75,4.61,20.5,9.5,13.0,42,3.45,0.0
-Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,10.0,3.930714,True,24.69,8.15,27.0,16.0,11.5,88,7.23,0.6
-Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,50.0,2.186886,True,27.16,21.5,38.0,25.5,10.0,197,16.2,1.5
-Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,80.0,2.993963,True,80.25,61.91,63.0,37.0,11.0,410,33.71,0.2
-Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,90.0,1.010588,False,87.65,231.2,83.5,66.5,8.0,1477,121.43,1.3
-Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,95.0,1.010588,False,87.65,231.2,83.5,66.5,8.0,1477,121.43,1.3
-Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,1.0,9.130706,True,29.63,0.59,9.0,1.5,16.5,9,0.74,0.0
-Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,2.0,7.797521,True,38.27,1.77,15.0,3.0,18.0,14,1.15,0.0
-Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,5.0,6.616823,True,45.68,4.13,22.0,6.5,16.0,30,2.47,0.0
-Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,10.0,5.430858,True,56.79,9.92,32.0,12.0,16.0,64,5.26,0.0
-Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,50.0,3.320289,True,76.54,47.97,57.5,33.5,11.0,326,26.8,0.2
-Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,80.0,3.244013,True,85.19,0.0,66.5,61.0,6.0,9,0.74,0.0
-Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,90.0,2.611908,True,92.59,0.83,74.0,69.5,6.0,25,2.06,0.0
-Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,95.0,1.753694,True,95.06,6.14,85.5,81.5,5.0,93,7.65,0.3
-Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,1.0,2.418341,True,93.83,0.95,77.5,72.5,6.0,29,2.38,0.0
-Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,2.0,2.418341,True,93.83,0.95,77.5,72.5,6.0,29,2.38,0.0
-Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,5.0,2.418341,True,93.83,0.95,77.5,72.5,6.0,29,2.38,0.0
-Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,10.0,1.719247,True,96.3,6.38,86.5,81.5,5.0,98,8.06,0.3
-Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,50.0,1.278531,True,97.53,19.26,92.5,88.0,5.0,271,22.28,1.7
-Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,80.0,2.733847,True,88.89,0.0,69.5,59.5,9.0,8,0.66,0.0
-Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,90.0,2.418042,True,92.59,0.12,74.0,65.5,8.0,9,0.74,0.0
-Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,95.0,1.667992,True,95.06,2.48,86.0,79.5,8.0,48,3.95,0.0
-Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,1.0,2.207242,True,93.83,0.47,76.5,70.0,8.0,13,1.07,0.0
-Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,2.0,2.207242,True,93.83,0.47,76.5,70.0,8.0,13,1.07,0.0
-Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,5.0,1.614789,True,96.3,2.84,86.0,79.5,7.5,57,4.69,0.0
-Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,10.0,1.614789,True,96.3,2.84,86.0,79.5,7.5,57,4.69,0.0
-Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,50.0,0.913361,True,98.77,25.87,94.5,89.0,6.0,363,29.84,2.1
-Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,80.0,9.382552,True,87.65,0.35,78.5,30.5,13.0,18,1.48,1.2
-Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,90.0,7.880279,True,93.83,0.47,81.0,40.5,12.5,25,2.06,0.9
-Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,95.0,6.859018,True,95.06,0.83,83.0,46.5,12.0,27,2.22,0.7
-Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,1.0,6.859018,True,95.06,0.83,83.0,46.5,12.0,27,2.22,0.7
-Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,2.0,3.672166,True,98.77,1.65,89.5,68.5,10.0,50,4.11,1.5
-Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,5.0,3.672166,True,98.77,1.65,89.5,68.5,10.0,50,4.11,1.5
-Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,10.0,3.672166,True,98.77,1.65,89.5,68.5,10.0,50,4.11,1.5
-Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,50.0,0.586117,True,100.0,14.89,95.5,88.5,7.0,218,17.92,1.3
-Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,80.0,2.510918,True,88.89,0.0,69.5,50.0,10.0,5,0.41,0.0
-Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,90.0,2.267191,True,90.12,0.24,73.0,54.5,10.0,9,0.74,0.0
-Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,95.0,1.576411,True,96.3,0.95,87.0,76.0,8.0,39,3.21,0.9
-Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,1.0,1.576411,True,96.3,0.95,87.0,76.0,8.0,39,3.21,0.9
-Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,2.0,1.29974,True,98.77,1.77,91.0,82.5,8.0,58,4.77,0.6
-Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,5.0,1.29974,True,98.77,1.77,91.0,82.5,8.0,58,4.77,0.6
-Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,10.0,1.29974,True,98.77,1.77,91.0,82.5,8.0,58,4.77,0.6
-Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,50.0,0.619364,True,100.0,18.9,96.5,92.0,6.0,295,24.25,1.7
-Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,80.0,1.580063,True,87.65,0.0,66.5,56.5,9.0,8,0.66,0.0
-Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,90.0,1.492275,True,91.36,0.12,70.0,60.5,9.0,9,0.74,0.0
-Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,95.0,1.155291,True,95.06,0.95,80.0,74.5,8.0,28,2.3,0.0
-Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,1.0,1.155291,True,95.06,0.95,80.0,74.5,8.0,28,2.3,0.0
-Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,2.0,1.041041,True,96.3,1.3,83.5,79.0,8.0,44,3.62,0.0
-Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,5.0,0.888908,True,97.53,2.84,89.0,81.5,7.0,79,6.49,0.0
-Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,10.0,0.888908,True,97.53,2.84,89.0,81.5,7.0,79,6.49,0.0
-Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,50.0,0.504658,True,100.0,31.78,95.5,92.5,6.0,440,36.17,1.8
-ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,80.0,0.966322,True,100.0,0.0,98.0,95.5,4.0,131,10.77,2.1
-ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,90.0,0.966322,True,100.0,0.0,98.0,95.5,4.0,131,10.77,2.1
-ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,95.0,0.966322,True,100.0,0.0,98.0,95.5,4.0,131,10.77,2.1
-ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,1.0,0.966322,True,100.0,0.0,98.0,95.5,4.0,131,10.77,2.1
-ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,2.0,0.966322,True,100.0,0.0,98.0,95.5,4.0,131,10.77,2.1
-ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,5.0,0.966322,True,100.0,0.0,98.0,95.5,4.0,131,10.77,2.1
-ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,10.0,0.966322,True,100.0,0.0,98.0,95.5,4.0,131,10.77,2.1
-ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,50.0,0.966322,True,100.0,0.0,98.0,95.5,4.0,131,10.77,2.1
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,80.0,0.676829,False,22.83,56.35,39.0,29.0,8.0,555,45.63,17.1
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,90.0,0.676829,False,22.83,56.35,39.0,29.0,8.0,555,45.63,17.1
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_detection_pct,95.0,0.676829,False,22.83,56.35,39.0,29.0,8.0,555,45.63,17.1
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,1.0,7.814677,True,9.78,0.83,5.0,3.0,10.0,11,0.9,0.0
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,2.0,6.868649,True,14.13,1.77,10.5,5.5,12.0,15,1.23,0.0
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,5.0,5.60728,True,18.48,3.66,15.5,7.0,13.0,33,2.71,0.0
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,10.0,3.715225,True,20.65,9.45,24.0,12.0,12.5,94,7.73,0.5
+Stage2_Decay_Only,Stage 2a: Post-Rain Decay Test Only (Wet Window),matched_fa_budget,50.0,3.399883,True,21.74,11.11,25.0,12.5,12.5,114,9.37,0.9
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,80.0,2.241165,True,80.43,105.74,73.5,50.0,10.0,654,53.77,0.2
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,90.0,1.075259,False,89.13,222.82,88.5,68.0,8.0,1429,117.48,1.2
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_detection_pct,95.0,1.075259,False,89.13,222.82,88.5,68.0,8.0,1429,117.48,1.2
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,1.0,9.117336,True,26.09,0.59,6.0,2.5,14.0,9,0.74,0.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,2.0,7.845929,True,35.87,1.65,9.5,4.0,14.0,14,1.15,0.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,5.0,6.420909,True,47.83,4.96,21.0,9.0,14.5,32,2.63,0.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,10.0,5.614326,True,54.35,8.62,29.5,10.0,16.0,56,4.6,0.0
+Stage2_Decay_Persistence,Stage 2b: Post-Rain Decay Persistence + Dry Excess,matched_fa_budget,50.0,3.311982,True,77.17,48.56,58.0,30.5,12.0,328,26.97,0.2
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,80.0,3.247034,True,90.22,0.0,62.0,56.5,7.0,9,0.74,0.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,90.0,3.247034,True,90.22,0.0,62.0,56.5,7.0,9,0.74,0.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_detection_pct,95.0,2.432257,True,95.65,0.95,82.5,77.0,6.0,28,2.3,0.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,1.0,2.432257,True,95.65,0.95,82.5,77.0,6.0,28,2.3,0.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,2.0,2.37606,True,96.74,1.06,84.0,77.5,6.0,32,2.63,0.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,5.0,1.810895,True,98.91,4.73,90.5,85.0,5.0,81,6.66,0.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,10.0,1.810895,True,98.91,4.73,90.5,85.0,5.0,81,6.66,0.0
+Stage2_Window_Ratio_1h,"Stage 2c: Window-Ratio Test (R03/R05/R07 vs R08, 1h)",matched_fa_budget,50.0,1.810895,True,98.91,4.73,90.5,85.0,5.0,81,6.66,0.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,80.0,2.740097,True,93.48,0.0,66.0,54.5,9.0,8,0.66,0.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,90.0,2.740097,True,93.48,0.0,66.0,54.5,9.0,8,0.66,0.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_detection_pct,95.0,2.428066,True,95.65,0.12,75.0,63.0,9.0,9,0.74,0.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,1.0,2.207955,True,96.74,0.47,81.0,69.5,8.0,13,1.07,0.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,2.0,1.767364,True,98.91,1.54,89.0,77.5,8.0,39,3.21,0.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,5.0,1.767364,True,98.91,1.54,89.0,77.5,8.0,39,3.21,0.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,10.0,1.767364,True,98.91,1.54,89.0,77.5,8.0,39,3.21,0.0
+Stage2_Window_Ratio_6h,"Stage 2d: Window-Ratio Test (R03/R05/R07 vs R08, 6h Mean)",matched_fa_budget,50.0,0.870241,True,100.0,29.89,96.0,91.0,6.0,408,33.54,2.2
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,80.0,9.349225,True,86.96,0.35,75.5,21.0,15.0,8,0.66,2.7
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,90.0,7.210247,True,92.39,0.47,80.5,34.5,14.0,11,0.9,2.1
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_detection_pct,95.0,6.497697,True,95.65,0.71,81.5,37.5,13.0,12,0.99,1.9
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,1.0,4.97093,True,96.74,0.95,85.0,47.5,12.0,24,1.97,1.4
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,2.0,3.433274,True,98.91,1.65,87.0,61.5,10.5,40,3.29,0.9
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,5.0,2.066217,True,100.0,3.78,93.0,73.5,9.0,77,6.33,1.1
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,10.0,2.066217,True,100.0,3.78,93.0,73.5,9.0,77,6.33,1.1
+Stage2_CUSUM,Stage 2e: Tabular CUSUM on Stage 1 Residual (k=0.5),matched_fa_budget,50.0,2.066217,True,100.0,3.78,93.0,73.5,9.0,77,6.33,1.1
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,80.0,2.512048,True,91.3,0.0,69.5,46.0,10.0,4,0.33,0.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,90.0,2.512048,True,91.3,0.0,69.5,46.0,10.0,4,0.33,0.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_detection_pct,95.0,2.079562,True,95.65,0.35,80.5,55.0,10.0,11,0.9,0.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,1.0,1.853019,True,98.91,0.71,84.0,61.5,10.0,14,1.15,2.7
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,2.0,1.853019,True,98.91,0.71,84.0,61.5,10.0,14,1.15,2.7
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,5.0,1.853019,True,98.91,0.71,84.0,61.5,10.0,14,1.15,2.7
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,10.0,0.803727,True,100.0,9.81,95.5,88.0,7.0,148,12.17,1.0
+Stage1_Stage2_Combined,Stage 1 + Stage 2 Combined Physical Rule Pipeline,matched_fa_budget,50.0,0.803727,True,100.0,9.81,95.5,88.0,7.0,148,12.17,1.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,80.0,1.579458,True,92.39,0.0,65.0,54.5,9.0,8,0.66,0.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,90.0,1.579458,True,92.39,0.0,65.0,54.5,9.0,8,0.66,0.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_detection_pct,95.0,1.357177,True,95.65,0.35,75.0,64.5,9.0,14,1.15,0.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,1.0,1.156004,True,97.83,0.95,84.5,75.5,8.0,28,2.3,0.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,2.0,0.954511,True,98.91,1.54,92.0,82.5,8.0,61,5.01,0.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,5.0,0.781198,True,100.0,4.37,94.5,87.5,7.0,115,9.45,1.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,10.0,0.781198,True,100.0,4.37,94.5,87.5,7.0,115,9.45,1.0
+Stage1_B4c_RadonProjection,Stage 1 (B4c): Local 168h Spectral Radon Projection,matched_fa_budget,50.0,0.781198,True,100.0,4.37,94.5,87.5,7.0,115,9.45,1.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,80.0,0.986231,True,100.0,0.0,94.5,87.5,5.0,83,6.82,9.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,90.0,0.986231,True,100.0,0.0,94.5,87.5,5.0,83,6.82,9.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_detection_pct,95.0,0.986231,True,100.0,0.0,94.5,87.5,5.0,83,6.82,9.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,1.0,0.986231,True,100.0,0.0,94.5,87.5,5.0,83,6.82,9.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,2.0,0.986231,True,100.0,0.0,94.5,87.5,5.0,83,6.82,9.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,5.0,0.986231,True,100.0,0.0,94.5,87.5,5.0,83,6.82,9.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,10.0,0.986231,True,100.0,0.0,94.5,87.5,5.0,83,6.82,9.0
+ML_Tier4_PhysicsNuclear,Tier 4: Integrated Physics-Motivated Nuclear GBDT (59 feats),matched_fa_budget,50.0,0.986231,True,100.0,0.0,94.5,87.5,5.0,83,6.82,9.0

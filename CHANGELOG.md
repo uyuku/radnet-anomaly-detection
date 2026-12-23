@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0] - 2026-12-23
+
+Audit of the code, the data and the report before submission. All raw data were downloaded again, all results were computed again, and the models were fitted again on 2017–2020 with thresholds from 2021–2022. `docs/drift_table.csv` compares the new numbers with the November draft.
+
+### Fixed: errors that affect results
+- **Every run produced other test plumes.** The Monte Carlo templates of the test plumes were seeded with Python's `hash()`, which gives other values in every process. The seed is now fixed and the catalog is the same on every computer. The November catalog cannot be reproduced: it is not in the repository, and the original program places 158 and 92 plumes in the fit and validation years instead of the 169 and 81 of the draft.
+- **Dose calibration used test years.** The slope between dose rate and count rate, an input of Tier 4, was fitted on 2017–2025. It is now fitted on 2017–2020.
+- **Filter changes never reset the CUSUM.** The flag for filter changes was missing from the feature table, so the reset described in the report did not happen. The flag now exists and uses past hours only.
+- **Silent replacement values.** Missing dose data and missing calibration files were replaced by constants without a message. Zero dose readings, which mark a sensor dropout, were used as real values. Missing inputs now stay missing or stop the program.
+- **Old merged files were kept.** `prepare_extended_stations.py` did not rebuild existing files for the six additional stations, so 237 zero dose readings (Phoenix 235, Honolulu 1, Anchorage 1) stayed in the data after the correction above. The files are now always rebuilt from the raw data.
+- **Backward filling.** The first hours of several series were filled with later values. They are now missing.
+- **Warm-up.** In the artefact and hold-out tests the clean and the plume series started with different histories.
+- **Filter changes inside plumes were lost** when the catalog was read from CSV, because "24.0" was not recognised as a number.
+- **Detection of the simple threshold rules** counted alarms that would have occurred without the plume. All detectors now use the same paired rule.
+- **Fukushima estimate.** The signal on the filter was calculated with a detector efficiency that contradicts the detector model of the project, and the loss of gaseous iodine was subtracted twice. The corrected signal is larger, and the statement that the plume was below the detection limit is withdrawn.
+- **Akkuyu precipitation check.** 24-hour sums of the Mersin station were compared with ERA5 sums of a different 24-hour period.
+- **Exploratory comparisons** of the analysis plan were skipped because of a wrong detector name.
+- **The adaptive engine** normalised with statistics of the whole test period and used labels of the test plumes. Both are removed. It was designed after the 2026 results were known and is reported as exploratory only.
+- The code did not run with pandas 3.
+
+### Fixed: reporting
+- The report builder contained all results as typed text. It now reads every number from the result files and writes the list `docs/report_values.csv`.
+- `recompute_claims.py` compared the README with typed numbers. It now recounts key results from hourly data and checks report and README against the list.
+- Hour counts and count rates of the six additional stations, the 661.7 keV photopeak efficiency of the hand calculation, the energy window of the 2204 keV line and the description of scenario S4 were wrong in the draft report.
+- `scripts/export_test_scores.py` stored scores and thresholds with six decimals, which is too coarse for the one-class SVM. Both now have full precision, and `recompute_claims.py` recounts all detectors without a tolerance for single episodes.
+- The dashboards showed probabilities and thresholds that no script had produced.
+- References: volume or page numbers of seven articles and the author order of one preprint were wrong and now agree with Crossref and arXiv. The cited EPA report number (402-R-21-002) could not be found and is replaced by the EPA page from which the data were downloaded. The DOI given for ICRP 74 belonged to one chapter and is removed.
+
+### Added
+- `docs/original_vs_corrected_code.csv`: results of the original and the corrected programs for the same plumes. `scripts/summarize_false_alarm_cluster.py`: description of the largest group of false alarms.
+- `src/classifier.py` (one place for the model settings, optional parallel fits and model cache), `src/frame_store.py` (feature tables in temporary files, so that no stage needs more than about 2 GB of memory), `src/runtime_config.py`, `scripts/summarize_station_hours.py`, `report_work/report_values.py`, `tests/test_audit_regressions.py`.
+- `run_pipeline.py` covers all stages and can run independent stages at the same time and resume.
+- The report can be built with `pdflatex` or `tectonic` on Windows, macOS and Linux. The Word version has editable equations and page numbers in its lists.
+
+---
+
 ## [1.0.0] - 2026-10-31
 
 ### Changed
@@ -20,7 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Extended Stations & Cross-Climate Generalization**: Evaluated 6 additional stations across 5 Köppen climate classes; diagnosed Tampa 2023 PMT/detector hardware step-change; implemented causal 168h rolling normalization and local historical calibration.
 - **Bootstrap Uncertainty & Operating Points**: Station-month block bootstrap and plume cluster bootstrap replacing naive seed p-values; clean validation false-alarm budget operating points ($1, 2, 5, 10, 20\text{ FA/yr}$).
 - **Stronger Baselines & Ablations**: Implemented Non-ML B4c Radon Projection, B5b Background NMF, B6c One-Class SVM, B7a Supervised Logistic Regression, and feature tier ablations.
-- **Realistic Monte Carlo Detector Response**: Replaced synthetic generator artifacts with Geant4/MCNP6 photon transport templates, arbitrary filter termination, and physical Poisson counting noise.
+- **Realistic Monte Carlo Detector Response**: Replaced synthetic generator artifacts with templates from our own Python Monte Carlo photon transport program (not Geant4 or MCNP, as stated here before), arbitrary filter termination, and overdispersed counting noise.
 - **Data Manifest & Reproducibility**: Automated `data/DATA_MANIFEST.csv` hashing 254 input/derived files; Dockerfile; CI workflow.
 
 ---

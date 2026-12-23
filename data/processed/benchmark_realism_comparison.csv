@@ -1,6 +1,6 @@
 tier_name,old_det_pct_mean,old_det_pct_std,old_fa_per_yr_mean,old_fa_per_yr_std,old_rain_fa_pct,old_median_delay_hrs,step1_derived_templates_A_to_B_det_pct,step2_plus_counting_noise_det_pct,step3_plus_independent_dose_det_pct,new_det_pct_mean,new_det_pct_std,new_fa_per_yr_mean,new_fa_per_yr_std,new_rain_fa_pct,new_median_delay_hrs,delta_det_pct_new_minus_old,delta_fa_per_yr_new_minus_old
-Tier 1 (Gross),90.08,1.33,104.77,14.42,25.8,6.15,91.1,91.1,90.6,87.95,2.38,206.47,52.91,13.7,8.2,-2.13,101.7
-Tier 1b (Gross+Weather),79.28,0.84,9.7,1.69,0.0,8.25,76.7,73.5,86.7,83.42,1.6,55.43,6.91,1.5,10.15,4.14,45.73
-Tier 2 (Spectral),93.53,1.09,35.68,41.01,6.3,4.0,88.6,89.5,87.9,82.92,3.6,0.33,0.37,0.0,6.12,-10.61,-35.35
-Tier 3 (Weather Fusion),90.2,1.72,3.44,0.73,0.0,4.0,87.9,87.9,86.5,85.83,2.48,1.23,1.08,0.2,5.9,-4.37,-2.21
-Tier 4 (Physics-Motivated Nuclear),94.1,1.12,2.78,1.55,1.5,4.5,92.7,92.9,88.9,93.6,1.03,7.19,1.17,2.6,5.0,-0.5,4.41
+Tier 1 (Gross),91.53,0.58,113.86,12.99,22.5,6.35,90.5,88.7,94.4,89.7,0.68,232.9,14.71,15.1,8.4,-1.83,119.04
+Tier 1b (Gross+Weather),92.65,1.14,81.36,12.99,11.4,6.05,92.3,91.4,90.1,84.12,1.66,60.23,10.57,7.0,10.38,-8.53,-21.13
+Tier 2 (Spectral),92.8,0.89,55.28,16.96,12.2,4.0,89.3,89.4,88.2,91.78,1.62,6.75,4.01,6.8,5.1,-1.02,-48.53
+Tier 3 (Weather Fusion),92.38,1.21,52.79,16.24,13.2,4.0,81.3,90.0,82.4,91.47,1.45,12.97,4.06,41.1,5.05,-0.91,-39.82
+Tier 4 (Physics-Motivated Nuclear),93.97,1.01,8.06,2.56,7.0,4.0,90.1,91.3,89.7,92.67,1.64,4.62,1.82,3.6,5.0,-1.3,-3.44

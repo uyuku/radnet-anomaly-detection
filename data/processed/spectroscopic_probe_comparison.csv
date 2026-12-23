@@ -1,0 +1,5 @@
+probe_id,probe_label,fwhm_662_pct,n_channels,clean_washout_fa_yr,overall_det_pct,ba140_la140_det_pct,cs137_det_pct,i131_det_pct,co60_det_pct,data_origin,stage3_top1_attr_pct
+gm_gammatracer,Geiger-Mueller Dose Probe (GammaTRACER style),,1,403.24,4.5,5.0,5.0,5.0,5.0,idealised simulation,0.0
+nai_radnet_8bin,2x2 NaI(Tl) 8-Bin (RadNet / Standard Probe),7.0,8,8.77,78.5,100.0,100.0,22.5,100.0,idealised simulation,100.0
+labr3_spectrotracer,1.5x1.5 LaBr3(Ce) (SpectroTRACER / BfS Style),3.0,1024,8.77,100.0,100.0,100.0,100.0,100.0,idealised simulation,100.0
+czt_highres,Coplanar/Pixelated CZT Spectrometer,1.5,1024,8.77,100.0,100.0,100.0,100.0,100.0,idealised simulation,100.0

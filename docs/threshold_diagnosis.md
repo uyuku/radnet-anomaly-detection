@@ -1,5 +1,7 @@
 # Phase 4: Calibration, Threshold Saturation, and False-Alarm-Budget Operating Points
 
+> **Historical note.** The numbers below are from October 2026: an earlier plume catalog and the code before the corrections of December 2026. They explain why thresholds saturate but are no longer the results of the project. Current values are in `data/processed/threshold_*.csv` and in Sections 4.2 and 4.4 of the final report.
+
 This document diagnoses why supervised GBDT probability thresholds saturate above $\tau = 0.98$ under validation detection-target selection and evaluates false-alarm-budget operating points, cross-fitted probability calibration, paired vs. unpaired event scoring, and duration-normalized detection metrics. Every number is produced by [`src/evaluate_threshold_diagnosis.py`](../src/evaluate_threshold_diagnosis.py) and [`src/operating_threshold.py`](../src/operating_threshold.py).
 
 ---

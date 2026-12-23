@@ -17,8 +17,7 @@ All rolling, differential, and ODE operations look strictly backward in time (t-
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
+import hashlib
 
 import numpy as np
 import pandas as pd
@@ -29,9 +28,31 @@ from src.nuclear_physics import (
     compute_spectral_stripping,
     solve_bateman_washout_ode,
 )
+from src.runtime_config import LazyBaselines
 
 FEATURE_SCHEMA_VERSION = 3
-_BATEMAN_ODE_CACHE: dict[tuple, np.ndarray] = {}
+_BATEMAN_ODE_CACHE: dict[bytes, np.ndarray] = {}
+
+# Gross count-rate fall over 3 h that marks a filter-tape change (CPM), as in the filter-cycle analysis.
+FILTER_DROP_THRESHOLD_CPM = {"dc_washington": -250.0}
+DEFAULT_FILTER_DROP_THRESHOLD_CPM = -300.0
+
+
+def detect_filter_drop_flags(
+    gross: pd.Series, precip_1h: pd.Series, valid: pd.Series, station_id: str
+) -> np.ndarray:
+    """
+    Flags the first hour of each filter-tape change using current and past hours only.
+
+    A change is a fall of at least 300 CPM (250 CPM at Washington, DC) over 3 hours between two
+    valid hours, with no recorded rain in the previous 24 hours, so the end of a radon washout
+    peak is not taken for a new filter.
+    """
+    threshold = FILTER_DROP_THRESHOLD_CPM.get(station_id.lower(), DEFAULT_FILTER_DROP_THRESHOLD_CPM)
+    ok = valid.to_numpy(dtype=bool) & valid.shift(3, fill_value=False).to_numpy(dtype=bool)
+    no_rain_24h = precip_1h.gt(0.0).astype(float).rolling(24, min_periods=1).sum().eq(0.0).to_numpy()
+    drop = (gross - gross.shift(3)).lt(threshold).to_numpy() & ok & no_rain_24h
+    return drop & ~np.concatenate([[False], drop[:-1]])
 
 
 TIER_1_FEATURES = [
@@ -132,15 +153,7 @@ def canonicalize_tier_name(name: str) -> str:
     """Map legacy naming variants to canonical physics-motivated terminology."""
     return TIER_NAME_ALIASES.get(name, name)
 
-_BASELINES_FILE = Path(__file__).resolve().parent.parent / "data" / "processed" / "station_dry_baselines_train_only.json"
-if not _BASELINES_FILE.exists():
-    raise FileNotFoundError(
-        f"Required training-only baseline file not found: {_BASELINES_FILE}. "
-        "Run: python src/compute_train_only_baselines.py"
-    )
-
-with open(_BASELINES_FILE, "r") as _f:
-    STATION_DRY_BASELINES = json.load(_f)
+STATION_DRY_BASELINES = LazyBaselines()
 
 
 def compute_features_for_series(df_input: pd.DataFrame, station_id: str, use_injected: bool = True) -> pd.DataFrame:
@@ -222,11 +235,10 @@ def compute_features_for_series(df_input: pd.DataFrame, station_id: str, use_inj
     else:
         ch_sigma_dry = np.maximum(1.0, sigma_dry * s_rn)
 
-    k_dose_slope = float(st_base.get("k_dose_slope", 0.01344))
     if "k_dose_channel" in st_base:
         k_dose_vec = np.asarray(st_base["k_dose_channel"], dtype=float)
     else:
-        k_dose_vec = compute_channel_dose_response_vector(k_dose_slope, s_rn)
+        k_dose_vec = compute_channel_dose_response_vector(float(st_base["k_dose_slope"]), s_rn)
 
     # -------------------------------------------------------------
     # Tier 1: Gross Radiation & Dose Features
@@ -381,13 +393,7 @@ def compute_features_for_series(df_input: pd.DataFrame, station_id: str, use_inj
 
     # 4C. Coupled 3-stage Bateman Radon Progeny Washout ODE Residuals (strictly NaN-propagating)
     p_arr = precip_1h.to_numpy(dtype=float)
-    ode_key = (
-        station_id,
-        len(p_arr),
-        float(np.nan_to_num(p_arr, nan=-999.0).sum()),
-        int(np.isnan(p_arr).sum()),
-        str(df["dt"].iloc[0]),
-    )
+    ode_key = hashlib.blake2b(p_arr.tobytes(), digest_size=16).digest()
     if len(p_arr) >= 1000 and ode_key in _BATEMAN_ODE_CACHE:
         bateman_expected_arr = _BATEMAN_ODE_CACHE[ode_key]
     else:
@@ -431,6 +437,9 @@ def compute_features_for_series(df_input: pd.DataFrame, station_id: str, use_inj
     feats["station_id"] = station_id
     feats["has_radnet_obs"] = df["has_radnet_obs"].fillna(False).astype(bool)
     feats["rad_complete_channels"] = df["rad_complete_channels"].fillna(False).astype(bool)
+    feats["filter_drop_detected"] = detect_filter_drop_flags(
+        gross, precip_1h, feats["has_radnet_obs"] & feats["rad_complete_channels"], station_id
+    )
     feats["injection_active"] = df["injection_active"].fillna(False).astype(bool)
     if "injection_id" in df.columns:
         feats["injection_id"] = df["injection_id"]

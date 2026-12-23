@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const q = new URLSearchParams(location.search).get("theme");
+      const saved = q === "light" || q === "dark" ? q : localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>RadNet Live Operations — Multi-Station Monitoring &amp; Probe Lab</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --bg-sidebar: light-dark(#f4f4f5, #0f0f10);
+      --bg-page: light-dark(#fafafa, #141415);
+      --bg-card: light-dark(#ffffff, #19191b);
+      --bg-raised: light-dark(#f4f4f5, #232325);
+      --border: light-dark(rgba(23, 23, 23, 0.09), rgba(237, 237, 237, 0.08));
+      --border-strong: light-dark(rgba(23, 23, 23, 0.16), rgba(237, 237, 237, 0.16));
+
+      --text-primary: light-dark(#171717, #ededed);
+      --text-secondary: light-dark(#525252, #a1a1a6);
+      --text-muted: light-dark(#737373, #85858b);
+
+      --accent: light-dark(#0f5f9a, #58a6ff);
+      --accent-soft: light-dark(rgba(15, 95, 154, 0.10), rgba(88, 166, 255, 0.14));
+      --btn-primary-bg: light-dark(#171717, #ededed);
+      --btn-primary-fg: light-dark(#ffffff, #141415);
+
+      --ok: light-dark(#16a34a, #4cc38a);
+      --warn: light-dark(#b45309, #e5a93c);
+      --alarm: light-dark(#dc2626, #e5484d);
+      --rain: light-dark(#2563eb, #60a5fa);
+
+      --shadow-card: light-dark(0 1px 2px rgba(0, 0, 0, 0.04), none);
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-block-size: 100%; }
+
+    body {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-layout {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      min-block-size: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-inline-end: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-inline: 4px;
+    }
+
+    .brand-mark {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 6px;
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.2; }
+    .brand-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    .nav-group { display: flex; flex-direction: column; gap: 4px; }
+    .nav-label { margin: 0 0 4px; padding-inline: 8px; font-size: 12px; font-weight: 500; color: var(--text-muted); }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      inline-size: 100%;
+      min-block-size: 36px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      text-decoration: none;
+      text-align: start;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .nav-item:hover { background: var(--bg-raised); color: var(--text-primary); }
+    .nav-item:active { transform: scale(0.985); }
+    .nav-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .nav-item.active { background: var(--bg-raised); border-color: var(--border-strong); color: var(--text-primary); font-weight: 500; }
+
+    .nav-item-main { display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
+    .nav-meta { font-family: var(--mono); font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+
+    .dot { inline-size: 8px; block-size: 8px; border-radius: 50%; flex-shrink: 0; background: var(--text-muted); }
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--warn); }
+    .dot.alarm { background: var(--alarm); }
+
+    .sidebar-footer { margin-top: auto; display: grid; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      block-size: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-raised);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .btn:hover { border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-fg); border-color: transparent; }
+    .btn-primary:hover { opacity: 0.92; border-color: transparent; }
+    .btn.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      inline-size: 100%;
+      block-size: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover { background: var(--bg-raised); color: var(--text-primary); }
+    .credit { margin: 4px 0 0; padding-inline: 4px; font-size: 11px; color: var(--text-muted); }
+
+    /* Workspace */
+    .workspace { padding: 24px; min-inline-size: 0; }
+    .workspace-inner { max-inline-size: 1180px; margin-inline: auto; display: grid; gap: 16px; }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .context-row { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 12px; color: var(--text-muted); font-family: var(--mono); }
+    .page-title { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+    .page-subtitle { margin: 4px 0 0; font-size: 13px; color: var(--text-secondary); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-inline-size: 0;
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); }
+    .stat-value { font-family: var(--mono); font-size: 24px; font-weight: 500; line-height: 1.1; }
+    .stat-delta { font-size: 12px; color: var(--text-secondary); }
+    .stat-delta.ok { color: var(--ok); }
+    .stat-delta.warn { color: var(--warn); }
+    .stat-delta.alarm { color: var(--alarm); }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      min-inline-size: 0;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 420px auto 320px;
+    }
+
+    @supports not (content-visibility: auto) {
+      .panel { contain: layout style paint; }
+    }
+
+    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .panel-title { margin: 0; font-size: 14px; font-weight: 500; }
+
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 12px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { inline-size: 12px; block-size: 2px; border-radius: 2px; background: var(--accent); }
+    .swatch.ok { background: var(--ok); }
+    .swatch.bar { inline-size: 8px; block-size: 8px; background: var(--rain); opacity: 0.45; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; max-block-size: 540px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      background: var(--bg-card);
+    }
+    td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    td.primary { color: var(--text-primary); font-weight: 500; }
+    tbody tr { cursor: pointer; transition: background-color 120ms var(--ease); }
+    tbody tr:hover { background: var(--bg-raised); }
+    tbody tr.selected { background: var(--accent-soft); }
+    tbody tr.selected td.primary { color: var(--accent); }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .state-cell { display: inline-flex; align-items: center; gap: 8px; color: var(--text-primary); }
+
+    .split-12 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 16px; }
+
+    canvas.chart { display: block; inline-size: 100%; block-size: 260px; }
+    canvas.chart-tall { block-size: 300px; }
+
+    .form-grid { display: grid; gap: 12px; }
+    .field { display: grid; gap: 4px; }
+    .field label { font-size: 12px; color: var(--text-muted); }
+    .field input, .field textarea, .field select {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-raised);
+      color: var(--text-primary);
+    }
+
+    .prob-list { display: grid; gap: 8px; }
+    .prob-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) 52px; align-items: center; gap: 12px; font-size: 13px; }
+    .prob-track { block-size: 8px; border-radius: 4px; background: var(--bg-raised); border: 1px solid var(--border); overflow: hidden; }
+    .prob-fill { inline-size: 100%; block-size: 100%; background: var(--alarm); transform-origin: left center; transform: scaleX(0); transition: transform 180ms var(--ease); }
+    .prob-fill.radon { background: var(--ok); }
+    .prob-pct { font-family: var(--mono); font-size: 12px; text-align: right; color: var(--text-primary); }
+
+    .view { display: none; }
+    .view.active { display: grid; gap: 16px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .note-box { padding: 12px; border-radius: 8px; background: var(--bg-raised); font-size: 13px; color: var(--text-secondary); }
+
+    @media (max-width: 1080px) {
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-12 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .app-layout { grid-template-columns: 1fr; }
+      .sidebar { border-inline-end: 0; border-bottom: 1px solid var(--border); padding: 16px; }
+      .workspace { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 16h3l2.5-8 3 11 3-14 2.5 11H21"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-name">RadNet Ops</p>
+          <p class="brand-sub">Multi-station prototype</p>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Operations views">
+        <p class="nav-label">Operations</p>
+        <button type="button" class="nav-item active" data-view="network">
+          <span class="nav-item-main"><span class="dot ok"></span><span>Network &amp; stations</span></span>
+          <span class="nav-meta" id="navOnlineCount">--</span>
+        </button>
+        <button type="button" class="nav-item" data-view="alerts">
+          <span class="nav-item-main"><span class="dot warn"></span><span>Alert queue</span></span>
+          <span class="nav-meta" id="navOpenAlerts">--</span>
+        </button>
+        <button type="button" class="nav-item" data-view="probe">
+          <span class="nav-item-main"><span class="dot"></span><span>Probe lab (N42.42)</span></span>
+          <span class="nav-meta">3</span>
+        </button>
+      </nav>
+
+      <div class="nav-group">
+        <p class="nav-label">Archive tools</p>
+        <a href="/replay" class="nav-item">
+          <span class="nav-item-main"><span>Replay scenarios</span></span>
+          <span class="nav-meta">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-primary" id="pollBtn">Poll live RadNet</button>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch color theme">
+          <span>Appearance</span>
+          <span id="themeLabel" class="nav-meta">Auto</span>
+        </button>
+        <p class="credit" id="pollFooter">SQLite backed · Adaptive Stage 1+2</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div class="workspace-inner">
+        <header class="page-header">
+          <div>
+            <p class="context-row">
+              <span class="dot ok" id="syncDot"></span>
+              <span id="syncText">Connecting to SQLite operational store</span>
+            </p>
+            <h1 class="page-title" id="viewTitle">Network monitoring overview</h1>
+            <p class="page-subtitle" id="viewSub">Stored 2026 RadNet hours with the adaptive variant of Stages 1 and 2. This variant was designed after the 2026 data were seen, so its results are exploratory.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn" id="refreshBtn">Refresh view</button>
+          </div>
+        </header>
+
+        <!-- VIEW 1: NETWORK & STATIONS -->
+        <section class="view active" id="view-network">
+          <div class="stats-row">
+            <div class="stat-card">
+              <span class="stat-label">Active stations</span>
+              <span class="stat-value" id="kpiOnline">--</span>
+              <span class="stat-delta" id="kpiOnlineSub">--</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Open alerts</span>
+              <span class="stat-value" id="kpiAlerts">--</span>
+              <span class="stat-delta" id="kpiAlertsSub">--</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">False alarms, 2026 (H1, adaptive)</span>
+              <span class="stat-value" id="kpiAdaptFa">--</span>
+              <span class="stat-delta" id="kpiAdaptFaSub">per station-year</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Simulated plumes detected, 2026</span>
+              <span class="stat-value" id="kpiAdaptDet">--</span>
+              <span class="stat-delta" id="kpiAdaptDetSub">--</span>
+            </div>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Station network status (click any online station to inspect telemetry)</h2>
+              <span class="nav-meta" id="storedRowsBadge">--</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Station</th>
+                    <th>Climate</th>
+                    <th>Status</th>
+                    <th>Latest UTC</th>
+                    <th class="num">Gross CPM</th>
+                    <th class="num">1h Rain</th>
+                    <th>Drift state</th>
+                    <th class="num">Open</th>
+                  </tr>
+                </thead>
+                <tbody id="stationRows"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="split-12">
+            <article class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title" id="stChartTitle">Selected station trailing 168h count rate</h2>
+                <div class="legend">
+                  <span class="legend-item"><span class="swatch"></span><span>Gross CPM</span></span>
+                  <span class="legend-item"><span class="swatch bar"></span><span>Precipitation</span></span>
+                </div>
+              </div>
+              <canvas class="chart" id="stTimelineCanvas"></canvas>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title" id="stSpecTitle">Latest 8-channel excess vs radon basis</h2>
+                <span class="nav-meta" id="stSpecMeta">--</span>
+              </div>
+              <canvas class="chart" id="stSpectrumCanvas"></canvas>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ALERT QUEUE -->
+        <section class="view" id="view-alerts">
+          <div class="filter-bar" id="alertFilters">
+            <button type="button" class="btn is-active" data-status="ALL">All alerts</button>
+            <button type="button" class="btn" data-status="OPEN">Open</button>
+            <button type="button" class="btn" data-status="ACKNOWLEDGED">Acknowledged</button>
+            <button type="button" class="btn" data-status="ESCALATED_INCIDENT">Escalated</button>
+            <button type="button" class="btn" data-status="RESOLVED_WASHOUT">Washout suppressed</button>
+          </div>
+
+          <div class="split-12">
+            <article class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Multi-station incident and washout queue</h2>
+                <span class="nav-meta" id="alertCountMeta">--</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Station</th>
+                      <th>Latest UTC</th>
+                      <th>Type / Attribution</th>
+                      <th class="num">Peak CPM</th>
+                      <th class="num">LLR</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alertRows"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Operator triage and IRIX-style export</h2>
+                <span class="nav-meta" id="triageEpKey">Select an alert</span>
+              </div>
+              <div class="note-box" id="triageSummary">Click an alert row on the left to inspect attribution evidence, acknowledge or escalate, and export an IRIX-style XML report (not validated against the IAEA schema).</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="opName">Duty officer</label>
+                  <input type="text" id="opName" value="Group 7 Duty Officer">
+                </div>
+                <div class="field">
+                  <label for="opNote">Triage note</label>
+                  <textarea id="opNote" rows="2" placeholder="Record meteorological confirmation or filter check"></textarea>
+                </div>
+              </div>
+              <div class="filter-bar">
+                <button type="button" class="btn" id="ackBtn">Acknowledge</button>
+                <button type="button" class="btn" id="washBtn">Resolve washout</button>
+                <button type="button" class="btn btn-primary" id="escBtn">Escalate incident</button>
+                <a class="btn" id="irixBtn" href="#" target="_blank" rel="noopener">Export IRIX XML</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PROBE LAB (ANSI N42.42 & BENCHMARKS) -->
+        <section class="view" id="view-probe">
+          <article class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">ANSI N42.42 / IEC 62755 spectrum analyzer</h2>
+              <div class="filter-bar">
+                <select id="sampleSelect" style="block-size:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-raised);color:var(--text-primary);"></select>
+                <button type="button" class="btn btn-primary" id="runSampleBtn">Analyze sample</button>
+                <button type="button" class="btn" id="uploadTriggerBtn">Upload .n42 XML</button>
+                <input type="file" id="n42Upload" accept=".n42,.xml" style="display:none">
+              </div>
+            </div>
+            <div class="split-12">
+              <div>
+                <canvas class="chart chart-tall" id="probeCanvas"></canvas>
+              </div>
+              <div class="form-grid">
+                <div class="note-box" id="probeMetaBox">Select a sample N42 spectrum to run narrow-ROI LaBr3(Ce) / NaI(Tl) radon stripping.</div>
+                <div class="prob-list" id="probeProbBars"></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="split-12">
+            <article class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Simulated probe comparison during rain</h2>
+                <span class="nav-meta">idealised detector models</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Probe tier</th>
+                      <th class="num">FWHM</th>
+                      <th class="num">FA/yr</th>
+                      <th class="num">Overall det</th>
+                      <th class="num">I-131 det</th>
+                      <th class="num">Stage 3 Top-1</th>
+                    </tr>
+                  </thead>
+                  <tbody id="probeBenchRows"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">2026: adaptive (exploratory) and frozen rules</h2>
+                <span class="nav-meta">Selected stations and pooled</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cohort / Station</th>
+                      <th>Variant</th>
+                      <th class="num">FA/yr</th>
+                      <th class="num">Det %</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adaptBenchRows"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const themeBtn = document.getElementById("themeBtn");
+      const themeLabel = document.getElementById("themeLabel");
+
+      const colorProbe = document.createElement("span");
+      colorProbe.style.position = "absolute";
+      colorProbe.style.visibility = "hidden";
+      colorProbe.style.pointerEvents = "none";
+      document.body.appendChild(colorProbe);
+
+      function resolveColor(varName, fallback) {
+        colorProbe.style.color = `var(${varName})`;
+        const val = getComputedStyle(colorProbe).color;
+        return val && !val.includes("light-dark") ? val : fallback;
+      }
+
+      function withAlpha(rgbStr, alpha) {
+        const m = rgbStr.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        return m ? `rgba(${m[1]}, ${m[2]}, ${m[3]}, ${alpha})` : rgbStr;
+      }
+
+      function getPalette() {
+        return {
+          text: resolveColor("--text-primary", "#ededed"),
+          secondary: resolveColor("--text-secondary", "#a1a1a6"),
+          muted: resolveColor("--text-muted", "#85858b"),
+          border: resolveColor("--border", "rgba(237, 237, 237, 0.1)"),
+          card: resolveColor("--bg-card", "#19191b"),
+          accent: resolveColor("--accent", "#58a6ff"),
+          ok: resolveColor("--ok", "#4cc38a"),
+          warn: resolveColor("--warn", "#e5a93c"),
+          alarm: resolveColor("--alarm", "#e5484d"),
+          rain: resolveColor("--rain", "#60a5fa")
+        };
+      }
+
+      function updateThemeLabel() {
+        const cur = metaScheme.content || "light dark";
+        themeLabel.textContent = cur === "dark" ? "Dark" : cur === "light" ? "Light" : "Auto";
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const renderedDark = metaScheme.content === "dark" || (metaScheme.content !== "light" && sysDark);
+        const target = renderedDark ? "light" : "dark";
+        const matchesSys = (target === "dark" && sysDark) || (target === "light" && !sysDark);
+        try {
+          if (matchesSys) {
+            localStorage.removeItem("color-scheme");
+            metaScheme.content = "light dark";
+          } else {
+            localStorage.setItem("color-scheme", target);
+            metaScheme.content = target;
+          }
+        } catch (_) {
+          metaScheme.content = target;
+        }
+        updateThemeLabel();
+        redrawAllCanvases();
+      });
+      updateThemeLabel();
+
+      const DRIFT_LABEL = { NORMAL: "Normal", OFFLINE: "Offline", CORE_GAIN_DRIFT: "Gain drift, 168 h reference in use", K40_R08_SHIFT_ADAPTED: "Shift in R08 (K-40), corrected" };
+      let OVERVIEW = null;
+      let SELECTED_STATION = "ak_anchorage";
+      let STATION_DATA = null;
+      let ALL_ALERTS = [];
+      let ALERT_FILTER = "ALL";
+      let SELECTED_ALERT_ID = null;
+      let PROBE_RESULT = null;
+
+      function setupCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(260, Math.round(rect.width));
+        const h = Math.max(180, Math.round(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawStationCharts() {
+        if (!STATION_DATA || !STATION_DATA.frames.length) return;
+        const frames = STATION_DATA.frames;
+        const pal = getPalette();
+        const mono = `11px ${getComputedStyle(document.body).getPropertyValue("--mono") || "monospace"}`;
+
+        // 1. Timeline canvas
+        const c1 = document.getElementById("stTimelineCanvas");
+        const { ctx, w, h } = setupCanvas(c1);
+        ctx.clearRect(0, 0, w, h);
+        const padL = 56, padR = 54, padT = 16, padB = 24;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const gross = frames.map(f => f.gross_cpm).filter(v => v !== null);
+        if (!gross.length) return;
+        const yMin = Math.min(...gross) * 0.92;
+        const yMax = Math.max(yMin + 50, Math.max(...gross) * 1.07);
+        const rainMax = Math.max(3, ...frames.map(f => f.precip_1h_mm || 0));
+        const xOf = i => padL + (i / Math.max(1, frames.length - 1)) * pw;
+        const yOf = v => padT + ph * (1 - (v - yMin) / (yMax - yMin));
+
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 1;
+        ctx.font = mono;
+        ctx.fillStyle = pal.muted;
+        for (let i = 0; i <= 4; i++) {
+          const frac = i / 4;
+          const yy = padT + ph * (1 - frac);
+          ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(padL + pw, yy); ctx.stroke();
+          ctx.textAlign = "right";
+          ctx.fillText(Math.round(yMin + frac * (yMax - yMin)).toLocaleString("en-US"), padL - 8, yy + 4);
+        }
+
+        const bw = Math.max(2, (pw / frames.length) * 0.78);
+        ctx.fillStyle = withAlpha(pal.rain, 0.35);
+        frames.forEach((f, i) => {
+          if (f.precip_1h_mm > 0) {
+            const bh = (f.precip_1h_mm / rainMax) * (ph * 0.45);
+            ctx.fillRect(xOf(i) - bw / 2, padT + ph - bh, bw, bh);
+          }
+        });
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = "left";
+        ctx.fillText(rainMax.toFixed(0) + " mm/h", padL + pw + 6, padT + ph * 0.56);
+
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        let penDown = false;
+        frames.forEach((f, i) => {
+          if (f.gross_cpm === null) { penDown = false; return; }
+          const xx = xOf(i), yy = yOf(f.gross_cpm);
+          if (penDown) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy);
+          penDown = true;
+        });
+        ctx.stroke();
+
+        frames.forEach((f, i) => {
+          if (f.hybrid_alarm) {
+            ctx.fillStyle = pal.alarm; ctx.fillRect(xOf(i) - 1.5, padT, 3, 6);
+          } else if (f.r3_alarm) {
+            ctx.fillStyle = pal.warn; ctx.fillRect(xOf(i) - 1, padT + 7, 2, 4);
+          }
+        });
+
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = "left"; ctx.fillText(frames[0].utc_hour.slice(0, 16), padL, h - 6);
+        ctx.textAlign = "right"; ctx.fillText(frames[frames.length - 1].utc_hour.slice(0, 16), padL + pw, h - 6);
+
+        // 2. Latest frame 8-channel spectrum
+        const last = frames[frames.length - 1];
+        const c2 = document.getElementById("stSpectrumCanvas");
+        const s2 = setupCanvas(c2);
+        const ctx2 = s2.ctx, w2 = s2.w, h2 = s2.h;
+        ctx2.clearRect(0, 0, w2, h2);
+        const obs = last.excess_channels || [0,0,0,0,0,0,0,0];
+        const ref = last.radon_basis || [0,0,0,0,0,0,0,0];
+        const mV = Math.max(15, ...obs, ...ref) * 1.15;
+        const pL = 46, pR = 14, pT = 14, pB = 26, wP = w2 - pL - pR, hP = h2 - pT - pB;
+
+        ctx2.strokeStyle = pal.border;
+        ctx2.font = mono;
+        for (let i = 0; i <= 4; i++) {
+          const frac = i / 4;
+          const yy = pT + hP * (1 - frac);
+          ctx2.beginPath(); ctx2.moveTo(pL, yy); ctx2.lineTo(pL + wP, yy); ctx2.stroke();
+          ctx2.fillStyle = pal.muted; ctx2.textAlign = "right";
+          ctx2.fillText(Math.round(frac * mV).toString(), pL - 6, yy + 4);
+        }
+        const slot = wP / 8;
+        for (let k = 0; k < 8; k++) {
+          const cx = pL + slot * (k + 0.5);
+          const bh = Math.max(0, (obs[k] / mV) * hP);
+          ctx2.fillStyle = withAlpha(last.hybrid_alarm ? pal.alarm : pal.accent, 0.78);
+          ctx2.fillRect(cx - slot * 0.28, pT + hP - bh, slot * 0.56, bh);
+          ctx2.fillStyle = pal.muted; ctx2.textAlign = "center";
+          ctx2.fillText("R0" + (k + 2), cx, pT + hP + 15);
+        }
+        ctx2.strokeStyle = pal.ok; ctx2.lineWidth = 2; ctx2.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const cx = pL + slot * (k + 0.5), ry = pT + hP - Math.max(0, (ref[k] / mV) * hP);
+          if (k === 0) ctx2.moveTo(cx, ry); else ctx2.lineTo(cx, ry);
+        }
+        ctx2.stroke();
+        document.getElementById("stSpecMeta").textContent = `${last.utc_hour} · Adaptive S1+2 ${last.s12_adaptive.toFixed(2)}`;
+      }
+
+      function drawProbeSpectrum() {
+        if (!PROBE_RESULT || !PROBE_RESULT.raw_cpm_curve.length) return;
+        const c = document.getElementById("probeCanvas");
+        const { ctx, w, h } = setupCanvas(c);
+        const pal = getPalette();
+        const mono = `11px ${getComputedStyle(document.body).getPropertyValue("--mono") || "monospace"}`;
+        ctx.clearRect(0, 0, w, h);
+
+        const ys = PROBE_RESULT.raw_cpm_curve;
+        const xs = PROBE_RESULT.raw_energies_kev.length === ys.length
+          ? PROBE_RESULT.raw_energies_kev
+          : ys.map((_, i) => i * 10);
+        const maxE = Math.max(2200, xs[xs.length - 1] || 2500);
+        const maxY = Math.max(5, Math.max(...ys) * 1.12);
+
+        const padL = 52, padR = 18, padT = 28, padB = 28;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const xOf = e => padL + (e / maxE) * pw;
+        const yOf = v => padT + ph * (1 - v / maxY);
+
+        ctx.strokeStyle = pal.border; ctx.font = mono;
+        for (let i = 0; i <= 4; i++) {
+          const frac = i / 4, yy = padT + ph * (1 - frac);
+          ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(padL + pw, yy); ctx.stroke();
+          ctx.fillStyle = pal.muted; ctx.textAlign = "right";
+          ctx.fillText((frac * maxY).toFixed(1), padL - 6, yy + 4);
+        }
+
+        // Key photopeak markers staggered at 2 rows to prevent crowding near 1461-1765 keV
+        const lines = [
+          { e: 364.5, label: "I-131 365", col: pal.warn, row: 0 },
+          { e: 661.7, label: "Cs-137 662", col: pal.accent, row: 0 },
+          { e: 1460.8, label: "K-40", col: pal.muted, row: 1 },
+          { e: 1596.2, label: "La-140", col: pal.alarm, row: 0 },
+          { e: 1764.5, label: "Bi-214", col: pal.ok, row: 1 }
+        ];
+        lines.forEach(l => {
+          const xx = xOf(l.e);
+          ctx.strokeStyle = withAlpha(l.col, 0.45);
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(xx, padT); ctx.lineTo(xx, padT + ph); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = l.col; ctx.textAlign = "center";
+          ctx.fillText(l.label, xx, l.row === 0 ? 11 : 23);
+        });
+
+        ctx.strokeStyle = pal.accent; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        xs.forEach((e, i) => {
+          const xx = xOf(e), yy = yOf(ys[i]);
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        });
+        ctx.stroke();
+
+        ctx.fillStyle = pal.muted;
+        [0, 500, 1000, 1500, 2000, 2500].filter(e => e <= maxE).forEach(e => {
+          ctx.textAlign = "center";
+          ctx.fillText(e + " keV", xOf(e), h - 6);
+        });
+      }
+
+      function redrawAllCanvases() {
+        drawStationCharts();
+        drawProbeSpectrum();
+      }
+
+      async function loadOverview() {
+        const res = await fetch("/api/overview");
+        OVERVIEW = await res.json();
+        const k = OVERVIEW.kpis;
+
+        document.getElementById("navOnlineCount").textContent = `${k.online_stations}/${k.total_stations}`;
+        document.getElementById("navOpenAlerts").textContent = String(k.open_alerts);
+        document.getElementById("kpiOnline").textContent = `${k.online_stations} / ${k.total_stations}`;
+        document.getElementById("kpiOnlineSub").textContent = k.offline_stations ? `Offline: ${OVERVIEW.stations.filter(s => s.online_status !== "ONLINE").map(s => s.name).join(", ")}` : "All stations reporting";
+        document.getElementById("kpiAlerts").textContent = String(k.open_alerts);
+        document.getElementById("kpiAlertsSub").textContent = `${k.drift_active} drift active · ${k.suppressed_washouts} washouts suppressed`;
+        document.getElementById("storedRowsBadge").textContent = `${k.stored_hourly_rows.toLocaleString("en-US")} hourly rows in SQLite`;
+
+        const lp = OVERVIEW.last_poll;
+        if (lp) {
+          document.getElementById("syncText").textContent = `Last sync ${lp.finished_utc} UTC (${lp.mode}, +${lp.new_hours}h ingested)`;
+          document.getElementById("pollFooter").textContent = `Synced ${lp.finished_utc.slice(5, 16)} UTC`;
+        }
+
+        const tbody = document.getElementById("stationRows");
+        tbody.innerHTML = OVERVIEW.stations.map(st => {
+          const isOnline = st.online_status === "ONLINE";
+          const stDot = !isOnline ? "" : (st.drift_state !== "NORMAL" ? "warn" : "ok");
+          const drDot = st.drift_state === "CORE_GAIN_DRIFT" ? "warn" : (st.drift_state === "K40_R08_SHIFT_ADAPTED" ? "warn" : (isOnline ? "ok" : ""));
+          const selCls = st.station_id === SELECTED_STATION ? "selected" : "";
+          return `<tr class="${selCls}" data-st="${st.station_id}">
+            <td class="primary">${st.name}</td>
+            <td>${st.climate}</td>
+            <td><span class="state-cell"><span class="dot ${stDot}"></span><span>${isOnline ? "Online" : "Offline 2026"}</span></span></td>
+            <td style="font-family:var(--mono);font-size:12px;">${st.last_obs_utc || "--"}</td>
+            <td class="num">${st.latest_gross_cpm !== null ? Math.round(st.latest_gross_cpm).toLocaleString("en-US") : "--"}</td>
+            <td class="num">${st.latest_precip_mm !== null ? st.latest_precip_mm.toFixed(1) + " mm" : "--"}</td>
+            <td><span class="state-cell"><span class="dot ${drDot}"></span><span>${DRIFT_LABEL[st.drift_state] || st.drift_state}</span></span></td>
+            <td class="num">${st.open_alert_count}</td>
+          </tr>`;
+        }).join("");
+
+        tbody.querySelectorAll("tr").forEach(tr => {
+          tr.addEventListener("click", () => {
+            const stId = tr.dataset.st;
+            const stObj = OVERVIEW.stations.find(s => s.station_id === stId);
+            if (!stObj || stObj.online_status !== "ONLINE") return;
+            SELECTED_STATION = stId;
+            tbody.querySelectorAll("tr").forEach(r => r.classList.toggle("selected", r.dataset.st === stId));
+            loadStationSeries(stId);
+          });
+        });
+
+        renderBenchmarks();
+        renderAdaptiveKpis();
+      }
+
+      function renderAdaptiveKpis() {
+        const rows = (OVERVIEW.benchmarks.adaptive || []).filter(r =>
+          r.station_or_cohort === "All_10_Active" && String(r.variant).includes("H1_Local168h"));
+        const adaptive = rows.find(r => String(r.variant).startsWith("Adaptive"));
+        const frozen = rows.find(r => !String(r.variant).startsWith("Adaptive"));
+        if (!adaptive || !frozen) return;
+        document.getElementById("kpiAdaptFa").textContent = Number(adaptive.clean_fa_per_yr).toFixed(2);
+        document.getElementById("kpiAdaptFaSub").textContent = `per station-year; frozen rules ${Number(frozen.clean_fa_per_yr).toFixed(2)}`;
+        document.getElementById("kpiAdaptDet").textContent = `${Number(adaptive.detection_pct).toFixed(1)}%`;
+        document.getElementById("kpiAdaptDetSub").textContent = `n = ${adaptive.n_plumes}; frozen rules ${Number(frozen.detection_pct).toFixed(1)}%`;
+      }
+
+      async function loadStationSeries(stId) {
+        const res = await fetch(`/api/stations/${stId}?hours=168`);
+        if (!res.ok) return;
+        STATION_DATA = await res.json();
+        document.getElementById("stChartTitle").textContent = `${STATION_DATA.station.name} — trailing 168h count rate`;
+        document.getElementById("stSpecTitle").textContent = `${STATION_DATA.station.name} — latest 8-channel spectrum`;
+        drawStationCharts();
+      }
+
+      function renderBenchmarks() {
+        if (!OVERVIEW || !OVERVIEW.benchmarks) return;
+        const PROBE_SHORT = {
+          gm_gammatracer: "GM Dose Probe",
+          nai_radnet_8bin: "NaI(Tl) 8-bin",
+          labr3_spectrotracer: "LaBr3(Ce) 1024-ch",
+          czt_highres: "CZT 1024-ch"
+        };
+        const pb = OVERVIEW.benchmarks.probes || [];
+        document.getElementById("probeBenchRows").innerHTML = pb.map(r => `<tr>
+          <td class="primary">${PROBE_SHORT[r.probe_id] || r.probe_label}</td>
+          <td class="num">${r.fwhm_662_pct !== "" ? r.fwhm_662_pct + "%" : "None"}</td>
+          <td class="num">${r.clean_washout_fa_yr}</td>
+          <td class="num">${r.overall_det_pct}%</td>
+          <td class="num">${r.i131_det_pct}%</td>
+          <td class="num">${r.stage3_top1_attr_pct}%</td>
+        </tr>`).join("");
+
+        const ab = (OVERVIEW.benchmarks.adaptive || []).filter(r =>
+          ["All_10_Active", "ak_anchorage", "la_baton_rouge", "az_phoenix"].includes(r.station_or_cohort) &&
+          String(r.variant).includes("H1_Local168h")
+        );
+        document.getElementById("adaptBenchRows").innerHTML = ab.map(r => `<tr>
+          <td class="primary">${r.station_or_cohort}</td>
+          <td>${String(r.variant).startsWith("Adaptive") ? "Hybrid H1, adaptive rules" : "Hybrid H1, frozen rules"}</td>
+          <td class="num">${r.clean_fa_per_yr}</td>
+          <td class="num">${r.detection_pct}%</td>
+        </tr>`).join("");
+      }
+
+      async function loadAlerts() {
+        const res = await fetch(`/api/alerts?status=${ALERT_FILTER}`);
+        const payload = await res.json();
+        ALL_ALERTS = payload.alerts || [];
+        document.getElementById("alertCountMeta").textContent = `${ALL_ALERTS.length} episodes shown`;
+
+        const tbody = document.getElementById("alertRows");
+        const STATUS_SHORT = {
+          OPEN: "Open",
+          ACKNOWLEDGED: "Ack",
+          RESOLVED_WASHOUT: "Washout",
+          ESCALATED_INCIDENT: "Escalated"
+        };
+        tbody.innerHTML = ALL_ALERTS.map(a => {
+          const dotCls = a.severity === "CRITICAL_FISSION" ? "alarm" : a.severity === "WARNING_DRIFT" ? "warn" : "ok";
+          const sel = a.alert_id === SELECTED_ALERT_ID ? "selected" : "";
+          const attrTxt = a.attr_top1.replaceAll("_", " ").replace("DRIFT ADVISORY", "drift").replace("CORE PMT GAIN SHIFT", "Core PMT shift");
+          return `<tr class="${sel}" data-aid="${a.alert_id}">
+            <td class="primary"><span class="state-cell"><span class="dot ${dotCls}"></span><span>${a.station_name}</span></span></td>
+            <td style="font-family:var(--mono);font-size:12px;">${a.latest_utc.slice(5, 16)}</td>
+            <td>${attrTxt}</td>
+            <td class="num">${Math.round(a.peak_cpm).toLocaleString("en-US")}</td>
+            <td class="num">${Number(a.max_llr).toFixed(1)}</td>
+            <td>${STATUS_SHORT[a.status] || a.status}</td>
+          </tr>`;
+        }).join("");
+
+        tbody.querySelectorAll("tr").forEach(tr => {
+          tr.addEventListener("click", () => selectAlert(Number(tr.dataset.aid)));
+        });
+        if (ALL_ALERTS.length && (SELECTED_ALERT_ID === null || !ALL_ALERTS.some(a => a.alert_id === SELECTED_ALERT_ID))) {
+          selectAlert(ALL_ALERTS[0].alert_id);
+        }
+      }
+
+      function selectAlert(aid) {
+        SELECTED_ALERT_ID = aid;
+        const a = ALL_ALERTS.find(x => x.alert_id === aid);
+        if (!a) return;
+        document.querySelectorAll("#alertRows tr").forEach(tr => tr.classList.toggle("selected", Number(tr.dataset.aid) === aid));
+        document.getElementById("triageEpKey").textContent = a.episode_key;
+        document.getElementById("triageSummary").textContent = a.summary + (a.operator_note ? ` Note: ${a.operator_note}` : "");
+        document.getElementById("opName").value = a.operator_name || "Group 7 Duty Officer";
+        document.getElementById("opNote").value = a.operator_note || "";
+        document.getElementById("irixBtn").href = `/api/alerts/${a.alert_id}/export?format=irix`;
+      }
+
+      async function submitTriage(newStatus) {
+        if (!SELECTED_ALERT_ID) return;
+        const body = {
+          status: newStatus,
+          operator_name: document.getElementById("opName").value,
+          operator_note: document.getElementById("opNote").value
+        };
+        const res = await fetch(`/api/alerts/${SELECTED_ALERT_ID}/triage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        if (res.ok) {
+          await Promise.all([loadOverview(), loadAlerts()]);
+          selectAlert(SELECTED_ALERT_ID);
+        }
+      }
+
+      async function loadProbeSamples() {
+        const res = await fetch("/api/probe/samples");
+        const payload = await res.json();
+        const sel = document.getElementById("sampleSelect");
+        sel.innerHTML = (payload.samples || []).map(s => `<option value="${s}">${s}</option>`).join("");
+        const idxDefault = (payload.samples || []).indexOf("sample_ba140_la140_labr3.n42");
+        if (payload.samples && payload.samples.length) {
+          const chosen = idxDefault >= 0 ? payload.samples[idxDefault] : payload.samples[0];
+          await analyzeProbe({ sample_name: chosen });
+          sel.value = chosen;
+        }
+      }
+
+      async function analyzeProbe(payload) {
+        const res = await fetch("/api/probe/analyze-n42", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) return;
+        PROBE_RESULT = await res.json();
+        document.getElementById("probeMetaBox").textContent =
+          `${PROBE_RESULT.manufacturer} · ${PROBE_RESULT.model} (${PROBE_RESULT.n_channels} ch) · ` +
+          `Top-1: ${PROBE_RESULT.top1_class.replaceAll("_", " ")} (LLR ${PROBE_RESULT.max_llr}, gate ${PROBE_RESULT.radon_gate_llr}) · ` +
+          `La-140/Bi-214 ratio: ${PROBE_RESULT.la140_to_bi214_ratio}`;
+
+        const bars = document.getElementById("probeProbBars");
+        const entries = Object.entries(PROBE_RESULT.class_probs || {});
+        bars.innerHTML = entries.map(([cls, p]) => {
+          const isRn = cls === "Natural_Radon";
+          return `<div class="prob-row">
+            <span>${cls.replaceAll("_", " ")}</span>
+            <div class="prob-track"><div class="prob-fill ${isRn ? "radon" : ""}" style="transform:scaleX(${Number(p).toFixed(4)})"></div></div>
+            <span class="prob-pct">${(Number(p) * 100).toFixed(1)}%</span>
+          </div>`;
+        }).join("");
+        drawProbeSpectrum();
+      }
+
+      // Navigation tabs
+      document.querySelectorAll("[data-view]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = btn.dataset.view;
+          document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+          document.querySelectorAll(".view").forEach(el => el.classList.toggle("active", el.id === `view-${v}`));
+          const titles = {
+            network: ["Network monitoring overview", "Stored 2026 RadNet hours with the adaptive variant of Stages 1 and 2. This variant was designed after the 2026 data were seen, so its results are exploratory."],
+            alerts: ["Multi-station alert triage queue", "Alarm episodes stored in SQLite, with operator triage and IRIX-style XML export"],
+            probe: ["Spectroscopic probe lab (ANSI N42.42)", "Unmixing of simulated LaBr3(Ce), NaI(Tl) and CZT spectra; sample files are simulated"]
+          };
+          document.getElementById("viewTitle").textContent = titles[v][0];
+          document.getElementById("viewSub").textContent = titles[v][1];
+          requestAnimationFrame(redrawAllCanvases);
+        });
+      });
+
+      document.querySelectorAll("#alertFilters .btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ALERT_FILTER = btn.dataset.status;
+          document.querySelectorAll("#alertFilters .btn").forEach(b => b.classList.toggle("is-active", b === btn));
+          loadAlerts();
+        });
+      });
+
+      document.getElementById("ackBtn").addEventListener("click", () => submitTriage("ACKNOWLEDGED"));
+      document.getElementById("washBtn").addEventListener("click", () => submitTriage("RESOLVED_WASHOUT"));
+      document.getElementById("escBtn").addEventListener("click", () => submitTriage("ESCALATED_INCIDENT"));
+      document.getElementById("runSampleBtn").addEventListener("click", () => {
+        analyzeProbe({ sample_name: document.getElementById("sampleSelect").value });
+      });
+      document.getElementById("uploadTriggerBtn").addEventListener("click", () => {
+        document.getElementById("n42Upload").click();
+      });
+      document.getElementById("n42Upload").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => analyzeProbe({ xml: String(reader.result || "") });
+        reader.readAsText(f);
+        e.target.value = "";
+      });
+
+      document.getElementById("pollBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("pollBtn");
+        btn.disabled = true;
+        btn.textContent = "Polling live feeds...";
+        try {
+          const res = await fetch("/api/poll", { method: "POST" });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            btn.textContent = err.status === "ALREADY_RUNNING" ? "Poll already running" : "Poll failed";
+            setTimeout(() => { btn.textContent = "Poll live RadNet"; }, 2200);
+          }
+          await Promise.all([loadOverview(), loadStationSeries(SELECTED_STATION), loadAlerts()]);
+        } finally {
+          btn.disabled = false;
+          if (btn.textContent === "Polling live feeds...") {
+            btn.textContent = "Poll live RadNet";
+          }
+        }
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", () => {
+        Promise.all([loadOverview(), loadStationSeries(SELECTED_STATION), loadAlerts()]);
+      });
+
+      window.addEventListener("resize", redrawAllCanvases);
+
+      const reqView = new URLSearchParams(location.search).get("view");
+      Promise.all([loadOverview(), loadStationSeries(SELECTED_STATION), loadAlerts(), loadProbeSamples()]).then(() => {
+        if (reqView && ["network", "alerts", "probe"].includes(reqView)) {
+          document.querySelector(`[data-view="${reqView}"]`)?.click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

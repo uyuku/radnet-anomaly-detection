@@ -2,9 +2,9 @@
 
 ## 1. Executive Summary
 - **Nuclides Verified:** 13 radionuclides (56 gamma-ray lines) cross-checked against NNDC NuDat 3.0 / ENSDF.
-- **Half-Life / Decay Constant Agreement:** 14/14 decay constants in `src/nuclear_physics.py` match NNDC NuDat 3.0 within $\le 0.30\%$ relative difference (`PASS`).
+- **Half-lives:** the 14 decay constants in `src/nuclear_physics.py` differ from the NuDat 3.0 values by at most 0.30%.
 - **Channel Assignment Check (`Cs-134` 795.864 keV):** Assigned to **R05** (`600-800 keV`), correcting an earlier prose comment that listed R06 (`800-1000 keV`). Note that the minor 801.953 keV line (8.69% intensity) falls in `R06`.
-- **662 keV Hand-Calculation vs. Code:** Hand-calculated total geometric $\times$ attenuation efficiency is **16.96%** vs. **16.96%** (Family A analytic) and **9.16%** (Family B 3D Monte Carlo). The R05 photopeak fraction is **53.5%** (Family A) and **34.4%** (Family B), consistent with Knoll (2010) (~49% photofraction for a $2''\times 2''$ $\mathrm{NaI(Tl)}$ crystal at 662 keV).
+- **662 keV Hand-Calculation vs. Code:** Hand-calculated total geometric $\times$ attenuation efficiency is **16.96%** vs. **16.96%** (Family A analytic) and **9.16%** (Family B 3D Monte Carlo). The R05 photopeak fraction is **53.5%** (Family A) and **34.4%** (Family B); Knoll (2010) gives about 49% for a $2''\times 2''$ $\mathrm{NaI(Tl)}$ crystal at 662 keV. The hand calculation shares its solid-angle formula and mean chord with Family A, so it checks the arithmetic of Family A, not its physics. Family B traces individual photons and loses more of them at the crystal edge.
 
 ## 2. Analytical Hand-Calculation at 661.657 keV ($^{137}\mathrm{Cs}$)
 | Quantity | Hand Calculation | Family A (`A_analytic`) | Family B (`B_monte_carlo`) |
@@ -15,7 +15,7 @@
 | **Total detection efficiency $\varepsilon_{\mathrm{tot}}(662\text{ keV})$** | **0.1696** | **0.1696** | **0.0916** |
 | **R05 Photopeak window share (600–800 keV)** | **~0.4900 (Knoll 2010)** | **0.5349** | **0.3441** |
 | **Compton continuum share (R01–R04, $<600\text{ keV}$)** | **~0.5100** | **0.4651** | **0.6559** |
-| **Absolute FEP efficiency $\varepsilon_{\mathrm{FEP}}(662\text{ keV})$** | **0.0442** | **0.0907** | **0.0315** |
+| **Absolute FEP efficiency $\varepsilon_{\mathrm{FEP}}(662\text{ keV})$** | **0.0831** | **0.0907** | **0.0315** |
 
 ## 3. Radionuclide Spectral Share & Compton Fraction Summary (R02–R09)
 | Nuclide | Half-Life (NNDC) | Dominant Window (A / B) | Photopeak Share (A / B) | Compton Share Below Peak (A / B) | L1 Diff (A vs B) | Status |

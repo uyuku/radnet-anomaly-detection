@@ -1,10 +1,12 @@
 file,line,category,code_snippet,sample_floats
-scripts/compute_fukushima_physics.py,174,PARAMETER_OR_CONSTANT,out_summary = {,"[30.0, 40.0]"
-scripts/compute_fukushima_physics.py,188,PARAMETER_OR_CONSTANT,"""filter_accumulation"": {","[30.0, 40.0]"
-scripts/compute_fukushima_physics.py,190,REAL_PHYSICS_CONSTANT,"""flow_rate_range_cfm"": [30.0, 40.0],","[30.0, 40.0]"
-scripts/diagnose_val_test_gap.py,73,PARAMETER_OR_CONSTANT,records.append({,[0.01]
-scripts/diagnose_val_test_gap.py,36,PARAMETER_OR_CONSTANT,"df_eval = df_bmd[df_bmd[""val_target_detection_pct""].isin([90.0, 95.0])].copy()","[90.0, 95.0]"
-scripts/generate_alarm_review_sheet.py,131,PARAMETER_OR_CONSTANT,review_rows.append({,"[0.0, 168.0]"
+scripts/compute_fukushima_physics.py,47,PARAMETER_OR_CONSTANT,geometry = {,"[1.4, 2.0, 0.8]"
+scripts/compute_fukushima_physics.py,85,PARAMETER_OR_CONSTANT,return {,[5.0]
+scripts/compute_fukushima_physics.py,108,PARAMETER_OR_CONSTANT,result = {,"[1000.0, 1000.0, 60.0]"
+scripts/compute_fukushima_physics.py,109,REAL_PHYSICS_CONSTANT,"""submersion_dose"": {","[1000.0, 1000.0]"
+scripts/compute_fukushima_physics.py,130,PARAMETER_OR_CONSTANT,"""honolulu_before_event"": {","[60.0, 60.0]"
+scripts/diagnose_val_test_gap.py,106,PARAMETER_OR_CONSTANT,"lines += ["""", f""Validation has {n_val} plumes, so one plume is {100.0 / n_val:.1f} percentage points",[100.0]
+scripts/diagnose_val_test_gap.py,59,PARAMETER_OR_CONSTANT,records.append({,"[100.0, 100.0]"
+scripts/diagnose_val_test_gap.py,50,PARAMETER_OR_CONSTANT,"for _, row in table[table[""val_target_detection_pct""].isin([90.0, 95.0])].iterrows():","[90.0, 95.0]"
 scripts/generate_alarm_review_sheet.py,63,AUTHORIZED_CONFIG_GRID,"fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(11, 8.5), sharex=True, gridspec_kw={""height_ratio","[2.2, 1.5, 1.3]"
 scripts/generate_alarm_review_sheet.py,63,AUTHORIZED_CONFIG_GRID,"fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(11, 8.5), sharex=True, gridspec_kw={""height_ratio","[2.2, 1.5, 1.3]"
 scripts/generate_post_hoc_matched_analysis.py,40,PARAMETER_OR_CONSTANT,MODELS = [,"[2.5, 2.0, 1.8]"
@@ -15,14 +17,18 @@ scripts/generate_post_hoc_matched_analysis.py,65,PARAMETER_OR_CONSTANT,{,[2.0]
 scripts/generate_post_hoc_matched_analysis.py,73,PARAMETER_OR_CONSTANT,{,[1.8]
 scripts/generate_post_hoc_matched_analysis.py,81,PARAMETER_OR_CONSTANT,{,[1.6]
 scripts/generate_post_hoc_matched_analysis.py,89,PARAMETER_OR_CONSTANT,{,[1.6]
-scripts/generate_post_hoc_matched_analysis.py,197,PARAMETER_OR_CONSTANT,"fa_budgets = [5.0, 10.0, 50.0]","[5.0, 10.0, 50.0]"
-scripts/generate_post_hoc_matched_analysis.py,146,PARAMETER_OR_CONSTANT,blocks.append({,[8760.0]
-scripts/verify_detector_response.py,71,PARAMETER_OR_CONSTANT,"NNDC_REFERENCE_HALFLIVES_HOURS: dict[str, tuple[float, float, str]] = {","[76.896, 2.295, 40.272]"
-scripts/verify_detector_response.py,154,PARAMETER_OR_CONSTANT,return {,[0.49]
-scripts/verify_detector_response.py,207,PARAMETER_OR_CONSTANT,row = {,"[0.5, 0.2, 0.2]"
-src/adjudicate_clean_alarms.py,40,AUTHORIZED_CONFIG_GRID,FROZEN_THRESHOLDS = {,"[0.8719, 0.8726, 0.9475]"
-src/adjudicate_clean_alarms.py,319,PARAMETER_OR_CONSTANT,summary_rows.append({,"[100.0, 100.0, 100.0]"
-src/adjudicate_clean_alarms.py,180,PARAMETER_OR_CONSTANT,all_candidate_alarms.append({,"[0.0001, 1013.25, 20.0]"
+scripts/generate_post_hoc_matched_analysis.py,212,PARAMETER_OR_CONSTANT,"fa_budgets = [5.0, 10.0, 50.0]","[5.0, 10.0, 50.0]"
+scripts/summarize_false_alarm_cluster.py,46,PARAMETER_OR_CONSTANT,{,"[100.0, 100.0, 100.0]"
+scripts/verify_detector_response.py,72,PARAMETER_OR_CONSTANT,"NNDC_REFERENCE_HALFLIVES_HOURS: dict[str, tuple[float, float, str]] = {","[76.896, 2.295, 40.272]"
+scripts/verify_detector_response.py,155,PARAMETER_OR_CONSTANT,return {,[0.49]
+scripts/verify_detector_response.py,208,PARAMETER_OR_CONSTANT,row = {,"[0.5, 0.2, 0.2]"
+src/adaptive_stage12_engine.py,297,PARAMETER_OR_CONSTANT,rows.append({,"[100.0, 100.0]"
+src/adaptive_stage12_engine.py,419,PARAMETER_OR_CONSTANT,rows.append({,[100.0]
+src/adaptive_stage12_engine.py,400,PARAMETER_OR_CONSTANT,rows.append({,[100.0]
+src/adjudicate_clean_alarms.py,43,AUTHORIZED_CONFIG_GRID,SIGMA_THRESHOLDS = {,"[3.0, 4.0, 3.0]"
+src/adjudicate_clean_alarms.py,64,AUTHORIZED_CONFIG_GRID,"FROZEN_THRESHOLDS = {**load_fa_budget_thresholds(5.0), **SIGMA_THRESHOLDS}",[5.0]
+src/adjudicate_clean_alarms.py,320,PARAMETER_OR_CONSTANT,summary_rows.append({,"[100.0, 100.0, 100.0]"
+src/adjudicate_clean_alarms.py,181,PARAMETER_OR_CONSTANT,all_candidate_alarms.append({,"[0.0001, 1013.25, 20.0]"
 src/analyze_filter_cycles_multi_station.py,17,PARAMETER_OR_CONSTANT,STATIONS = [,"[450.0, 300.0, 300.0]"
 src/analyze_filter_cycles_multi_station.py,18,PARAMETER_OR_CONSTANT,"{""id"": ""ca_san_diego"", ""name"": ""San Diego, CA"", ""threshold"": -450.0},",[450.0]
 src/analyze_filter_cycles_multi_station.py,19,PARAMETER_OR_CONSTANT,"{""id"": ""tx_dallas"", ""name"": ""Dallas, TX"", ""threshold"": -300.0},",[300.0]
@@ -34,53 +40,72 @@ src/analyze_rain_washout_distribution.py,88,PARAMETER_OR_CONSTANT,"qs = [0.10, 0
 src/analyze_rain_washout_distribution.py,90,PARAMETER_OR_CONSTANT,return {,"[0.1, 0.25, 0.5]"
 src/analyze_rain_washout_distribution.py,77,AUTHORIZED_CONFIG_GRID,"bins=[-np.inf, 1.0, 5.0, np.inf],","[1.0, 5.0]"
 src/analyze_washout_spectrum.py,65,PARAMETER_OR_CONSTANT,"ci_low, ci_high = np.percentile(boot_ratios, [2.5, 97.5])","[2.5, 97.5]"
-src/artifact_tests.py,990,PARAMETER_OR_CONSTANT,"for g_shift, fwhm_ov, label_cond in [","[0.05, 0.1, 0.0]"
-src/artifact_tests.py,207,PARAMETER_OR_CONSTANT,"empirical_fano_cpm = np.array([0.402, 0.680, 0.223, 0.170, 0.061, 0.140, 0.061, 0.027], dtype=float)","[0.402, 0.68, 0.223]"
-src/artifact_tests.py,253,PARAMETER_OR_CONSTANT,rows.append({,"[0.6, 1.5]"
-src/artifact_tests.py,446,PARAMETER_OR_CONSTANT,test_data[st_id] = {,"[0.0, 0.0]"
+src/artifact_tests.py,1001,PARAMETER_OR_CONSTANT,"for g_shift, fwhm_ov, label_cond in [","[0.05, 0.1, 0.0]"
+src/artifact_tests.py,212,PARAMETER_OR_CONSTANT,"empirical_fano_cpm = np.array([0.402, 0.680, 0.223, 0.170, 0.061, 0.140, 0.061, 0.027], dtype=float)","[0.402, 0.68, 0.223]"
+src/artifact_tests.py,258,PARAMETER_OR_CONSTANT,rows.append({,"[0.6, 1.5]"
+src/artifact_tests.py,450,PARAMETER_OR_CONSTANT,test_data[st_id] = {,"[0.0, 0.0]"
 src/audit_injection_catalog.py,203,PARAMETER_OR_CONSTANT,summary_records.append({,[20.0]
-src/baselines.py,222,PARAMETER_OR_CONSTANT,gross_pipe = Pipeline([,[10.0]
-src/baselines.py,228,PARAMETER_OR_CONSTANT,dose_pipe = Pipeline([,[10.0]
-src/baselines.py,235,PARAMETER_OR_CONSTANT,gross_pipe = Pipeline([,[1.0]
-src/baselines.py,240,PARAMETER_OR_CONSTANT,dose_pipe = Pipeline([,[1.0]
-src/baselines.py,456,PARAMETER_OR_CONSTANT,pipe = Pipeline([,"[0.02, 0.001, 1.0]"
-src/baselines.py,500,PARAMETER_OR_CONSTANT,pipe = Pipeline([,[1.0]
-src/compute_train_only_baselines.py,38,PARAMETER_OR_CONSTANT,DEFAULT_SLOPES = {,"[0.01389, 0.01668, 0.02359]"
-src/detector_response.py,74,PARAMETER_OR_CONSTANT,"RADNET_WINDOWS_9: list[tuple[str, float, float]] = [","[0.0, 100.0, 100.0]"
-src/detector_response.py,88,PARAMETER_OR_CONSTANT,"NUCLIDE_GAMMA_LINES: dict[str, list[tuple[float, float]]] = {","[661.657, 0.851, 475.365]"
-src/detector_response.py,89,PARAMETER_OR_CONSTANT,"""Cs-137"": [","[661.657, 0.851]"
-src/detector_response.py,92,PARAMETER_OR_CONSTANT,"""Cs-134"": [","[475.365, 0.01479, 563.246]"
-src/detector_response.py,103,PARAMETER_OR_CONSTANT,"""I-131"": [","[80.185, 0.0262, 284.305]"
-src/detector_response.py,110,PARAMETER_OR_CONSTANT,"""Co-60"": [","[1173.228, 0.9985, 1332.492]"
-src/detector_response.py,114,PARAMETER_OR_CONSTANT,"""Te-132"": [","[49.72, 0.15, 228.16]"
-src/detector_response.py,118,PARAMETER_OR_CONSTANT,"""I-132"": [","[522.65, 0.16, 630.19]"
-src/detector_response.py,127,PARAMETER_OR_CONSTANT,"""Ru-103"": [","[497.085, 0.91, 610.333]"
-src/detector_response.py,131,PARAMETER_OR_CONSTANT,"""Zr-95"": [","[724.192, 0.4427, 756.725]"
-src/detector_response.py,135,PARAMETER_OR_CONSTANT,"""Nb-95"": [","[765.803, 0.9981]"
-src/detector_response.py,138,PARAMETER_OR_CONSTANT,"""Ba-140"": [","[162.66, 0.0622, 304.849]"
-src/detector_response.py,145,PARAMETER_OR_CONSTANT,"""La-140"": [","[328.762, 0.203, 487.021]"
-src/detector_response.py,154,PARAMETER_OR_CONSTANT,"""Pb-214"": [","[241.995, 0.0725, 295.223]"
-src/detector_response.py,160,PARAMETER_OR_CONSTANT,"""Bi-214"": [","[609.32, 0.4549, 768.36]"
-src/detector_response.py,177,PARAMETER_OR_CONSTANT,"[50.0, 80.0, 100.0, 150.0, 200.0, 300.0, 400.0, 500.0, 600.0, 662.0, 800.0, 1000.0, 1250.0, 1500.0, ","[50.0, 80.0, 100.0]"
-src/detector_response.py,181,PARAMETER_OR_CONSTANT,"[10.20, 2.82, 1.50, 0.470, 0.205, 0.0630, 0.0278, 0.0150, 0.0093, 0.0072, 0.0045, 0.0026, 0.0016, 0.","[10.2, 2.82, 1.5]"
-src/detector_response.py,185,PARAMETER_OR_CONSTANT,"[0.125, 0.122, 0.118, 0.109, 0.101, 0.0886, 0.0796, 0.0726, 0.0670, 0.0641, 0.0586, 0.0524, 0.0466, ","[0.125, 0.122, 0.118]"
-src/detector_response.py,189,PARAMETER_OR_CONSTANT,"[0.368, 0.202, 0.170, 0.138, 0.122, 0.104, 0.0928, 0.0845, 0.0780, 0.0747, 0.0684, 0.0615, 0.0550, 0","[0.368, 0.202, 0.17]"
-src/detector_response.py,670,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 1.0, ""fraction_i131"": 0.0, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[1.0, 0.0, 0.0]"
-src/detector_response.py,753,REAL_PHYSICS_CONSTANT,"centroid_kev = np.array([150.0, 300.0, 500.0, 700.0, 900.0, 1200.0, 1600.0, 2000.0], dtype=float)","[150.0, 300.0, 500.0]"
-src/detector_response.py,754,REAL_PHYSICS_CONSTANT,"icrp74_psv_cm2 = np.array([0.89, 1.80, 2.93, 3.92, 4.79, 5.85, 7.08, 8.15], dtype=float)","[0.89, 1.8, 2.93]"
-src/detector_response.py,801,PARAMETER_OR_CONSTANT,"empirical_fano_cpm = np.array([0.402, 0.680, 0.223, 0.170, 0.061, 0.140, 0.061, 0.027], dtype=float)","[0.402, 0.68, 0.223]"
-src/detector_response.py,674,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.0, ""fraction_i131"": 1.0, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[0.0, 1.0, 0.0]"
-src/detector_response.py,898,PARAMETER_OR_CONSTANT,row = {,"[0.0, 1.4, 1.8]"
-src/detector_response.py,684,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": f_cs137, ""fraction_i131"": f_i131, ""fraction_co60"": 0.0, ""fraction_cs134"": f",[0.0]
-src/detector_response.py,679,AUTHORIZED_CONFIG_GRID,"alpha_mix = [4.0, 3.0, 3.0] if is_family_a else [3.2, 2.8, 4.0]","[4.0, 3.0, 3.0]"
-src/detector_response.py,679,AUTHORIZED_CONFIG_GRID,"alpha_mix = [4.0, 3.0, 3.0] if is_family_a else [3.2, 2.8, 4.0]","[3.2, 2.8, 4.0]"
-src/detector_response.py,695,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.0, ""fraction_i131"": 0.0, ""fraction_co60"": 1.0, ""fraction_cs134"": 0.0}","[0.0, 0.0, 1.0]"
-src/detector_response.py,737,PARAMETER_OR_CONSTANT,"atten_jitter = np.exp(-np.array([0.04, 0.02, 0.01, 0.005, 0.003, 0.002, 0.001, 0.001]) * rng.normal(","[0.04, 0.02, 0.01]"
-src/detector_response.py,699,AUTHORIZED_CONFIG_GRID,"alpha_mix = [3.5, 2.5, 2.0, 2.0] if is_family_a else [3.0, 2.2, 2.6, 2.2]","[3.5, 2.5, 2.0]"
-src/detector_response.py,699,AUTHORIZED_CONFIG_GRID,"alpha_mix = [3.5, 2.5, 2.0, 2.0] if is_family_a else [3.0, 2.2, 2.6, 2.2]","[3.0, 2.2, 2.6]"
-src/detector_response.py,720,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.5, ""fraction_i131"": 0.5, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[0.5, 0.5, 0.0]"
-src/detector_response.py,724,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.6, ""fraction_i131"": 0.4, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[0.6, 0.4, 0.0]"
-src/detector_response.py,729,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.2, ""fraction_i131"": 0.5, ""fraction_co60"": 0.3, ""fraction_cs134"": 0.0}","[0.2, 0.5, 0.3]"
+src/baselines.py,224,PARAMETER_OR_CONSTANT,gross_pipe = Pipeline([,[10.0]
+src/baselines.py,230,PARAMETER_OR_CONSTANT,dose_pipe = Pipeline([,[10.0]
+src/baselines.py,237,PARAMETER_OR_CONSTANT,gross_pipe = Pipeline([,[1.0]
+src/baselines.py,242,PARAMETER_OR_CONSTANT,dose_pipe = Pipeline([,[1.0]
+src/baselines.py,459,PARAMETER_OR_CONSTANT,pipe = Pipeline([,"[0.02, 0.001, 1.0]"
+src/baselines.py,503,PARAMETER_OR_CONSTANT,pipe = Pipeline([,[1.0]
+src/detector_response.py,75,PARAMETER_OR_CONSTANT,"RADNET_WINDOWS_9: list[tuple[str, float, float]] = [","[0.0, 100.0, 100.0]"
+src/detector_response.py,89,PARAMETER_OR_CONSTANT,"NUCLIDE_GAMMA_LINES: dict[str, list[tuple[float, float]]] = {","[661.657, 0.851, 475.365]"
+src/detector_response.py,90,PARAMETER_OR_CONSTANT,"""Cs-137"": [","[661.657, 0.851]"
+src/detector_response.py,93,PARAMETER_OR_CONSTANT,"""Cs-134"": [","[475.365, 0.01479, 563.246]"
+src/detector_response.py,104,PARAMETER_OR_CONSTANT,"""I-131"": [","[80.185, 0.0262, 284.305]"
+src/detector_response.py,111,PARAMETER_OR_CONSTANT,"""Co-60"": [","[1173.228, 0.9985, 1332.492]"
+src/detector_response.py,115,PARAMETER_OR_CONSTANT,"""Te-132"": [","[49.72, 0.15, 228.16]"
+src/detector_response.py,119,PARAMETER_OR_CONSTANT,"""I-132"": [","[522.65, 0.16, 630.19]"
+src/detector_response.py,128,PARAMETER_OR_CONSTANT,"""Ru-103"": [","[497.085, 0.91, 610.333]"
+src/detector_response.py,132,PARAMETER_OR_CONSTANT,"""Zr-95"": [","[724.192, 0.4427, 756.725]"
+src/detector_response.py,136,PARAMETER_OR_CONSTANT,"""Nb-95"": [","[765.803, 0.9981]"
+src/detector_response.py,139,PARAMETER_OR_CONSTANT,"""Ba-140"": [","[162.66, 0.0622, 304.849]"
+src/detector_response.py,146,PARAMETER_OR_CONSTANT,"""La-140"": [","[328.762, 0.203, 487.021]"
+src/detector_response.py,155,PARAMETER_OR_CONSTANT,"""Pb-214"": [","[241.995, 0.0725, 295.223]"
+src/detector_response.py,161,PARAMETER_OR_CONSTANT,"""Bi-214"": [","[609.32, 0.4549, 768.36]"
+src/detector_response.py,178,PARAMETER_OR_CONSTANT,"[50.0, 80.0, 100.0, 150.0, 200.0, 300.0, 400.0, 500.0, 600.0, 662.0, 800.0, 1000.0, 1250.0, 1500.0, ","[50.0, 80.0, 100.0]"
+src/detector_response.py,182,PARAMETER_OR_CONSTANT,"[10.20, 2.82, 1.50, 0.470, 0.205, 0.0630, 0.0278, 0.0150, 0.0093, 0.0072, 0.0045, 0.0026, 0.0016, 0.","[10.2, 2.82, 1.5]"
+src/detector_response.py,186,PARAMETER_OR_CONSTANT,"[0.125, 0.122, 0.118, 0.109, 0.101, 0.0886, 0.0796, 0.0726, 0.0670, 0.0641, 0.0586, 0.0524, 0.0466, ","[0.125, 0.122, 0.118]"
+src/detector_response.py,190,PARAMETER_OR_CONSTANT,"[0.368, 0.202, 0.170, 0.138, 0.122, 0.104, 0.0928, 0.0845, 0.0780, 0.0747, 0.0684, 0.0615, 0.0550, 0","[0.368, 0.202, 0.17]"
+src/detector_response.py,671,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 1.0, ""fraction_i131"": 0.0, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[1.0, 0.0, 0.0]"
+src/detector_response.py,754,REAL_PHYSICS_CONSTANT,"centroid_kev = np.array([150.0, 300.0, 500.0, 700.0, 900.0, 1200.0, 1600.0, 2000.0], dtype=float)","[150.0, 300.0, 500.0]"
+src/detector_response.py,755,REAL_PHYSICS_CONSTANT,"icrp74_psv_cm2 = np.array([0.89, 1.80, 2.93, 3.92, 4.79, 5.85, 7.08, 8.15], dtype=float)","[0.89, 1.8, 2.93]"
+src/detector_response.py,802,PARAMETER_OR_CONSTANT,"empirical_fano_cpm = np.array([0.402, 0.680, 0.223, 0.170, 0.061, 0.140, 0.061, 0.027], dtype=float)","[0.402, 0.68, 0.223]"
+src/detector_response.py,675,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.0, ""fraction_i131"": 1.0, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[0.0, 1.0, 0.0]"
+src/detector_response.py,899,PARAMETER_OR_CONSTANT,row = {,"[0.0, 1.4, 1.8]"
+src/detector_response.py,685,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": f_cs137, ""fraction_i131"": f_i131, ""fraction_co60"": 0.0, ""fraction_cs134"": f",[0.0]
+src/detector_response.py,680,AUTHORIZED_CONFIG_GRID,"alpha_mix = [4.0, 3.0, 3.0] if is_family_a else [3.2, 2.8, 4.0]","[4.0, 3.0, 3.0]"
+src/detector_response.py,680,AUTHORIZED_CONFIG_GRID,"alpha_mix = [4.0, 3.0, 3.0] if is_family_a else [3.2, 2.8, 4.0]","[3.2, 2.8, 4.0]"
+src/detector_response.py,696,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.0, ""fraction_i131"": 0.0, ""fraction_co60"": 1.0, ""fraction_cs134"": 0.0}","[0.0, 0.0, 1.0]"
+src/detector_response.py,738,PARAMETER_OR_CONSTANT,"atten_jitter = np.exp(-np.array([0.04, 0.02, 0.01, 0.005, 0.003, 0.002, 0.001, 0.001]) * rng.normal(","[0.04, 0.02, 0.01]"
+src/detector_response.py,700,AUTHORIZED_CONFIG_GRID,"alpha_mix = [3.5, 2.5, 2.0, 2.0] if is_family_a else [3.0, 2.2, 2.6, 2.2]","[3.5, 2.5, 2.0]"
+src/detector_response.py,700,AUTHORIZED_CONFIG_GRID,"alpha_mix = [3.5, 2.5, 2.0, 2.0] if is_family_a else [3.0, 2.2, 2.6, 2.2]","[3.0, 2.2, 2.6]"
+src/detector_response.py,721,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.5, ""fraction_i131"": 0.5, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[0.5, 0.5, 0.0]"
+src/detector_response.py,725,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.6, ""fraction_i131"": 0.4, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[0.6, 0.4, 0.0]"
+src/detector_response.py,730,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.2, ""fraction_i131"": 0.5, ""fraction_co60"": 0.3, ""fraction_cs134"": 0.0}","[0.2, 0.5, 0.3]"
+src/download_prospective_2026.py,37,PARAMETER_OR_CONSTANT,"PROSPECTIVE_STATIONS: list[dict[str, Any]] = [","[33.56545, 38.84721, 32.7336]"
+src/download_prospective_2026.py,38,PARAMETER_OR_CONSTANT,{,"[33.56545, 86.7449]"
+src/download_prospective_2026.py,51,PARAMETER_OR_CONSTANT,{,"[38.84721, 77.03454]"
+src/download_prospective_2026.py,64,PARAMETER_OR_CONSTANT,{,"[32.7336, 117.1831]"
+src/download_prospective_2026.py,77,PARAMETER_OR_CONSTANT,{,"[32.89744, 97.02196]"
+src/download_prospective_2026.py,90,PARAMETER_OR_CONSTANT,{,"[27.96331, 82.54]"
+src/download_prospective_2026.py,103,PARAMETER_OR_CONSTANT,{,"[33.4278, 112.00365]"
+src/download_prospective_2026.py,116,PARAMETER_OR_CONSTANT,{,"[41.31186, 95.90186]"
+src/download_prospective_2026.py,129,PARAMETER_OR_CONSTANT,{,"[21.32402, 157.93946]"
+src/download_prospective_2026.py,142,PARAMETER_OR_CONSTANT,{,"[61.16916, 150.02771]"
+src/download_prospective_2026.py,155,PARAMETER_OR_CONSTANT,{,"[30.53782, 91.14681]"
+src/download_prospective_2026.py,168,PARAMETER_OR_CONSTANT,{,"[44.46825, 73.1499]"
+src/download_prospective_2026.py,557,PARAMETER_OR_CONSTANT,pooled_row = {,"[100.0, 0.0, 0.0]"
+src/download_prospective_2026.py,514,PARAMETER_OR_CONSTANT,row = {,"[100.0, 0.1, 0.1]"
+src/download_prospective_2026.py,403,PARAMETER_OR_CONSTANT,{,[0.0]
+src/evaluate_akkuyu_mersin_resa.py,162,PARAMETER_OR_CONSTANT,wx_meta = {,[0.1]
+src/evaluate_akkuyu_mersin_resa.py,413,PARAMETER_OR_CONSTANT,detectors = [,"[3.0, 3.0, 10.0]"
+src/evaluate_akkuyu_mersin_resa.py,512,PARAMETER_OR_CONSTANT,{,[3.0]
+src/evaluate_akkuyu_mersin_resa.py,461,PARAMETER_OR_CONSTANT,{,[12.0]
+src/evaluate_akkuyu_mersin_resa.py,481,PARAMETER_OR_CONSTANT,{,"[100.0, 100.0]"
 src/evaluate_baseline.py,94,PARAMETER_OR_CONSTANT,rules = [,"[3.0, 4.0, 5.0]"
 src/evaluate_baseline.py,95,PARAMETER_OR_CONSTANT,"{""rule_family"": ""Global Gross CPM Sigma"", ""param"": 3.0, ""code"": ""global_cpm_3s""},",[3.0]
 src/evaluate_baseline.py,96,PARAMETER_OR_CONSTANT,"{""rule_family"": ""Global Gross CPM Sigma"", ""param"": 4.0, ""code"": ""global_cpm_4s""},",[4.0]
@@ -95,71 +120,92 @@ src/evaluate_baseline.py,231,PARAMETER_OR_CONSTANT,"ax.set_xticks([3.0, 4.0, 5.0
 src/evaluate_baselines.py,92,PARAMETER_OR_CONSTANT,"DETECTION_TARGETS = [80.0, 90.0, 95.0]","[80.0, 90.0, 95.0]"
 src/evaluate_baselines.py,93,PARAMETER_OR_CONSTANT,"FA_BUDGETS = [5.0, 10.0, 50.0]","[5.0, 10.0, 50.0]"
 src/evaluate_baselines.py,328,PARAMETER_OR_CONSTANT,summary = {,"[0.0, 100.0, 100.0]"
-src/evaluate_baselines.py,839,PARAMETER_OR_CONSTANT,plot_specs = [,"[1.6, 1.6, 1.8]"
-src/evaluate_baselines.py,409,PARAMETER_OR_CONSTANT,val_data[st_id] = {,"[0.0, 0.0]"
-src/evaluate_baselines.py,418,PARAMETER_OR_CONSTANT,test_data[st_id] = {,"[0.0, 0.0]"
-src/evaluate_baselines.py,695,PARAMETER_OR_CONSTANT,roc_curve_rows.append({,"[100.0, 100.0]"
-src/evaluate_generalization.py,1440,AUTHORIZED_CONFIG_GRID,"for sid, color, lw, lbl in [","[2.4, 1.3, 1.3]"
-src/evaluate_generalization.py,440,PARAMETER_OR_CONSTANT,test_data[st_id] = {,"[0.0, 0.0]"
-src/evaluate_generalization.py,479,AUTHORIZED_CONFIG_GRID,"grid = np.unique(np.concatenate([np.linspace(0.50, 0.98, 49), np.linspace(0.981, 0.999, 37)]))","[0.5, 0.98, 0.981]"
-src/evaluate_generalization.py,237,PARAMETER_OR_CONSTANT,row.update({,"[1.0, 1.0]"
-src/evaluate_generalization.py,636,PARAMETER_OR_CONSTANT,cat_summary_rows.append({,[100.0]
-src/evaluate_generalization.py,910,PARAMETER_OR_CONSTANT,"for b_lbl, b_val in [(""Zero_Local_FA_Ceiling"", 0.0), (""Local_FA_Budget_1_per_yr"", 1.0), (""Local_FA_B","[0.0, 1.0, 5.0]"
-src/evaluate_generalization.py,1093,PARAMETER_OR_CONSTANT,hfa_rows.append({,[100.0]
-src/evaluate_generalization.py,1275,PARAMETER_OR_CONSTANT,temp_st_year_rows.append({,[100.0]
+src/evaluate_baselines.py,831,PARAMETER_OR_CONSTANT,plot_specs = [,"[1.6, 1.6, 1.8]"
+src/evaluate_baselines.py,413,PARAMETER_OR_CONSTANT,val_data[st_id] = {,"[0.0, 0.0]"
+src/evaluate_baselines.py,422,PARAMETER_OR_CONSTANT,test_data[st_id] = {,"[0.0, 0.0]"
+src/evaluate_baselines.py,687,PARAMETER_OR_CONSTANT,roc_curve_rows.append({,"[100.0, 100.0]"
+src/evaluate_generalization.py,1442,AUTHORIZED_CONFIG_GRID,"for sid, color, lw, lbl in [","[2.4, 1.3, 1.3]"
+src/evaluate_generalization.py,445,PARAMETER_OR_CONSTANT,test_data[st_id] = {,"[0.0, 0.0]"
+src/evaluate_generalization.py,470,AUTHORIZED_CONFIG_GRID,"grid = np.unique(np.concatenate([np.linspace(0.50, 0.98, 49), np.linspace(0.981, 0.999, 37)]))","[0.5, 0.98, 0.981]"
+src/evaluate_generalization.py,238,PARAMETER_OR_CONSTANT,row.update({,"[1.0, 1.0]"
+src/evaluate_generalization.py,626,PARAMETER_OR_CONSTANT,cat_summary_rows.append({,[100.0]
+src/evaluate_generalization.py,902,PARAMETER_OR_CONSTANT,"for b_lbl, b_val in [(""Zero_Local_FA_Ceiling"", 0.0), (""Local_FA_Budget_1_per_yr"", 1.0), (""Local_FA_B","[0.0, 1.0, 5.0]"
+src/evaluate_generalization.py,1087,PARAMETER_OR_CONSTANT,hfa_rows.append({,[100.0]
+src/evaluate_generalization.py,1277,PARAMETER_OR_CONSTANT,temp_st_year_rows.append({,[100.0]
+src/evaluate_hybrid_cascade.py,62,PARAMETER_OR_CONSTANT,"FA_BUDGETS = [5.0, 10.0]","[5.0, 10.0]"
+src/evaluate_hybrid_cascade.py,181,PARAMETER_OR_CONSTANT,summary = {,"[0.0, 100.0, 100.0]"
+src/evaluate_hybrid_cascade.py,242,AUTHORIZED_CONFIG_GRID,"for alpha in [0.30, 0.40, 0.50, 0.60, 0.70]:","[0.3, 0.4, 0.5]"
+src/evaluate_hybrid_cascade.py,326,PARAMETER_OR_CONSTANT,"for w_ml in [0.40, 0.50, 0.60, 0.70]:","[0.4, 0.5, 0.6]"
+src/evaluate_hybrid_cascade.py,253,PARAMETER_OR_CONSTANT,{,[1e-09]
+src/evaluate_hybrid_cascade.py,499,PARAMETER_OR_CONSTANT,"rows.append({**s_r3, ""scenario_group"": str(s_grp), ""n_plumes"": len(gdf), ""detection_pct"": round(100.",[100.0]
+src/evaluate_hybrid_cascade.py,565,PARAMETER_OR_CONSTANT,"rows.append({**s_res, ""scenario_group"": str(s_grp), ""n_plumes"": len(gdf), ""detection_pct"": round(100",[100.0]
+src/evaluate_hybrid_cascade.py,523,PARAMETER_OR_CONSTANT,"rows.append({**s_res, ""scenario_group"": str(s_grp), ""n_plumes"": len(gdf), ""detection_pct"": round(100",[100.0]
+src/evaluate_hybrid_cascade.py,546,PARAMETER_OR_CONSTANT,"rows.append({**s_res, ""scenario_group"": str(s_grp), ""n_plumes"": len(gdf), ""detection_pct"": round(100",[100.0]
+src/evaluate_prospective_2026.py,144,PARAMETER_OR_CONSTANT,return {,"[5.0, 10.0]"
+src/evaluate_prospective_2026.py,158,PARAMETER_OR_CONSTANT,return {,"[3.0, 10.0, 5.0]"
+src/evaluate_prospective_2026.py,484,PARAMETER_OR_CONSTANT,{,"[0.0, 100.0, 100.0]"
+src/evaluate_prospective_2026.py,531,PARAMETER_OR_CONSTANT,{,"[0.0, 100.0, 100.0]"
 src/evaluate_rain_masked_baseline.py,63,PARAMETER_OR_CONSTANT,series[st_id] = {,[0.0]
 src/evaluate_rain_masked_baseline.py,122,PARAMETER_OR_CONSTANT,rows.append({,"[0.0, 100.0, 100.0]"
-src/evaluate_real_event.py,90,AUTHORIZED_CONFIG_GRID,FROZEN_THRESHOLDS = {,"[0.8719, 0.8726, 0.9475]"
-src/evaluate_real_event.py,246,PARAMETER_OR_CONSTANT,return {,"[0.0, 2.5, 0.01344]"
-src/evaluate_real_event.py,251,PARAMETER_OR_CONSTANT,"""radon_washout_basis"": [0.48, 0.22, 0.12, 0.08, 0.04, 0.03, 0.02, 0.01],","[0.48, 0.22, 0.12]"
-src/evaluate_real_event.py,302,PARAMETER_OR_CONSTANT,"s_rn = np.array([0.48, 0.22, 0.12, 0.08, 0.04, 0.03, 0.02, 0.01])","[0.48, 0.22, 0.12]"
-src/evaluate_threshold_diagnosis.py,72,PARAMETER_OR_CONSTANT,"FA_BUDGETS_5 = [1.0, 2.0, 5.0, 10.0, 20.0]","[1.0, 2.0, 5.0]"
-src/evaluate_threshold_diagnosis.py,807,PARAMETER_OR_CONSTANT,configs = [,"[1.0, 2.0, 5.0]"
-src/evaluate_threshold_diagnosis.py,458,PARAMETER_OR_CONSTANT,"for op_label, tau_val in [","[5.0, 10.0, 0.95]"
-src/evaluate_threshold_diagnosis.py,114,PARAMETER_OR_CONSTANT,val_series[st_id] = pd.DataFrame({,"[0.0, 1.0, 0.0]"
-src/evaluate_threshold_diagnosis.py,125,PARAMETER_OR_CONSTANT,test_series[st_id] = pd.DataFrame({,"[0.0, 1.0, 0.0]"
-src/evaluate_threshold_diagnosis.py,809,PARAMETER_OR_CONSTANT,"(""Mild_Fission_Boost ({0:1, 1:2, 2:5})"", {0: 1.0, 1: 2.0, 2: 5.0}, None),","[1.0, 2.0, 5.0]"
-src/evaluate_threshold_diagnosis.py,810,PARAMETER_OR_CONSTANT,"(""Moderate_Fission_Boost ({0:1, 1:5, 2:15})"", {0: 1.0, 1: 5.0, 2: 15.0}, None),","[1.0, 5.0, 15.0]"
-src/evaluate_threshold_diagnosis.py,844,PARAMETER_OR_CONSTANT,rows.append({,[1e-09]
-src/evaluate_threshold_diagnosis.py,256,PARAMETER_OR_CONSTANT,"for tgt_pct, r_cal in [(90.0, r90), (95.0, r95)]:","[90.0, 95.0]"
-src/evaluate_threshold_diagnosis.py,595,PARAMETER_OR_CONSTANT,"for budget in [2.0, 5.0, 10.0, 20.0]:","[2.0, 5.0, 10.0]"
-src/evaluate_threshold_diagnosis.py,654,PARAMETER_OR_CONSTANT,"for budget in [2.0, 5.0, 10.0, 20.0]:","[2.0, 5.0, 10.0]"
-src/evaluate_threshold_diagnosis.py,666,PARAMETER_OR_CONSTANT,cal_comp_rows.append({,"[0.5, 0.5, 0.5]"
-src/evaluate_uncertainty.py,126,PARAMETER_OR_CONSTANT,specs = [,"[90.0, 90.0, 95.0]"
-src/evaluate_uncertainty.py,377,PARAMETER_OR_CONSTANT,"test_probs = [0.16, 0.16, 0.16, 0.17, 0.17, 0.06, 0.06, 0.06]","[0.16, 0.16, 0.16]"
-src/evaluate_uncertainty.py,839,PARAMETER_OR_CONSTANT,"det_err = [np.maximum(0.0, np.array(det_pt) - np.array(det_lo)), np.maximum(0.0, np.array(det_hi) - ","[0.0, 0.0]"
-src/evaluate_uncertainty.py,848,PARAMETER_OR_CONSTANT,"fa_err = [np.maximum(0.0, np.array(fa_pt) - np.array(fa_lo)), np.maximum(0.0, np.array(fa_hi) - np.a","[0.0, 0.0]"
-src/evaluate_uncertainty.py,581,PARAMETER_OR_CONSTANT,"for mode, tgt_val, op_label in [","[0.9, 0.95, 5.0]"
-src/evaluate_uncertainty.py,692,AUTHORIZED_CONFIG_GRID,"grid_c = np.unique(np.concatenate([np.linspace(0.50, 0.98, 49), np.linspace(0.981, 0.999, 37)]))","[0.5, 0.98, 0.981]"
-src/evaluate_uncertainty_protocol.py,381,PARAMETER_OR_CONSTANT,primary_eval_models = {,"[3.0, 3.0, 4.0]"
-src/evaluate_uncertainty_protocol.py,767,PARAMETER_OR_CONSTANT,model_eval_specs = [,"[3.0, 0.95, 0.95]"
-src/evaluate_uncertainty_protocol.py,867,PARAMETER_OR_CONSTANT,"for tgt_det in [0.90, 0.95, 0.98]:","[0.9, 0.95, 0.98]"
-src/evaluate_uncertainty_protocol.py,109,PARAMETER_OR_CONSTANT,pipe = Pipeline([,"[0.0001, 0.001]"
-src/evaluate_uncertainty_protocol.py,235,PARAMETER_OR_CONSTANT,test_series[st_id] = {,[0.0]
-src/evaluate_uncertainty_protocol.py,317,AUTHORIZED_CONFIG_GRID,thresholds = np.concatenate([,"[0.01, 0.95, 0.96]"
-src/evaluate_uncertainty_protocol.py,382,PARAMETER_OR_CONSTANT,"""Baseline: Global Dry 3-sigma"": {",[3.0]
-src/evaluate_uncertainty_protocol.py,387,PARAMETER_OR_CONSTANT,"""Baseline: Rolling 7d 3-sigma"": {",[3.0]
-src/evaluate_uncertainty_protocol.py,391,PARAMETER_OR_CONSTANT,"""Baseline: Rolling 7d 4-sigma"": {",[4.0]
-src/evaluate_uncertainty_protocol.py,395,PARAMETER_OR_CONSTANT,"""Baseline: Rolling 7d 5-sigma"": {",[5.0]
-src/evaluate_uncertainty_protocol.py,399,PARAMETER_OR_CONSTANT,"""Tier 1: Gross Radiation GBDT (95% target)"": {",[0.95]
-src/evaluate_uncertainty_protocol.py,404,PARAMETER_OR_CONSTANT,"""Tier 2: Radiation + Spectrometry GBDT (95% target)"": {",[0.95]
-src/evaluate_uncertainty_protocol.py,409,PARAMETER_OR_CONSTANT,"""Tier 3: Full Weather Fusion GBDT (95% target)"": {",[0.95]
-src/evaluate_uncertainty_protocol.py,414,PARAMETER_OR_CONSTANT,"""Tier 3: Full Weather Fusion GBDT (90% target)"": {",[0.9]
-src/evaluate_uncertainty_protocol.py,419,REAL_PHYSICS_CONSTANT,"""Tier 4: Physics-Motivated Nuclear GBDT (95% target)"": {",[0.95]
-src/evaluate_uncertainty_protocol.py,424,REAL_PHYSICS_CONSTANT,"""Tier 4: Physics-Motivated Nuclear GBDT (90% target)"": {",[0.9]
-src/evaluate_uncertainty_protocol.py,429,PARAMETER_OR_CONSTANT,"""Tier 3: Weather-Fused Neural Net (MLP) (95% target)"": {",[0.95]
-src/evaluate_uncertainty_protocol.py,673,PARAMETER_OR_CONSTANT,delay_records.append({,"[0.25, 0.75, 0.9]"
-src/evaluate_uncertainty_protocol.py,873,PARAMETER_OR_CONSTANT,mlp_comp_records.append({,[0.0]
-src/evaluate_uncertainty_protocol.py,319,PARAMETER_OR_CONSTANT,"np.array([0.96, 0.97, 0.98, 0.985, 0.990, 0.991, 0.992, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 0.","[0.96, 0.97, 0.98]"
-src/evaluate_uncertainty_protocol.py,691,PARAMETER_OR_CONSTANT,delay_records.append({,"[0.25, 0.75, 0.9]"
-src/evaluate_uncertainty_protocol.py,709,PARAMETER_OR_CONSTANT,delay_records.append({,"[0.25, 0.75, 0.9]"
-src/evaluate_uncertainty_protocol.py,727,PARAMETER_OR_CONSTANT,delay_records.append({,"[0.25, 0.75, 0.9]"
+src/evaluate_real_event.py,87,AUTHORIZED_CONFIG_GRID,SIGMA_THRESHOLDS = {,"[3.0, 3.0, 4.0]"
+src/evaluate_real_event.py,224,PARAMETER_OR_CONSTANT,return {,"[0.0, 2.5, 0.0]"
+src/evaluate_real_event.py,238,AUTHORIZED_CONFIG_GRID,"FROZEN_THRESHOLDS = {**load_fa_budget_thresholds(5.0), **SIGMA_THRESHOLDS}",[5.0]
+src/evaluate_real_event.py,229,PARAMETER_OR_CONSTANT,"""radon_washout_basis"": [0.48, 0.22, 0.12, 0.08, 0.04, 0.03, 0.02, 0.01],","[0.48, 0.22, 0.12]"
+src/evaluate_real_event.py,282,PARAMETER_OR_CONSTANT,"s_rn = np.array([0.48, 0.22, 0.12, 0.08, 0.04, 0.03, 0.02, 0.01])","[0.48, 0.22, 0.12]"
+src/evaluate_threshold_diagnosis.py,71,PARAMETER_OR_CONSTANT,"FA_BUDGETS_5 = [1.0, 2.0, 5.0, 10.0, 20.0]","[1.0, 2.0, 5.0]"
+src/evaluate_threshold_diagnosis.py,786,PARAMETER_OR_CONSTANT,configs = [,"[1.0, 2.0, 5.0]"
+src/evaluate_threshold_diagnosis.py,437,PARAMETER_OR_CONSTANT,"for op_label, tau_val in [","[5.0, 10.0, 0.95]"
+src/evaluate_threshold_diagnosis.py,95,PARAMETER_OR_CONSTANT,val_series[st_id] = pd.DataFrame({,"[0.0, 1.0, 0.0]"
+src/evaluate_threshold_diagnosis.py,106,PARAMETER_OR_CONSTANT,test_series[st_id] = pd.DataFrame({,"[0.0, 1.0, 0.0]"
+src/evaluate_threshold_diagnosis.py,788,PARAMETER_OR_CONSTANT,"(""Mild_Fission_Boost ({0:1, 1:2, 2:5})"", {0: 1.0, 1: 2.0, 2: 5.0}, None),","[1.0, 2.0, 5.0]"
+src/evaluate_threshold_diagnosis.py,789,PARAMETER_OR_CONSTANT,"(""Moderate_Fission_Boost ({0:1, 1:5, 2:15})"", {0: 1.0, 1: 5.0, 2: 15.0}, None),","[1.0, 5.0, 15.0]"
+src/evaluate_threshold_diagnosis.py,823,PARAMETER_OR_CONSTANT,rows.append({,[1e-09]
+src/evaluate_threshold_diagnosis.py,235,PARAMETER_OR_CONSTANT,"for tgt_pct, r_cal in [(90.0, r90), (95.0, r95)]:","[90.0, 95.0]"
+src/evaluate_threshold_diagnosis.py,574,PARAMETER_OR_CONSTANT,"for budget in [2.0, 5.0, 10.0, 20.0]:","[2.0, 5.0, 10.0]"
+src/evaluate_threshold_diagnosis.py,633,PARAMETER_OR_CONSTANT,"for budget in [2.0, 5.0, 10.0, 20.0]:","[2.0, 5.0, 10.0]"
+src/evaluate_threshold_diagnosis.py,645,PARAMETER_OR_CONSTANT,cal_comp_rows.append({,"[0.5, 0.5, 0.5]"
+src/evaluate_uncertainty.py,124,PARAMETER_OR_CONSTANT,specs = [,"[90.0, 90.0, 95.0]"
+src/evaluate_uncertainty.py,375,PARAMETER_OR_CONSTANT,"test_probs = [0.16, 0.16, 0.16, 0.17, 0.17, 0.06, 0.06, 0.06]","[0.16, 0.16, 0.16]"
+src/evaluate_uncertainty.py,818,PARAMETER_OR_CONSTANT,"det_err = [np.maximum(0.0, np.array(det_pt) - np.array(det_lo)), np.maximum(0.0, np.array(det_hi) - ","[0.0, 0.0]"
+src/evaluate_uncertainty.py,827,PARAMETER_OR_CONSTANT,"fa_err = [np.maximum(0.0, np.array(fa_pt) - np.array(fa_lo)), np.maximum(0.0, np.array(fa_hi) - np.a","[0.0, 0.0]"
+src/evaluate_uncertainty.py,565,PARAMETER_OR_CONSTANT,"for mode, tgt_val, op_label in [","[0.9, 0.95, 5.0]"
+src/evaluate_uncertainty.py,671,AUTHORIZED_CONFIG_GRID,"grid_c = np.unique(np.concatenate([np.linspace(0.50, 0.98, 49), np.linspace(0.981, 0.999, 37)]))","[0.5, 0.98, 0.981]"
+src/evaluate_uncertainty_protocol.py,369,PARAMETER_OR_CONSTANT,primary_eval_models = {,"[3.0, 3.0, 4.0]"
+src/evaluate_uncertainty_protocol.py,755,PARAMETER_OR_CONSTANT,model_eval_specs = [,"[3.0, 0.95, 0.95]"
+src/evaluate_uncertainty_protocol.py,855,PARAMETER_OR_CONSTANT,"for tgt_det in [0.90, 0.95, 0.98]:","[0.9, 0.95, 0.98]"
+src/evaluate_uncertainty_protocol.py,97,PARAMETER_OR_CONSTANT,pipe = Pipeline([,"[0.0001, 0.001]"
+src/evaluate_uncertainty_protocol.py,223,PARAMETER_OR_CONSTANT,test_series[st_id] = {,[0.0]
+src/evaluate_uncertainty_protocol.py,305,AUTHORIZED_CONFIG_GRID,thresholds = np.concatenate([,"[0.01, 0.95, 0.96]"
+src/evaluate_uncertainty_protocol.py,370,PARAMETER_OR_CONSTANT,"""Baseline: Global Dry 3-sigma"": {",[3.0]
+src/evaluate_uncertainty_protocol.py,375,PARAMETER_OR_CONSTANT,"""Baseline: Rolling 7d 3-sigma"": {",[3.0]
+src/evaluate_uncertainty_protocol.py,379,PARAMETER_OR_CONSTANT,"""Baseline: Rolling 7d 4-sigma"": {",[4.0]
+src/evaluate_uncertainty_protocol.py,383,PARAMETER_OR_CONSTANT,"""Baseline: Rolling 7d 5-sigma"": {",[5.0]
+src/evaluate_uncertainty_protocol.py,387,PARAMETER_OR_CONSTANT,"""Tier 1: Gross Radiation GBDT (95% target)"": {",[0.95]
+src/evaluate_uncertainty_protocol.py,392,PARAMETER_OR_CONSTANT,"""Tier 2: Radiation + Spectrometry GBDT (95% target)"": {",[0.95]
+src/evaluate_uncertainty_protocol.py,397,PARAMETER_OR_CONSTANT,"""Tier 3: Full Weather Fusion GBDT (95% target)"": {",[0.95]
+src/evaluate_uncertainty_protocol.py,402,PARAMETER_OR_CONSTANT,"""Tier 3: Full Weather Fusion GBDT (90% target)"": {",[0.9]
+src/evaluate_uncertainty_protocol.py,407,REAL_PHYSICS_CONSTANT,"""Tier 4: Physics-Motivated Nuclear GBDT (95% target)"": {",[0.95]
+src/evaluate_uncertainty_protocol.py,412,REAL_PHYSICS_CONSTANT,"""Tier 4: Physics-Motivated Nuclear GBDT (90% target)"": {",[0.9]
+src/evaluate_uncertainty_protocol.py,417,PARAMETER_OR_CONSTANT,"""Tier 3: Weather-Fused Neural Net (MLP) (95% target)"": {",[0.95]
+src/evaluate_uncertainty_protocol.py,661,PARAMETER_OR_CONSTANT,delay_records.append({,"[0.25, 0.75, 0.9]"
+src/evaluate_uncertainty_protocol.py,861,PARAMETER_OR_CONSTANT,mlp_comp_records.append({,[0.0]
+src/evaluate_uncertainty_protocol.py,307,PARAMETER_OR_CONSTANT,"np.array([0.96, 0.97, 0.98, 0.985, 0.990, 0.991, 0.992, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 0.","[0.96, 0.97, 0.98]"
+src/evaluate_uncertainty_protocol.py,679,PARAMETER_OR_CONSTANT,delay_records.append({,"[0.25, 0.75, 0.9]"
+src/evaluate_uncertainty_protocol.py,697,PARAMETER_OR_CONSTANT,delay_records.append({,"[0.25, 0.75, 0.9]"
+src/evaluate_uncertainty_protocol.py,715,PARAMETER_OR_CONSTANT,delay_records.append({,"[0.25, 0.75, 0.9]"
+src/export_dashboard_replays.py,298,PARAMETER_OR_CONSTANT,payload = {,"[3.0, 10.0, 10.0]"
+src/export_dashboard_replays.py,300,AUTHORIZED_CONFIG_GRID,"""thresholds"": {","[3.0, 10.0, 10.0]"
+src/export_dashboard_replays.py,308,PARAMETER_OR_CONSTANT,"""scenarios"": [",[0.0]
+src/export_dashboard_replays.py,217,PARAMETER_OR_CONSTANT,{,"[100.0, 100.0]"
+src/export_dashboard_replays.py,267,PARAMETER_OR_CONSTANT,{,"[3.0, 10.0]"
+src/export_dashboard_replays.py,357,PARAMETER_OR_CONSTANT,{,[0.0]
+src/feature_engineering.py,37,PARAMETER_OR_CONSTANT,"FILTER_DROP_THRESHOLD_CPM = {""dc_washington"": -250.0}",[250.0]
 src/fit_rain_event_decay.py,89,PARAMETER_OR_CONSTANT,return {,[1.0]
 src/fit_rain_event_decay.py,74,PARAMETER_OR_CONSTANT,"t_hours = np.array([0.0, 1.0, 2.0, 3.0], dtype=float)","[0.0, 1.0, 2.0]"
-src/fit_rain_event_decay.py,291,PARAMETER_OR_CONSTANT,"return {""best_beta"": 0.65, ""r_corr_at_best_beta"": np.nan, ""r_corr_at_0p65"": np.nan, ""scale_k_cpm"": n",[0.65]
-src/fit_rain_event_decay.py,363,PARAMETER_OR_CONSTANT,row = {,"[0.65, 0.65]"
-src/fit_rain_event_decay.py,202,PARAMETER_OR_CONSTANT,"t_vec = np.array([0.0, 1.0, 2.0, 3.0], dtype=float)","[0.0, 1.0, 2.0]"
-src/fit_rain_event_decay.py,231,PARAMETER_OR_CONSTANT,events.append({,"[0.8, 1.6, 0.15]"
+src/fit_rain_event_decay.py,292,PARAMETER_OR_CONSTANT,"return {""best_beta"": 0.65, ""r_corr_at_best_beta"": np.nan, ""r_corr_at_0p65"": np.nan, ""scale_k_cpm"": n",[0.65]
+src/fit_rain_event_decay.py,364,PARAMETER_OR_CONSTANT,row = {,"[0.65, 0.65]"
+src/fit_rain_event_decay.py,203,PARAMETER_OR_CONSTANT,"t_vec = np.array([0.0, 1.0, 2.0, 3.0], dtype=float)","[0.0, 1.0, 2.0]"
+src/fit_rain_event_decay.py,232,PARAMETER_OR_CONSTANT,events.append({,"[0.8, 1.6, 0.15]"
 src/generalization_tampa.py,252,PARAMETER_OR_CONSTANT,summary = {,[100.0]
 src/generalization_tampa.py,421,PARAMETER_OR_CONSTANT,np.concatenate([,"[0.3, 0.99, 0.9]"
 src/generalization_tampa.py,424,PARAMETER_OR_CONSTANT,"[float(np.max(p_valid)) + 1e-5],",[1e-05]
@@ -189,17 +235,19 @@ src/nuclear_physics.py,453,REAL_PHYSICS_CONSTANT,"[0.04, 0.12, 0.54, 0.30],  # R
 src/nuclear_physics.py,454,REAL_PHYSICS_CONSTANT,"[0.02, 0.03, 0.25, 0.70],  # R07: Co-60 1173/1332 keV & Cs-134 1168/1365 keV","[0.02, 0.03, 0.25]"
 src/nuclear_physics.py,455,PARAMETER_OR_CONSTANT,"[0.02, 0.03, 0.20, 0.75],  # R08: Co-60 high-energy tail","[0.02, 0.03, 0.2]"
 src/nuclear_physics.py,456,PARAMETER_OR_CONSTANT,"[0.02, 0.03, 0.20, 0.75],  # R09","[0.02, 0.03, 0.2]"
+src/online_gain_drift_monitor.py,226,PARAMETER_OR_CONSTANT,return {,"[0.0, 100.0]"
+src/online_gain_drift_monitor.py,179,AUTHORIZED_CONFIG_GRID,"loso_grid = np.unique(np.concatenate([np.linspace(0.50, 0.98, 49), np.linspace(0.981, 0.999, 37)]))","[0.5, 0.98, 0.981]"
 src/operating_threshold.py,39,AUTHORIZED_CONFIG_GRID,THRESHOLD_GRID = np.concatenate([,"[0.01, 0.95, 0.96]"
 src/operating_threshold.py,41,PARAMETER_OR_CONSTANT,"[0.96, 0.97, 0.98, 0.985, 0.990, 0.991, 0.992, 0.993, 0.994,","[0.96, 0.97, 0.98]"
 src/operating_threshold.py,45,AUTHORIZED_CONFIG_GRID,FINE_THRESHOLD_GRID = np.unique(np.concatenate([,"[0.01, 0.9, 0.901]"
-src/operating_threshold.py,361,PARAMETER_OR_CONSTANT,return {,"[0.0, 0.0, 0.0]"
+src/operating_threshold.py,374,PARAMETER_OR_CONSTANT,return {,"[0.0, 0.0, 0.0]"
 src/plot_baseline_timeline.py,37,AUTHORIZED_CONFIG_GRID,"fig, axes = plt.subplots(2, 1, figsize=(14, 8), sharex=True, gridspec_kw={""height_ratios"": [2.5, 1]}",[2.5]
 src/plot_baseline_timeline.py,37,AUTHORIZED_CONFIG_GRID,"fig, axes = plt.subplots(2, 1, figsize=(14, 8), sharex=True, gridspec_kw={""height_ratios"": [2.5, 1]}",[2.5]
 src/plot_environmental_engineering_synthesis.py,24,PARAMETER_OR_CONSTANT,plt.rcParams.update({,"[10.5, 11.5, 9.5]"
 src/plot_environmental_engineering_synthesis.py,44,AUTHORIZED_CONFIG_GRID,"gs = GridSpec(3, 2, figure=fig, height_ratios=[1.0, 1.1, 1.1], hspace=0.38, wspace=0.24)","[1.0, 1.1, 1.1]"
-src/plot_model_evaluation.py,345,PARAMETER_OR_CONSTANT,"ax4.set_yticks([0.55, 1.55])","[0.55, 1.55]"
-src/plot_model_evaluation.py,294,AUTHORIZED_CONFIG_GRID,"fig, axes = plt.subplots(4, 1, figsize=(14, 11), sharex=True, gridspec_kw={""height_ratios"": [1, 1.8,","[1.8, 1.8, 1.2]"
-src/plot_model_evaluation.py,294,AUTHORIZED_CONFIG_GRID,"fig, axes = plt.subplots(4, 1, figsize=(14, 11), sharex=True, gridspec_kw={""height_ratios"": [1, 1.8,","[1.8, 1.8, 1.2]"
+src/plot_model_evaluation.py,348,PARAMETER_OR_CONSTANT,"ax4.set_yticks([0.55, 1.55])","[0.55, 1.55]"
+src/plot_model_evaluation.py,297,AUTHORIZED_CONFIG_GRID,"fig, axes = plt.subplots(4, 1, figsize=(14, 11), sharex=True, gridspec_kw={""height_ratios"": [1, 1.8,","[1.8, 1.8, 1.2]"
+src/plot_model_evaluation.py,297,AUTHORIZED_CONFIG_GRID,"fig, axes = plt.subplots(4, 1, figsize=(14, 11), sharex=True, gridspec_kw={""height_ratios"": [1, 1.8,","[1.8, 1.8, 1.2]"
 src/plot_rain_events.py,72,AUTHORIZED_CONFIG_GRID,"fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(12, 10), sharex=True, gridspec_kw={""height_ratios",[1.5]
 src/plot_rain_events.py,72,AUTHORIZED_CONFIG_GRID,"fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(12, 10), sharex=True, gridspec_kw={""height_ratios",[1.5]
 src/plot_rigorous_evaluation.py,30,PARAMETER_OR_CONSTANT,plt.rcParams.update({,"[2.0, 0.35]"
@@ -221,50 +269,107 @@ src/plot_synthetic_injections.py,289,AUTHORIZED_CONFIG_GRID,"fig, axes = plt.sub
 src/plot_synthetic_injections.py,289,AUTHORIZED_CONFIG_GRID,"fig, axes = plt.subplots(4, 1, figsize=(14, 12), sharex=True, gridspec_kw={""height_ratios"": [1, 2.2,","[2.2, 1.8, 1.8]"
 src/plot_uncertainty_evaluation.py,25,PARAMETER_OR_CONSTANT,plt.rcParams.update({,"[2.0, 0.35]"
 src/plot_uncertainty_evaluation.py,230,PARAMETER_OR_CONSTANT,model_specs = [,"[3.0, 2.5, 2.2]"
-src/stage2_nuclear_tests.py,59,PARAMETER_OR_CONSTANT,"STAGE2_DETECTION_TARGETS = [80.0, 90.0, 95.0]","[80.0, 90.0, 95.0]"
-src/stage2_nuclear_tests.py,60,PARAMETER_OR_CONSTANT,"STAGE2_FA_BUDGETS = [1.0, 2.0, 5.0, 10.0, 50.0]","[1.0, 2.0, 5.0]"
-src/stage2_nuclear_tests.py,157,PARAMETER_OR_CONSTANT,"k_candidates = [0.5, 1.0, 1.5, 2.0, 2.5]","[0.5, 1.0, 1.5]"
-src/stage2_nuclear_tests.py,405,PARAMETER_OR_CONSTANT,scenario_rows.append({,[100.0]
-src/synthetic_injection.py,72,PARAMETER_OR_CONSTANT,STATIONS = [,"[300.0, 250.0, 300.0]"
-src/synthetic_injection.py,81,PARAMETER_OR_CONSTANT,DOSE_COUPLING_SLOPES = {,"[0.01389, 0.01668, 0.02359]"
-src/synthetic_injection.py,73,PARAMETER_OR_CONSTANT,"{""id"": ""al_birmingham"", ""name"": ""Birmingham, AL"", ""drop_thresh"": -300.0},",[300.0]
-src/synthetic_injection.py,74,PARAMETER_OR_CONSTANT,"{""id"": ""dc_washington"", ""name"": ""Washington, DC"", ""drop_thresh"": -250.0},",[250.0]
-src/synthetic_injection.py,75,PARAMETER_OR_CONSTANT,"{""id"": ""ca_san_diego"", ""name"": ""San Diego, CA"", ""drop_thresh"": -300.0},",[300.0]
-src/synthetic_injection.py,76,PARAMETER_OR_CONSTANT,"{""id"": ""tx_dallas"", ""name"": ""Dallas, TX"", ""drop_thresh"": -300.0},",[300.0]
-src/synthetic_injection.py,77,PARAMETER_OR_CONSTANT,"{""id"": ""fl_tampa"", ""name"": ""Tampa, FL"", ""drop_thresh"": -300.0},",[300.0]
-src/synthetic_injection.py,215,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 1.0, ""fraction_i131"": 0.0, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[1.0, 0.0, 0.0]"
-src/synthetic_injection.py,214,PARAMETER_OR_CONSTANT,"w = np.array([comp[0], comp[1], comp[2], p_r05, tail_r06, tail_r07, tail_r08, 0.0])",[0.0]
-src/synthetic_injection.py,224,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.0, ""fraction_i131"": 1.0, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[0.0, 1.0, 0.0]"
-src/synthetic_injection.py,213,PARAMETER_OR_CONSTANT,"comp = rng.dirichlet([2.5, 2.0, 2.0]) * rem","[2.5, 2.0, 2.0]"
-src/synthetic_injection.py,223,PARAMETER_OR_CONSTANT,"w = np.array([comp_r02, p_r03, p_r04, comp_r05, tail_r06, tail_r07, tail_r08, 0.0])",[0.0]
-src/synthetic_injection.py,236,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.40, ""fraction_i131"": 0.30, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.30}","[0.4, 0.3, 0.0]"
-src/synthetic_injection.py,235,PARAMETER_OR_CONSTANT,"w = np.array([comp[0], p_r03 + comp[1], comp[2], p_r05, p_r06, p_r07_cs134, tail_r08, 0.0])",[0.0]
-src/synthetic_injection.py,245,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.0, ""fraction_i131"": 0.0, ""fraction_co60"": 1.0, ""fraction_cs134"": 0.0}","[0.0, 0.0, 1.0]"
-src/synthetic_injection.py,256,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.35, ""fraction_i131"": 0.25, ""fraction_co60"": 0.20, ""fraction_cs134"": 0.20}","[0.35, 0.25, 0.2]"
-src/synthetic_injection.py,234,PARAMETER_OR_CONSTANT,"comp = rng.dirichlet([2.5, 2.0, 2.0]) * rem","[2.5, 2.0, 2.0]"
-src/synthetic_injection.py,244,PARAMETER_OR_CONSTANT,"w = np.array([comp[0], comp[1], comp[2], comp[3], comp[4], p_r07, tail_high, 0.0])",[0.0]
-src/synthetic_injection.py,255,PARAMETER_OR_CONSTANT,"w = np.array([comp[0], p_r03, comp[1], p_r05, comp[2], p_r07, tail_high, 0.0])",[0.0]
-src/synthetic_injection.py,749,PARAMETER_OR_CONSTANT,entry = {,"[700.0, 1200.0]"
-src/synthetic_injection.py,802,PARAMETER_OR_CONSTANT,entry = {,"[250.0, 600.0]"
-src/synthetic_injection.py,243,PARAMETER_OR_CONSTANT,"comp = rng.dirichlet([2.0, 2.0, 2.0, 2.0, 1.5]) * rem","[2.0, 2.0, 2.0]"
-src/synthetic_injection.py,254,PARAMETER_OR_CONSTANT,"comp = rng.dirichlet([2.0, 2.0, 2.0, 1.5]) * rem","[2.0, 2.0, 2.0]"
-src/train_and_evaluate_models.py,362,PARAMETER_OR_CONSTANT,"for base_rule, k_val in [","[3.0, 4.0, 5.0]"
-src/train_and_evaluate_models.py,411,PARAMETER_OR_CONSTANT,"target_det_rates = [0.90, 0.95, 0.98]","[0.9, 0.95, 0.98]"
-src/train_and_evaluate_rigorous.py,82,AUTHORIZED_CONFIG_GRID,THRESHOLD_GRID = np.concatenate([,"[0.01, 0.95, 0.96]"
-src/train_and_evaluate_rigorous.py,479,PARAMETER_OR_CONSTANT,"targets = [0.90, 0.95, 0.98]","[0.9, 0.95, 0.98]"
-src/train_and_evaluate_rigorous.py,687,PARAMETER_OR_CONSTANT,comparisons = [,"[95.0, 95.0, 90.0]"
-src/train_and_evaluate_rigorous.py,948,PARAMETER_OR_CONSTANT,"matched_levels = [80.0, 85.0, 90.0, 92.0, 95.0]","[80.0, 85.0, 90.0]"
-src/train_and_evaluate_rigorous.py,1161,PARAMETER_OR_CONSTANT,"for factor in [0.80, 0.90, 1.00, 1.10, 1.20]:","[0.8, 0.9, 1.0]"
-src/train_and_evaluate_rigorous.py,1247,PARAMETER_OR_CONSTANT,"for delta in [-0.10, -0.05, 0.00, +0.05, +0.10]:","[0.0, 0.1, 0.05]"
-src/train_and_evaluate_rigorous.py,157,PARAMETER_OR_CONSTANT,pipe = Pipeline([,"[0.0001, 0.001]"
-src/train_and_evaluate_rigorous.py,372,PARAMETER_OR_CONSTANT,test_series[st_id] = {,[0.0]
-src/train_and_evaluate_rigorous.py,890,PARAMETER_OR_CONSTANT,"for tgt in [90.0, 95.0, 98.0]:","[90.0, 95.0, 98.0]"
-src/train_and_evaluate_rigorous.py,84,PARAMETER_OR_CONSTANT,"np.array([0.96, 0.97, 0.98, 0.985, 0.990, 0.991, 0.992, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 0.","[0.96, 0.97, 0.98]"
-src/train_and_evaluate_rigorous.py,507,AUTHORIZED_CONFIG_GRID,"tier_seed_episodes = {(t, tgt): np.zeros((len(SEEDS), n_station_months)) for t in tier_configs for t","[90.0, 95.0, 98.0]"
-src/train_and_evaluate_rigorous.py,508,AUTHORIZED_CONFIG_GRID,"tier_seed_det = {(t, tgt): np.zeros((len(SEEDS), len(test_inj_slices))) for t in tier_configs for tg","[90.0, 95.0, 98.0]"
-src/train_and_evaluate_rigorous.py,509,AUTHORIZED_CONFIG_GRID,"tier_seed_del = {(t, tgt): np.full((len(SEEDS), len(test_inj_slices)), np.nan) for t in tier_configs","[90.0, 95.0, 98.0]"
-src/train_and_evaluate_rigorous.py,721,PARAMETER_OR_CONSTANT,stat_records.append({,"[0.05, 0.05]"
-src/train_and_evaluate_rigorous.py,1229,PARAMETER_OR_CONSTANT,sens_records.append({,[1.0]
+src/spectroscopic_probe_adapter.py,46,PARAMETER_OR_CONSTANT,"NARROW_ROIS_12: list[tuple[str, float, float]] = [","[100.0, 260.0, 335.0]"
+src/spectroscopic_probe_adapter.py,61,PARAMETER_OR_CONSTANT,"PROBE_PROFILES: dict[str, dict[str, Any]] = {","[7.0, 3.0, 1.5]"
+src/spectroscopic_probe_adapter.py,70,PARAMETER_OR_CONSTANT,"""nai_radnet_8bin"": {",[7.0]
+src/spectroscopic_probe_adapter.py,78,PARAMETER_OR_CONSTANT,"""labr3_spectrotracer"": {",[3.0]
+src/spectroscopic_probe_adapter.py,86,PARAMETER_OR_CONSTANT,"""czt_highres"": {",[1.5]
+src/spectroscopic_probe_adapter.py,147,PARAMETER_OR_CONSTANT,"coeffs: list[float] = [0.0, 3.0, 0.0]","[0.0, 3.0, 0.0]"
+src/spectroscopic_probe_adapter.py,396,PARAMETER_OR_CONSTANT,return {,[0.5]
+src/spectroscopic_probe_adapter.py,585,PARAMETER_OR_CONSTANT,nuclide_classes = [,"[1.0, 1.0, 1.0]"
+src/spectroscopic_probe_adapter.py,288,PARAMETER_OR_CONSTANT,"for e_self, frac in [(789.0, 0.34), (1435.8, 0.66)]:","[789.0, 0.34, 1435.8]"
+src/spectroscopic_probe_adapter.py,298,PARAMETER_OR_CONSTANT,"r12 = _bin_spectrum_to_windows(spec, [0.0, 2.5, 0.0], [(lo, hi) for _, lo, hi in NARROW_ROIS_12])","[0.0, 2.5, 0.0]"
+src/spectroscopic_probe_adapter.py,331,PARAMETER_OR_CONSTANT,cand12 = {,"[1.0, 1.0, 1.0]"
+src/spectroscopic_probe_adapter.py,433,PARAMETER_OR_CONSTANT,"coeffs = [0.0, 2.5, 0.0]","[0.0, 2.5, 0.0]"
+src/spectroscopic_probe_adapter.py,543,PARAMETER_OR_CONSTANT,"rn_nai = _build_theoretical_continuous_spectrum({""Pb-214"": 0.45, ""Bi-214"": 0.55}, fwhm_662_pct=7.0, ","[0.45, 0.55]"
+src/spectroscopic_probe_adapter.py,554,PARAMETER_OR_CONSTANT,"{""I-131"": 0.45, ""Cs-137"": 0.30, ""Cs-134"": 0.25}, fwhm_662_pct=3.0, total_excess_cpm=850.0, la138_sel","[0.45, 0.3, 0.25]"
+src/spectroscopic_probe_adapter.py,556,PARAMETER_OR_CONSTANT,"rn_labr3 = _build_theoretical_continuous_spectrum({""Pb-214"": 0.45, ""Bi-214"": 0.55}, fwhm_662_pct=3.0","[0.45, 0.55]"
+src/spectroscopic_probe_adapter.py,557,PARAMETER_OR_CONSTANT,"bg_labr3 = _build_theoretical_continuous_spectrum({""Pb-214"": 0.10, ""Bi-214"": 0.12}, fwhm_662_pct=3.0","[0.1, 0.12]"
+src/spectroscopic_probe_adapter.py,568,PARAMETER_OR_CONSTANT,"{""Ba-140"": 0.35, ""La-140"": 0.65}, fwhm_662_pct=3.0, total_excess_cpm=650.0, la138_self_cpm=45.0","[0.35, 0.65]"
+src/spectroscopic_probe_adapter.py,634,PARAMETER_OR_CONSTANT,cand8 = {,"[2.5, 2.5, 2.5]"
+src/spectroscopic_probe_adapter.py,186,PARAMETER_OR_CONSTANT,"if len(counts) == 8 and coeffs == [0.0, 3.0, 0.0]:","[0.0, 3.0, 0.0]"
+src/spectroscopic_probe_adapter.py,330,PARAMETER_OR_CONSTANT,"rn12_tmpl = _narrow_roi_template({""Pb-214"": 0.45, ""Bi-214"": 0.55}, fwhm)","[0.45, 0.55]"
+src/spectroscopic_probe_adapter.py,586,PARAMETER_OR_CONSTANT,"(""I-131"", {""I-131"": 1.0}),",[1.0]
+src/spectroscopic_probe_adapter.py,587,PARAMETER_OR_CONSTANT,"(""Cs-137"", {""Cs-137"": 1.0}),",[1.0]
+src/spectroscopic_probe_adapter.py,588,PARAMETER_OR_CONSTANT,"(""Co-60"", {""Co-60"": 1.0}),",[1.0]
+src/spectroscopic_probe_adapter.py,589,PARAMETER_OR_CONSTANT,"(""Reactor_Mix"", {""I-131"": 0.45, ""Cs-137"": 0.30, ""Cs-134"": 0.25}),","[0.45, 0.3, 0.25]"
+src/spectroscopic_probe_adapter.py,590,PARAMETER_OR_CONSTANT,"(""Ba-140/La-140"", {""Ba-140"": 0.35, ""La-140"": 0.65}),","[0.35, 0.65]"
+src/spectroscopic_probe_adapter.py,599,PARAMETER_OR_CONSTANT,"rn_unit_1024 = _build_theoretical_continuous_spectrum({""Pb-214"": 0.45, ""Bi-214"": 0.55}, fwhm_662_pct","[0.45, 0.55]"
+src/spectroscopic_probe_adapter.py,600,PARAMETER_OR_CONSTANT,"bg8_ref = _bin_spectrum_to_windows(bg_shape, [0.0, 2.5, 0.0], RADNET_8_EDGES)","[0.0, 2.5, 0.0]"
+src/spectroscopic_probe_adapter.py,601,PARAMETER_OR_CONSTANT,"bg12_ref = _bin_spectrum_to_windows(bg_shape, [0.0, 2.5, 0.0], [(lo, hi) for _, lo, hi in NARROW_ROI","[0.0, 2.5, 0.0]"
+src/spectroscopic_probe_adapter.py,603,PARAMETER_OR_CONSTANT,"rn8_vec = _bin_spectrum_to_windows(rn_unit_1024, [0.0, 2.5, 0.0], RADNET_8_EDGES)","[0.0, 2.5, 0.0]"
+src/spectroscopic_probe_adapter.py,605,PARAMETER_OR_CONSTANT,"rn12_vec = _narrow_roi_template({""Pb-214"": 0.45, ""Bi-214"": 0.55}, fwhm)","[0.45, 0.55]"
+src/spectroscopic_probe_adapter.py,704,PARAMETER_OR_CONSTANT,rows.append({,"[0.0, 40.0, 40.0]"
+src/spectroscopic_probe_adapter.py,201,PARAMETER_OR_CONSTANT,"if len(counts) == 8 and coeffs == [0.0, 3.0, 0.0]:","[0.0, 3.0, 0.0]"
+src/spectroscopic_probe_adapter.py,325,PARAMETER_OR_CONSTANT,"rn12_tmpl = _narrow_roi_template({""Pb-214"": 0.45, ""Bi-214"": 0.55}, fwhm)","[0.45, 0.55]"
+src/spectroscopic_probe_adapter.py,332,PARAMETER_OR_CONSTANT,"""I-131"": _narrow_roi_template({""I-131"": 1.0}, fwhm),",[1.0]
+src/spectroscopic_probe_adapter.py,333,PARAMETER_OR_CONSTANT,"""Cs-137"": _narrow_roi_template({""Cs-137"": 1.0}, fwhm),",[1.0]
+src/spectroscopic_probe_adapter.py,334,PARAMETER_OR_CONSTANT,"""Co-60"": _narrow_roi_template({""Co-60"": 1.0}, fwhm),",[1.0]
+src/spectroscopic_probe_adapter.py,335,PARAMETER_OR_CONSTANT,"""Reactor_Mix"": _narrow_roi_template({""I-131"": 0.45, ""Cs-137"": 0.30, ""Cs-134"": 0.25}, fwhm),","[0.45, 0.3, 0.25]"
+src/spectroscopic_probe_adapter.py,336,PARAMETER_OR_CONSTANT,"""Ba-140/La-140"": _narrow_roi_template({""Ba-140"": 0.35, ""La-140"": 0.65}, fwhm),","[0.35, 0.65]"
+src/spectroscopic_probe_adapter.py,635,PARAMETER_OR_CONSTANT,"""I-131"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""I-131"": 1.0}, fwhm, total",[2.5]
+src/spectroscopic_probe_adapter.py,636,PARAMETER_OR_CONSTANT,"""Cs-137"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""Cs-137"": 1.0}, fwhm, tot",[2.5]
+src/spectroscopic_probe_adapter.py,637,PARAMETER_OR_CONSTANT,"""Co-60"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""Co-60"": 1.0}, fwhm, total",[2.5]
+src/spectroscopic_probe_adapter.py,638,PARAMETER_OR_CONSTANT,"""Reactor_Mix"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""I-131"": 0.45, ""Cs-1",[2.5]
+src/spectroscopic_probe_adapter.py,639,PARAMETER_OR_CONSTANT,"""Ba-140/La-140"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""Ba-140"": 0.15, ""L",[2.5]
+src/spectroscopic_probe_adapter.py,646,PARAMETER_OR_CONSTANT,"eff_nw = {""Ba-140"": 0.15, ""La-140"": 0.85} if cls_name == ""Ba-140/La-140"" else nw","[0.15, 0.85]"
+src/spectroscopic_probe_adapter.py,635,PARAMETER_OR_CONSTANT,"""I-131"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""I-131"": 1.0}, fwhm, total",[1.0]
+src/spectroscopic_probe_adapter.py,636,PARAMETER_OR_CONSTANT,"""Cs-137"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""Cs-137"": 1.0}, fwhm, tot",[1.0]
+src/spectroscopic_probe_adapter.py,637,PARAMETER_OR_CONSTANT,"""Co-60"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""Co-60"": 1.0}, fwhm, total",[1.0]
+src/spectroscopic_probe_adapter.py,638,PARAMETER_OR_CONSTANT,"""Reactor_Mix"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""I-131"": 0.45, ""Cs-1","[0.45, 0.3, 0.25]"
+src/spectroscopic_probe_adapter.py,639,PARAMETER_OR_CONSTANT,"""Ba-140/La-140"": _bin_spectrum_to_windows(_build_theoretical_continuous_spectrum({""Ba-140"": 0.15, ""L","[0.15, 0.85]"
+src/spectroscopic_probe_adapter.py,616,PARAMETER_OR_CONSTANT,"r8 = _bin_spectrum_to_windows(obs_t, [0.0, 2.5, 0.0], RADNET_8_EDGES)","[0.0, 2.5, 0.0]"
+src/spectroscopic_probe_adapter.py,622,PARAMETER_OR_CONSTANT,"r12 = _bin_spectrum_to_windows(obs_t, [0.0, 2.5, 0.0], [(lo, hi) for _, lo, hi in NARROW_ROIS_12])","[0.0, 2.5, 0.0]"
+src/spectroscopic_probe_adapter.py,659,PARAMETER_OR_CONSTANT,"r8 = _bin_spectrum_to_windows(obs_t, [0.0, 2.5, 0.0], RADNET_8_EDGES)","[0.0, 2.5, 0.0]"
+src/spectroscopic_probe_adapter.py,682,PARAMETER_OR_CONSTANT,"r12 = _bin_spectrum_to_windows(obs_t, [0.0, 2.5, 0.0], [(lo, hi) for _, lo, hi in NARROW_ROIS_12])","[0.0, 2.5, 0.0]"
+src/stage2_nuclear_tests.py,58,PARAMETER_OR_CONSTANT,"STAGE2_DETECTION_TARGETS = [80.0, 90.0, 95.0]","[80.0, 90.0, 95.0]"
+src/stage2_nuclear_tests.py,59,PARAMETER_OR_CONSTANT,"STAGE2_FA_BUDGETS = [1.0, 2.0, 5.0, 10.0, 50.0]","[1.0, 2.0, 5.0]"
+src/stage2_nuclear_tests.py,156,PARAMETER_OR_CONSTANT,"k_candidates = [0.5, 1.0, 1.5, 2.0, 2.5]","[0.5, 1.0, 1.5]"
+src/stage2_nuclear_tests.py,390,PARAMETER_OR_CONSTANT,scenario_rows.append({,[100.0]
+src/stage3_nuclide_attribution.py,115,PARAMETER_OR_CONSTANT,return {,"[0.0, 1.0, 0.0]"
+src/stage3_nuclide_attribution.py,191,PARAMETER_OR_CONSTANT,"elem_fracs = {""Radon"": 1.0, ""I-131"": 0.0, ""Cs-137"": 0.0, ""Cs-134"": 0.0, ""Co-60"": 0.0}","[1.0, 0.0, 0.0]"
+src/stage3_nuclide_attribution.py,120,PARAMETER_OR_CONSTANT,"""elemental_fractions"": {""Radon"": 1.0, ""I-131"": 0.0, ""Cs-137"": 0.0, ""Cs-134"": 0.0, ""Co-60"": 0.0},","[1.0, 0.0, 0.0]"
+src/stage3_nuclide_attribution.py,273,PARAMETER_OR_CONSTANT,"cands = np.quantile(clean_llrs + plume_llrs, np.linspace(0.05, 0.95, 60)) if (clean_llrs and plume_l",[15.0]
+src/stage3_nuclide_attribution.py,439,PARAMETER_OR_CONSTANT,{,"[0.0, 100.0]"
+src/synthetic_injection.py,67,PARAMETER_OR_CONSTANT,STATIONS = [,"[300.0, 250.0, 300.0]"
+src/synthetic_injection.py,68,PARAMETER_OR_CONSTANT,"{""id"": ""al_birmingham"", ""name"": ""Birmingham, AL"", ""drop_thresh"": -300.0},",[300.0]
+src/synthetic_injection.py,69,PARAMETER_OR_CONSTANT,"{""id"": ""dc_washington"", ""name"": ""Washington, DC"", ""drop_thresh"": -250.0},",[250.0]
+src/synthetic_injection.py,70,PARAMETER_OR_CONSTANT,"{""id"": ""ca_san_diego"", ""name"": ""San Diego, CA"", ""drop_thresh"": -300.0},",[300.0]
+src/synthetic_injection.py,71,PARAMETER_OR_CONSTANT,"{""id"": ""tx_dallas"", ""name"": ""Dallas, TX"", ""drop_thresh"": -300.0},",[300.0]
+src/synthetic_injection.py,72,PARAMETER_OR_CONSTANT,"{""id"": ""fl_tampa"", ""name"": ""Tampa, FL"", ""drop_thresh"": -300.0},",[300.0]
+src/synthetic_injection.py,191,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 1.0, ""fraction_i131"": 0.0, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[1.0, 0.0, 0.0]"
+src/synthetic_injection.py,190,PARAMETER_OR_CONSTANT,"w = np.array([comp[0], comp[1], comp[2], p_r05, tail_r06, tail_r07, tail_r08, 0.0])",[0.0]
+src/synthetic_injection.py,200,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.0, ""fraction_i131"": 1.0, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.0}","[0.0, 1.0, 0.0]"
+src/synthetic_injection.py,189,PARAMETER_OR_CONSTANT,"comp = rng.dirichlet([2.5, 2.0, 2.0]) * rem","[2.5, 2.0, 2.0]"
+src/synthetic_injection.py,199,PARAMETER_OR_CONSTANT,"w = np.array([comp_r02, p_r03, p_r04, comp_r05, tail_r06, tail_r07, tail_r08, 0.0])",[0.0]
+src/synthetic_injection.py,212,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.40, ""fraction_i131"": 0.30, ""fraction_co60"": 0.0, ""fraction_cs134"": 0.30}","[0.4, 0.3, 0.0]"
+src/synthetic_injection.py,211,PARAMETER_OR_CONSTANT,"w = np.array([comp[0], p_r03 + comp[1], comp[2], p_r05, p_r06, p_r07_cs134, tail_r08, 0.0])",[0.0]
+src/synthetic_injection.py,221,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.0, ""fraction_i131"": 0.0, ""fraction_co60"": 1.0, ""fraction_cs134"": 0.0}","[0.0, 0.0, 1.0]"
+src/synthetic_injection.py,232,PARAMETER_OR_CONSTANT,"nuc = {""fraction_cs137"": 0.35, ""fraction_i131"": 0.25, ""fraction_co60"": 0.20, ""fraction_cs134"": 0.20}","[0.35, 0.25, 0.2]"
+src/synthetic_injection.py,210,PARAMETER_OR_CONSTANT,"comp = rng.dirichlet([2.5, 2.0, 2.0]) * rem","[2.5, 2.0, 2.0]"
+src/synthetic_injection.py,220,PARAMETER_OR_CONSTANT,"w = np.array([comp[0], comp[1], comp[2], comp[3], comp[4], p_r07, tail_high, 0.0])",[0.0]
+src/synthetic_injection.py,231,PARAMETER_OR_CONSTANT,"w = np.array([comp[0], p_r03, comp[1], p_r05, comp[2], p_r07, tail_high, 0.0])",[0.0]
+src/synthetic_injection.py,740,PARAMETER_OR_CONSTANT,entry = {,"[700.0, 1200.0]"
+src/synthetic_injection.py,793,PARAMETER_OR_CONSTANT,entry = {,"[250.0, 600.0]"
+src/synthetic_injection.py,219,PARAMETER_OR_CONSTANT,"comp = rng.dirichlet([2.0, 2.0, 2.0, 2.0, 1.5]) * rem","[2.0, 2.0, 2.0]"
+src/synthetic_injection.py,230,PARAMETER_OR_CONSTANT,"comp = rng.dirichlet([2.0, 2.0, 2.0, 1.5]) * rem","[2.0, 2.0, 2.0]"
+src/train_and_evaluate_models.py,350,PARAMETER_OR_CONSTANT,"for base_rule, k_val in [","[3.0, 4.0, 5.0]"
+src/train_and_evaluate_models.py,399,PARAMETER_OR_CONSTANT,"target_det_rates = [0.90, 0.95, 0.98]","[0.9, 0.95, 0.98]"
+src/train_and_evaluate_rigorous.py,83,AUTHORIZED_CONFIG_GRID,THRESHOLD_GRID = np.concatenate([,"[0.01, 0.95, 0.96]"
+src/train_and_evaluate_rigorous.py,467,PARAMETER_OR_CONSTANT,"targets = [0.90, 0.95, 0.98]","[0.9, 0.95, 0.98]"
+src/train_and_evaluate_rigorous.py,677,PARAMETER_OR_CONSTANT,comparisons = [,"[95.0, 95.0, 90.0]"
+src/train_and_evaluate_rigorous.py,938,PARAMETER_OR_CONSTANT,"matched_levels = [80.0, 85.0, 90.0, 92.0, 95.0]","[80.0, 85.0, 90.0]"
+src/train_and_evaluate_rigorous.py,1151,PARAMETER_OR_CONSTANT,"for factor in [0.80, 0.90, 1.00, 1.10, 1.20]:","[0.8, 0.9, 1.0]"
+src/train_and_evaluate_rigorous.py,1236,PARAMETER_OR_CONSTANT,"for delta in [-0.10, -0.05, 0.00, +0.05, +0.10]:","[0.0, 0.1, 0.05]"
+src/train_and_evaluate_rigorous.py,144,PARAMETER_OR_CONSTANT,pipe = Pipeline([,"[0.0001, 0.001]"
+src/train_and_evaluate_rigorous.py,360,PARAMETER_OR_CONSTANT,test_series[st_id] = {,[0.0]
+src/train_and_evaluate_rigorous.py,880,PARAMETER_OR_CONSTANT,"for tgt in [90.0, 95.0, 98.0]:","[90.0, 95.0, 98.0]"
+src/train_and_evaluate_rigorous.py,85,PARAMETER_OR_CONSTANT,"np.array([0.96, 0.97, 0.98, 0.985, 0.990, 0.991, 0.992, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 0.","[0.96, 0.97, 0.98]"
+src/train_and_evaluate_rigorous.py,495,AUTHORIZED_CONFIG_GRID,"tier_seed_episodes = {(t, tgt): np.zeros((len(SEEDS), n_station_months)) for t in tier_configs for t","[90.0, 95.0, 98.0]"
+src/train_and_evaluate_rigorous.py,496,AUTHORIZED_CONFIG_GRID,"tier_seed_det = {(t, tgt): np.zeros((len(SEEDS), len(test_inj_slices))) for t in tier_configs for tg","[90.0, 95.0, 98.0]"
+src/train_and_evaluate_rigorous.py,497,AUTHORIZED_CONFIG_GRID,"tier_seed_del = {(t, tgt): np.full((len(SEEDS), len(test_inj_slices)), np.nan) for t in tier_configs","[90.0, 95.0, 98.0]"
+src/train_and_evaluate_rigorous.py,711,PARAMETER_OR_CONSTANT,stat_records.append({,"[0.05, 0.05]"
+src/train_and_evaluate_rigorous.py,1219,PARAMETER_OR_CONSTANT,sens_records.append({,[1.0]
 src/uncertainty.py,312,PARAMETER_OR_CONSTANT,return {,"[0.0, 0.0, 0.0]"
 src/uncertainty.py,669,PARAMETER_OR_CONSTANT,rows.append({,"[100.0, 92.5, 98.0]"
 src/uncertainty.py,456,PARAMETER_OR_CONSTANT,res.update({,"[0.0, 0.0, 0.0]"

@@ -13,7 +13,7 @@ def test_full_plan_has_no_unresolved_generated_dependencies(tmp_path):
     assert runner.missing_inputs(runner.build_plan(), root=tmp_path) == {}
     names = [step.script for step in runner.build_plan()]
     assert names.index("download_pilot_data.py") < names.index("parse_stations.py")
-    assert names.index("compute_train_only_baselines.py") < names.index("synthetic_injection.py")
+    assert names.index("compute_train_only_baselines.py") < names.index("artifact_tests.py")
     assert names.index("train_and_evaluate_rigorous.py") < names.index("plot_model_evaluation.py")
 
 
@@ -56,3 +56,22 @@ def test_runner_cli_from_another_directory(tmp_path, args, code):
         assert "compute_train_only_baselines.py" in result.stdout
         assert "Plan only" in result.stdout
         assert "Pipeline complete" not in result.stdout
+
+
+def test_every_planned_script_exists():
+    for step in runner.build_plan():
+        assert (runner.ROOT / step.folder / step.script).is_file(), step.script
+
+
+def test_parallel_run_respects_dependencies_and_resume_skips(tmp_path, capsys):
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.py").write_text("from pathlib import Path\nPath('a.txt').write_text('1')", encoding="utf-8")
+    (tmp_path / "src" / "b.py").write_text(
+        "from pathlib import Path\nPath('b.txt').write_text(Path('a.txt').read_text() + '2')", encoding="utf-8"
+    )
+    steps = [runner.Step("a.py", outputs=("a.txt",)), runner.Step("b.py", ("a.txt",), ("b.txt",))]
+    assert runner.execute_plan(steps, root=tmp_path, jobs=3) == 0
+    assert (tmp_path / "b.txt").read_text() == "12"
+    capsys.readouterr()
+    assert runner.execute_plan(steps, root=tmp_path, jobs=3, resume=True) == 0
+    assert capsys.readouterr().out.count("up to date") == 2

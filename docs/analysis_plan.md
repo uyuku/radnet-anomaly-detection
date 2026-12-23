@@ -2,6 +2,9 @@
 
 **Timestamp & Pre-Specification Note:** This statistical analysis plan was written and committed prior to running the Phase 5 resampling, paired comparison, and multi-catalog variance decomposition scripts (`src/uncertainty.py`, `src/evaluate_uncertainty.py`).
 
+
+**Amendment, December 23, 2026.** The analysis was repeated after program errors were corrected (see `CHANGELOG.md`). Splits, endpoints and decision rules are unchanged. Four exploratory comparisons of Sections 2A and 2B were skipped by the first version of the script because of a wrong detector name; they are now included, so the Holm correction covers more tests. The results of the first run were known when the analysis was repeated. The prospective period is January 1 to November 24, 2026.
+
 ---
 
 ## 1. Primary Pre-Specified Hypothesis & Endpoint
@@ -22,10 +25,7 @@
 ### Important Methodological Caveat: Non-Matched Nature of Validation Targets
 > [!NOTE]
 > **Validation Calibration vs. Test Matching:** While this primary comparison was pre-specified prior to test evaluation, empirical testing reveals that validation detection targets do NOT produce matched test detection due to out-of-sample domain and noise shift (Family A analytic validation plumes vs. Family B Monte Carlo test plumes with Gamma-Poisson counting noise).
-> Specifically, at the pre-specified 90% validation target:
-> - `Tier 4` achieves **96.5% test detection** at **9.87 false alarms/station-year**.
-> - `B4c` achieves **70.0% test detection** at **0.74 false alarms/station-year**.
-> Because the test detection rates diverge by 26.5 percentage points, this pre-specified comparison is inherently unmatched on the test split.
+> At the pre-specified 90% validation target the two detectors reach clearly different test detection rates (`data/processed/baseline_matched_detection_table.csv`), so this pre-specified comparison is not matched on the test split.
 > A complementary **post-hoc matched analysis** evaluating full test ROC curves, matched test FA budgets (5, 10, 50 FA/yr), and matched test detection rates is provided in `docs/post_hoc_matched_analysis.md` and `data/processed/post_hoc_matched_test_table.csv`. Note that thresholds chosen from test scores represent post-hoc theoretical ceilings and are not deployable operational operating points.
 
 ---

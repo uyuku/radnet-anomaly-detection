@@ -49,6 +49,19 @@ FINE_THRESHOLD_GRID = np.unique(np.concatenate([
 ]))
 
 
+def load_fa_budget_thresholds(budget: float = 5.0) -> dict[str, float]:
+    """
+    Returns {tier name: threshold} at a validation false-alarm budget, averaged over 20 seeds,
+    from the table that `evaluate_threshold_diagnosis.py` writes.
+    """
+    path = Path("data/processed/benchmark_fa_budget_operating_points.csv")
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found. Run: python src/evaluate_threshold_diagnosis.py")
+    table = pd.read_csv(path)
+    rows = table[np.isclose(table["fa_budget_per_yr"], budget)]
+    return dict(zip(rows["tier_name"], rows["threshold_tau_mean"].astype(float)))
+
+
 def build_rank_threshold_grid(
     series: dict[str, pd.DataFrame],
     n_quantiles: int = 1500,

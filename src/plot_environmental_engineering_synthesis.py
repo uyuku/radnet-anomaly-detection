@@ -249,6 +249,7 @@ def generate_engineering_synthesis_figure():
     t1_row = agg_df[(agg_df["tier_name"] == "Tier 1 (Gross)") & (agg_df["target_detection_pct"] == 95.0)].iloc[0]
     t2_row = agg_df[(agg_df["tier_name"] == "Tier 2 (Spectral)") & (agg_df["target_detection_pct"] == 95.0)].iloc[0]
     t3_row = agg_df[(agg_df["tier_name"] == "Tier 3 (Weather Fusion)") & (agg_df["target_detection_pct"] == 95.0)].iloc[0]
+    t4_row = agg_df[(agg_df["tier_name"] == "Tier 4 (Physics-Motivated Nuclear)") & (agg_df["target_detection_pct"] == 95.0)].iloc[0]
     mlp_row = agg_df[(agg_df["tier_name"] == "Tier 3 MLP") & (agg_df["target_detection_pct"] == 95.0)].iloc[0]
 
     methods = [
@@ -257,9 +258,10 @@ def generate_engineering_synthesis_figure():
         "Tier 1\nGross GBDT",
         "Tier 2\nSpectral GBDT",
         "Tier 3\nWeather Fusion",
+        "Tier 4\nNuclear GBDT",
     ]
     x_m = np.arange(len(methods))
-    w_bar = 0.36
+    w_bar = 0.34
 
     fa_rates = [
         float(r3_row["false_alarms_per_year"]),
@@ -267,6 +269,7 @@ def generate_engineering_synthesis_figure():
         float(t1_row["fa_per_year_mean"]),
         float(t2_row["fa_per_year_mean"]),
         float(t3_row["fa_per_year_mean"]),
+        float(t4_row["fa_per_year_mean"]),
     ]
     det_rates = [
         float(r3_row["detection_rate_pct"]),
@@ -274,6 +277,7 @@ def generate_engineering_synthesis_figure():
         float(t1_row["det_total_mean"]),
         float(t2_row["det_total_mean"]),
         float(t3_row["det_total_mean"]),
+        float(t4_row["det_total_mean"]),
     ]
 
     b_fa = ax_t3_perf.bar(x_m - w_bar / 2, fa_rates, w_bar, label="False Alarms / Station-Yr (Clean Data)", color="#ef4444", alpha=0.85, edgecolor="black", lw=0.6)
@@ -346,12 +350,16 @@ def generate_engineering_synthesis_figure():
 
     card2 = patches.FancyBboxPatch((2, 4), 96, 44, boxstyle="round,pad=0.8", ec="#10b981", fc="#ecfdf5", lw=1.5)
     ax_t3_matrix.add_patch(card2)
-    ax_t3_matrix.text(5, 41, "Tier 3 Weather-Aware GBDT Fusion — OPERATIONAL SOLUTION", fontweight="bold", color="#065f46", fontsize=9.5)
+    ax_t3_matrix.text(5, 41, "Tier 4 Weather & Nuclear Physics Fusion — OPERATIONAL SOLUTION", fontweight="bold", color="#065f46", fontsize=9.5)
+    t4_fa = float(t4_row["fa_per_year_mean"])
+    t4_det = float(t4_row["det_total_mean"])
+    t4_med_delay = float(t4_row["median_delay_mean"])
+    fa_red_vs_r3_t4 = (float(r3_row["false_alarms_per_year"]) - t4_fa) / float(r3_row["false_alarms_per_year"]) * 100.0
     ax_t3_matrix.text(5, 30,
-        f"• Feature Fusion: Integrates NaI(Tl) R02--R09 spectral ratios + precipitation rate + 3h/6h/24h rain.\n"
-        f"• Discrimination: Recognizes Bi-214 photopeaks coincident with rain as benign natural radon washout.\n"
-        f"• False Alarm Suppression: {t3_rain_pct:.1f}% rain-coincident alarms; {t3_fa:.2f} FA/yr ({fa_red_vs_r3:.1f}% below 3σ, {fa_red_vs_t2:.1f}% below Tier 2).\n"
-        f"• Plume Sensitivity: Preserves {t3_det:.1f}% detection ({t3_med_delay:.1f} h median delay); outperforms MLP ({mlp_fa:.1f} FA/yr).",
+        f"• Joint Fusion: Integrates NaI(Tl) spectra + weather memory + Bateman ODE residuals.\n"
+        f"• Discrimination: Separates natural radon washout from fission products via decay kinetics.\n"
+        f"• False Alarm Suppression: Cuts false alarms to {t4_fa:.2f} FA/yr ({fa_red_vs_r3_t4:.1f}% reduction vs. 3σ baseline).\n"
+        f"• Plume Sensitivity: Preserves {t4_det:.1f}% detection ({t4_med_delay:.1f} h median delay); outclasses classical models.",
         fontsize=8.5, color="#1f2937", va="top"
     )
 

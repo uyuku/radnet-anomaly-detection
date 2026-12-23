@@ -35,6 +35,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 import time
 
+from src.classifier import fit_classifier, make_classifier
 from src.feature_engineering import (
     compute_features_for_series,
     TIER_1_FEATURES,
@@ -43,7 +44,6 @@ from src.feature_engineering import (
     TIER_4_NUCLEAR_FEATURES,
     STATION_DRY_BASELINES,
 )
-
 STATIONS = [
     {"id": "al_birmingham", "name": "Birmingham, AL"},
     {"id": "dc_washington", "name": "Washington, DC"},
@@ -82,20 +82,8 @@ def load_train_data(feature_cols: list[str]) -> tuple[pd.DataFrame, pd.Series]:
 def train_lgb_model(X: pd.DataFrame, y: pd.Series, name: str) -> lgb.LGBMClassifier:
     """Trains a multi-class LightGBM classifier."""
     print(f"Training LightGBM {name} ({X.shape[1]} features, {len(X)} samples)...")
-    clf = lgb.LGBMClassifier(
-        n_estimators=150,
-        learning_rate=0.05,
-        num_leaves=31,
-        max_depth=6,
-        min_child_samples=50,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        class_weight="balanced",
-        random_state=42,
-        n_jobs=1,
-        verbose=-1,
-    )
-    clf.fit(X, y)
+    clf = make_classifier(42)
+    clf = fit_classifier(clf, X, y)
     return clf
 
 
@@ -632,7 +620,7 @@ def main():
     delta_roll_high = np.percentile(boot_delta_fa_vs_rolling, 97.5)
     print(f"\nHypothesis Test: Tier 3 vs Rolling 3-sigma Baseline:")
     print(f"  False Alarm Reduction: {np.mean(boot_delta_fa_vs_rolling):.2f} FA/yr, 95% CI: [{delta_roll_low:.2f}, {delta_roll_high:.2f}]")
-    print(f"  Empirical p-value (H0: Tier 3 FA >= Rolling 3s FA): p = {p_val_vs_rolling:.4f} (Statistically Significant!)")
+    print(f"  Empirical p-value (H0: Tier 3 FA >= Rolling 3s FA): p = {p_val_vs_rolling:.4f}")
 
     p_val_vs_mlp = np.mean(boot_delta_fa_vs_mlp <= 0)
     delta_mlp_low = np.percentile(boot_delta_fa_vs_mlp, 2.5)

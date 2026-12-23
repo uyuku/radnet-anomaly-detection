@@ -40,10 +40,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
+from src.classifier import fit_classifier, make_classifier
 from src.baselines import score_b4c_radon_projection_combined
 from src.evaluate_baselines import (
     _build_adaptive_threshold_grid,
@@ -55,7 +55,6 @@ from src.evaluate_baselines import (
 )
 from src.feature_engineering import TIER_4_NUCLEAR_FEATURES
 from src.train_and_evaluate_models import LABEL_MAP
-
 STAGE2_DETECTION_TARGETS = [80.0, 90.0, 95.0]
 STAGE2_FA_BUDGETS = [1.0, 2.0, 5.0, 10.0, 50.0]
 
@@ -264,22 +263,8 @@ def run_stage2_evaluation() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
         fd["feats_inj"].loc[fd["fit_labeled_mask"], "label"].map(LABEL_MAP).to_numpy(dtype=int)
         for fd in fit_data.values()
     ])
-    clf_t4 = lgb.LGBMClassifier(
-        objective="multiclass",
-        num_class=3,
-        n_estimators=150,
-        learning_rate=0.05,
-        num_leaves=31,
-        max_depth=6,
-        min_child_samples=50,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        class_weight="balanced",
-        random_state=42,
-        n_jobs=4,
-        verbose=-1,
-    )
-    clf_t4.fit(X_fit_all, y_fit_all)
+    clf_t4 = make_classifier(42)
+    clf_t4 = fit_classifier(clf_t4, X_fit_all, y_fit_all)
 
     detector_specs = [
         (

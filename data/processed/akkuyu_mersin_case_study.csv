@@ -1,0 +1,36 @@
+detector_id,detector_name,scenario_group,n_plumes,detection_pct,det_le_12h_pct,median_delay_hours,clean_fa_episodes,clean_fa_per_yr,rain_coincident_fa_pct,stage3_first6h_top1_pct,stage3_first6h_top2_pct,stage3_full_top1_pct,stage3_full_top2_pct,n_hours_2023_2026,era5_total_precip_mm,era5_wet_hours_ge_0p1,era5_max_1h_mm,corr_temp_vs_mersin_ghcnh,corr_slp_vs_mersin_ghcnh,corr_temp_vs_silifke_isd,corr_precip24h_vs_mersin_synop
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),ALL_POOLED,80,68.75,63.75,5.0,65.0,16.77,56.8,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),S1_Dry_Single_Nuclide,20,90.0,85.0,3.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),S2_Rain_Coincident,20,80.0,80.0,3.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),S3_Low_Level_Prolonged,20,25.0,20.0,10.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),S4_Complex_Reactor_Mix,20,80.0,70.0,7.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_B4c_10FA,Stage 1 (B4c): Spectral Radon Projection (@10 FA),ALL_POOLED,80,95.0,93.75,4.0,0.0,0.0,0.0,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_B4c_10FA,Stage 1 (B4c): Spectral Radon Projection (@10 FA),S1_Dry_Single_Nuclide,20,100.0,100.0,3.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_B4c_10FA,Stage 1 (B4c): Spectral Radon Projection (@10 FA),S2_Rain_Coincident,20,95.0,95.0,4.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_B4c_10FA,Stage 1 (B4c): Spectral Radon Projection (@10 FA),S3_Low_Level_Prolonged,20,85.0,80.0,6.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_B4c_10FA,Stage 1 (B4c): Spectral Radon Projection (@10 FA),S4_Complex_Reactor_Mix,20,100.0,100.0,4.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_5FA,Stage 1+2 Combined Physical Rules (@5 FA),ALL_POOLED,80,85.0,83.75,6.0,0.0,0.0,0.0,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_5FA,Stage 1+2 Combined Physical Rules (@5 FA),S1_Dry_Single_Nuclide,20,100.0,100.0,5.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_5FA,Stage 1+2 Combined Physical Rules (@5 FA),S2_Rain_Coincident,20,80.0,75.0,5.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_5FA,Stage 1+2 Combined Physical Rules (@5 FA),S3_Low_Level_Prolonged,20,65.0,65.0,6.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_5FA,Stage 1+2 Combined Physical Rules (@5 FA),S4_Complex_Reactor_Mix,20,95.0,95.0,6.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_10FA,Stage 1+2 Combined Physical Rules (@10 FA),ALL_POOLED,80,96.25,92.5,4.0,0.0,0.0,0.0,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_10FA,Stage 1+2 Combined Physical Rules (@10 FA),S1_Dry_Single_Nuclide,20,100.0,100.0,3.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_10FA,Stage 1+2 Combined Physical Rules (@10 FA),S2_Rain_Coincident,20,95.0,95.0,4.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_10FA,Stage 1+2 Combined Physical Rules (@10 FA),S3_Low_Level_Prolonged,20,90.0,75.0,6.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Stage1_Stage2_10FA,Stage 1+2 Combined Physical Rules (@10 FA),S4_Complex_Reactor_Mix,20,100.0,100.0,4.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Local168h_Transit_Tier4_10FA,Local-168h Transit Tier 4 GBDT (@10 FA),ALL_POOLED,80,97.5,96.25,2.0,122.0,31.47,19.5,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Local168h_Transit_Tier4_10FA,Local-168h Transit Tier 4 GBDT (@10 FA),S1_Dry_Single_Nuclide,20,100.0,100.0,1.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Local168h_Transit_Tier4_10FA,Local-168h Transit Tier 4 GBDT (@10 FA),S2_Rain_Coincident,20,100.0,95.0,2.5,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Local168h_Transit_Tier4_10FA,Local-168h Transit Tier 4 GBDT (@10 FA),S3_Low_Level_Prolonged,20,90.0,90.0,3.5,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Local168h_Transit_Tier4_10FA,Local-168h Transit Tier 4 GBDT (@10 FA),S4_Complex_Reactor_Mix,20,100.0,100.0,1.5,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_5FA,Hybrid H1 Local-168h (@5 FA),ALL_POOLED,80,97.5,96.25,2.0,122.0,31.47,19.5,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_5FA,Hybrid H1 Local-168h (@5 FA),S1_Dry_Single_Nuclide,20,100.0,100.0,1.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_5FA,Hybrid H1 Local-168h (@5 FA),S2_Rain_Coincident,20,100.0,95.0,2.5,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_5FA,Hybrid H1 Local-168h (@5 FA),S3_Low_Level_Prolonged,20,90.0,90.0,3.5,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_5FA,Hybrid H1 Local-168h (@5 FA),S4_Complex_Reactor_Mix,20,100.0,100.0,1.5,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_10FA,Hybrid H1 Local-168h (@10 FA),ALL_POOLED,80,97.5,96.25,2.0,122.0,31.47,19.5,89.74,100.0,96.15,100.0,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_10FA,Hybrid H1 Local-168h (@10 FA),S1_Dry_Single_Nuclide,20,100.0,100.0,1.0,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_10FA,Hybrid H1 Local-168h (@10 FA),S2_Rain_Coincident,20,100.0,95.0,2.5,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_10FA,Hybrid H1 Local-168h (@10 FA),S3_Low_Level_Prolonged,20,90.0,90.0,3.5,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894
+Hybrid_H1_Local168h_10FA,Hybrid H1 Local-168h (@10 FA),S4_Complex_Reactor_Mix,20,100.0,100.0,1.5,,,,,,,,34152,2100.5,2531,19.0,0.9701,0.993,0.9796,0.4894

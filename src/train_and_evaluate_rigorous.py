@@ -57,6 +57,8 @@ import scipy.stats as stats
 import time
 import json
 
+from src.classifier import fit_classifier, fit_seeds, make_classifier
+from src.frame_store import FrameStore
 from src.feature_engineering import (
     compute_features_for_series,
     TIER_1_FEATURES,
@@ -66,7 +68,6 @@ from src.feature_engineering import (
     TIER_4_NUCLEAR_FEATURES,
     STATION_DRY_BASELINES,
 )
-
 STATIONS = [
     {"id": "al_birmingham", "name": "Birmingham, AL"},
     {"id": "dc_washington", "name": "Washington, DC"},
@@ -129,22 +130,8 @@ def load_dataset_folds(feature_cols: list[str], holdout_id: str = None) -> tuple
 
 def train_lgb(X: pd.DataFrame, y: pd.Series, seed: int) -> lgb.LGBMClassifier:
     """Trains LightGBM classifier with fixed seed."""
-    clf = lgb.LGBMClassifier(
-        n_estimators=150,
-        learning_rate=0.05,
-        num_leaves=31,
-        max_depth=6,
-        min_child_samples=50,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        class_weight="balanced",
-        random_state=seed,
-        deterministic=True,
-        force_row_wise=True,
-        n_jobs=1,
-        verbose=-1,
-    )
-    clf.fit(X, y)
+    clf = make_classifier(seed)
+    clf = fit_classifier(clf, X, y)
     return clf
 
 
@@ -281,7 +268,7 @@ def event_bootstrap_detection(
     return round(det_ci_low, 1), round(det_ci_high, 1), round(del_ci_low, 1), round(del_ci_high, 1)
 
 
-def main():
+def main(store: FrameStore):
     t_start = time.time()
     print("=" * 80)
     print("RIGOROUS MULTI-SEED EVALUATION WITH CAUSAL VALIDATION TUNING (20 SEEDS)")
@@ -325,6 +312,7 @@ def main():
         # without late-2022 synthetic training injections bleeding into early 2023.
         feats_tr_inj = compute_features_for_series(df_tr_raw, st_id, use_injected=True)
         feats_tr_cln = compute_features_for_series(df_tr_raw, st_id, use_injected=False)
+        feats_tr_inj = store.put(feats_tr_inj)
         tr_valid = feats_tr_inj["has_radnet_obs"] & feats_tr_inj["rad_complete_channels"] & (feats_tr_inj["label"].isin(LABEL_MAP.keys()))
         _TRAIN_FEATS_CACHE[st_id] = (
             feats_tr_inj,
@@ -335,8 +323,8 @@ def main():
         m_val = ((df_tr_raw["dt"] >= "2021-01-01") & (df_tr_raw["dt"] < "2023-01-01")).values
 
         df_val = df_tr_raw[m_val].copy().reset_index(drop=True)
-        feats_val_inj = feats_tr_inj[m_val].reset_index(drop=True)
-        feats_val_cln = feats_tr_cln[m_val].reset_index(drop=True)
+        feats_val_inj = store.put(feats_tr_inj[m_val].reset_index(drop=True))
+        feats_val_cln = store.put(feats_tr_cln[m_val].reset_index(drop=True))
         val_valid = feats_val_cln["has_radnet_obs"] & feats_val_cln["rad_complete_channels"]
         total_val_obs_hours += val_valid.sum()
 
@@ -362,8 +350,8 @@ def main():
         df_te_panel = pd.concat([df_tr_warmup, df_te_raw], ignore_index=True).sort_values("dt").reset_index(drop=True)
         m_te = (df_te_panel["dt"] >= "2023-01-01").values
 
-        feats_te_inj = compute_features_for_series(df_te_panel, st_id, use_injected=True)[m_te].reset_index(drop=True)
-        feats_te_cln = compute_features_for_series(df_te_panel, st_id, use_injected=False)[m_te].reset_index(drop=True)
+        feats_te_inj = store.put(compute_features_for_series(df_te_panel, st_id, use_injected=True)[m_te].reset_index(drop=True))
+        feats_te_cln = store.put(compute_features_for_series(df_te_panel, st_id, use_injected=False)[m_te].reset_index(drop=True))
         te_valid = feats_te_cln["has_radnet_obs"] & feats_te_cln["rad_complete_channels"]
         total_test_obs_hours += te_valid.sum()
 
@@ -517,12 +505,12 @@ def main():
         X_tr, y_tr, X_val, y_val = load_dataset_folds(feat_cols)
         print(f"\n--- {tier_name} ({len(feat_cols)} features) ---")
 
-        for seed_idx, seed in enumerate(SEEDS):
+        if is_mlp:
+            models = (train_mlp(X_tr, y_tr, seed) for seed in SEEDS)
+        else:
+            models = fit_seeds(SEEDS, X_tr, y_tr)
+        for seed_idx, (seed, model) in enumerate(zip(SEEDS, models)):
             t0 = time.time()
-            if is_mlp:
-                model = train_mlp(X_tr, y_tr, seed)
-            else:
-                model = train_lgb(X_tr, y_tr, seed)
 
             if seed == 42:
                 models_seed_42[tier_name] = model
@@ -656,6 +644,8 @@ def main():
                     "median_delay_hours": round(med_delay, 1),
                 })
 
+            if not is_mlp:
+                model.forget_scores()
             if seed in [42, 51, 61]:
                 print(f"  Seed {seed:2d} finished in {time.time()-t0:.1f}s.")
 
@@ -1232,7 +1222,6 @@ def main():
             "test_detection_rate_pct_mean": round(float(np.mean(seed_dets)), 2),
             "test_detection_rate_pct_std": round(float(np.std(seed_dets)), 2),
             "median_delay_hours_mean": round(float(np.mean(seed_delays)), 1) if seed_delays else np.nan,
-            "sensitivity_verdict": "Modest to Moderate Sensitivity (2 to 4 points per 10% photopeak change)",
         })
 
     sens_df = pd.DataFrame(sens_records)
@@ -1369,4 +1358,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(FrameStore())
+    _TRAIN_FEATS_CACHE.clear()

@@ -50,6 +50,15 @@ PILOT_STATIONS = [
 ]
 
 YEARS = list(range(2017, 2026))
+def clean_dose_rate(values: pd.Series) -> pd.Series:
+    """
+    Returns the dose rate with zero and negative readings set to missing. The natural
+    background is never zero; such rows mark a dropout of the dose sensor.
+    """
+    dose = pd.to_numeric(values, errors="coerce")
+    return dose.where(dose > 0.0)
+
+
 CHANNEL_KEYS = ["R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09"]
 
 
@@ -142,7 +151,7 @@ def load_and_clean_radnet(station: dict) -> pd.DataFrame:
 
     dose_col = "DOSE EQUIVALENT RATE (nSv/h)"
     has_dose = dose_col in df.columns
-    df["dose_rate_nsvh"] = df[dose_col] if has_dose else np.nan
+    df["dose_rate_nsvh"] = clean_dose_rate(df[dose_col]) if has_dose else np.nan
 
     # Rename channels for clarity
     rename_dict = {chan_cols_map[k]: f"cpm_{k.lower()}" for k in CHANNEL_KEYS}

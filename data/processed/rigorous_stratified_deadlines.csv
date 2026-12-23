@@ -1,31 +1,31 @@
 stratum,tier_name,n_injections,detection_total_pct,detection_le_6h_pct,detection_le_12h_pct,detection_le_24h_pct,median_delay_hours
-All Test Injections,Tier 2 (Spectral),200,93.2,76.25,90.95,93.08,4.0
-All Test Injections,Tier 3 (Weather Fusion),200,90.72,68.22,85.85,89.75,4.0
-All Test Injections,Tier 4 (Physics-Motivated Nuclear),200,94.0,72.12,91.1,93.55,4.4
-Strictly Dry Environments,Tier 2 (Spectral),100,89.3,79.9,87.75,89.15,3.1
-Strictly Dry Environments,Tier 3 (Weather Fusion),100,86.4,75.15,85.15,86.4,3.1
-Strictly Dry Environments,Tier 4 (Physics-Motivated Nuclear),100,91.3,78.1,90.2,91.3,3.7
-Rain-Coincident Environments,Tier 2 (Spectral),100,97.1,72.6,94.15,97.0,4.5
-Rain-Coincident Environments,Tier 3 (Weather Fusion),100,95.05,61.3,86.55,93.1,5.1
-Rain-Coincident Environments,Tier 4 (Physics-Motivated Nuclear),100,96.7,66.15,92.0,95.8,5.2
-Standard Plume Regime,Tier 2 (Spectral),100,98.5,71.15,96.0,98.35,5.0
-Standard Plume Regime,Tier 3 (Weather Fusion),100,97.5,61.0,93.35,97.35,5.3
-Standard Plume Regime,Tier 4 (Physics-Motivated Nuclear),100,100.0,64.9,97.3,99.8,5.6
-Stress Plume Regime,Tier 2 (Spectral),100,87.9,81.35,85.9,87.8,3.0
-Stress Plume Regime,Tier 3 (Weather Fusion),100,83.95,75.45,78.35,82.15,3.0
-Stress Plume Regime,Tier 4 (Physics-Motivated Nuclear),100,88.0,79.35,84.9,87.3,3.8
-Low-SNR (< 1.0 sigma),Tier 2 (Spectral),25,69.8,64.4,66.4,69.6,3.8
-Low-SNR (< 1.0 sigma),Tier 3 (Weather Fusion),25,68.8,60.8,64.8,66.8,4.0
-Low-SNR (< 1.0 sigma),Tier 4 (Physics-Motivated Nuclear),25,69.4,67.2,68.8,69.4,3.8
-Standard Strictly Dry,Tier 2 (Spectral),50,97.2,79.9,94.1,96.9,4.6
-Standard Strictly Dry,Tier 3 (Weather Fusion),50,96.4,74.0,93.9,96.4,4.8
-Standard Strictly Dry,Tier 4 (Physics-Motivated Nuclear),50,100.0,73.7,97.8,100.0,4.9
-Stress Strictly Dry,Tier 2 (Spectral),50,81.4,79.9,81.4,81.4,2.0
-Stress Strictly Dry,Tier 3 (Weather Fusion),50,76.4,76.3,76.4,76.4,2.0
-Stress Strictly Dry,Tier 4 (Physics-Motivated Nuclear),50,82.6,82.5,82.6,82.6,2.1
-Standard Rain,Tier 2 (Spectral),50,99.8,62.4,97.9,99.8,5.8
-Standard Rain,Tier 3 (Weather Fusion),50,98.6,48.0,92.8,98.3,6.8
-Standard Rain,Tier 4 (Physics-Motivated Nuclear),50,100.0,56.1,96.8,99.6,6.1
-Stress Rain,Tier 2 (Spectral),50,94.4,82.8,90.4,94.2,3.9
-Stress Rain,Tier 3 (Weather Fusion),50,91.5,74.6,80.3,87.9,4.0
-Stress Rain,Tier 4 (Physics-Motivated Nuclear),50,93.4,76.2,87.2,92.0,4.9
+All Test Injections,Tier 2 (Spectral),200,91.78,60.4,84.3,91.5,5.1
+All Test Injections,Tier 3 (Weather Fusion),200,91.47,58.67,82.3,90.2,5.0
+All Test Injections,Tier 4 (Physics-Motivated Nuclear),200,92.7,63.73,86.83,91.78,5.0
+Strictly Dry Environments,Tier 2 (Spectral),100,90.2,67.55,84.8,89.85,4.0
+Strictly Dry Environments,Tier 3 (Weather Fusion),100,90.6,66.7,84.7,89.15,4.0
+Strictly Dry Environments,Tier 4 (Physics-Motivated Nuclear),100,92.1,70.65,90.45,92.0,4.0
+Rain-Coincident Environments,Tier 2 (Spectral),100,93.35,53.25,83.8,93.15,6.0
+Rain-Coincident Environments,Tier 3 (Weather Fusion),100,92.35,50.65,79.9,91.25,6.0
+Rain-Coincident Environments,Tier 4 (Physics-Motivated Nuclear),100,93.3,56.8,83.2,91.55,5.9
+Standard Plume Regime,Tier 2 (Spectral),100,98.95,48.95,87.6,98.6,6.5
+Standard Plume Regime,Tier 3 (Weather Fusion),100,99.0,46.4,85.7,97.1,6.8
+Standard Plume Regime,Tier 4 (Physics-Motivated Nuclear),100,99.0,52.7,92.45,98.05,6.2
+Stress Plume Regime,Tier 2 (Spectral),100,84.6,71.85,81.0,84.4,3.5
+Stress Plume Regime,Tier 3 (Weather Fusion),100,83.95,70.95,78.9,83.3,3.5
+Stress Plume Regime,Tier 4 (Physics-Motivated Nuclear),100,86.4,74.75,81.2,85.5,4.0
+Low-SNR (< 1.0 sigma),Tier 2 (Spectral),24,56.04,49.17,51.67,55.83,3.8
+Low-SNR (< 1.0 sigma),Tier 3 (Weather Fusion),24,57.08,46.25,51.46,55.42,4.0
+Low-SNR (< 1.0 sigma),Tier 4 (Physics-Motivated Nuclear),24,63.75,44.58,52.5,63.54,4.1
+Standard Strictly Dry,Tier 2 (Spectral),50,99.9,56.6,89.1,99.2,6.0
+Standard Strictly Dry,Tier 3 (Weather Fusion),50,100.0,55.1,88.3,97.1,6.1
+Standard Strictly Dry,Tier 4 (Physics-Motivated Nuclear),50,100.0,58.7,97.9,99.8,5.8
+Stress Strictly Dry,Tier 2 (Spectral),50,80.5,78.5,80.5,80.5,2.0
+Stress Strictly Dry,Tier 3 (Weather Fusion),50,81.2,78.3,81.1,81.2,2.0
+Stress Strictly Dry,Tier 4 (Physics-Motivated Nuclear),50,84.2,82.6,83.0,84.2,2.0
+Standard Rain,Tier 2 (Spectral),50,98.0,41.3,86.1,98.0,7.3
+Standard Rain,Tier 3 (Weather Fusion),50,98.0,37.7,83.1,97.1,8.0
+Standard Rain,Tier 4 (Physics-Motivated Nuclear),50,98.0,46.7,87.0,96.3,6.8
+Stress Rain,Tier 2 (Spectral),50,88.7,65.2,81.5,88.3,5.2
+Stress Rain,Tier 3 (Weather Fusion),50,86.7,63.6,76.7,85.4,5.0
+Stress Rain,Tier 4 (Physics-Motivated Nuclear),50,88.6,66.9,79.4,86.8,5.0

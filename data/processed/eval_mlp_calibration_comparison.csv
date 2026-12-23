@@ -1,5 +1,5 @@
 model,frozen_tau,realized_detection_pct,false_alarms_per_year
-"MLP (Raw Probabilities, Seed 42)",0.994,87.5,45.79
-"MLP (Isotonic Calibrated, Seed 42)",0.087,88.5,73.5
-"MLP (Raw Probabilities, 20-Seed Mean)",0.991,89.62,57.1
-LightGBM Tier 3 (20-Seed Mean Ref),0.992,90.72,3.89
+"MLP (Raw Probabilities, Seed 42)",0.98,80.0,52.45
+"MLP (Isotonic Calibrated, Seed 42)",0.136,81.5,100.79
+"MLP (Raw Probabilities, 20-Seed Mean)",0.997,89.53,71.43
+LightGBM Tier 3 (20-Seed Mean Ref),0.979,91.47,12.95

@@ -12,20 +12,17 @@ Executes the pre-registered protocol in docs/real_event_protocol.md:
 
 from __future__ import annotations
 
-import hashlib
-import json
-import os
-import stat
-import time
+import sys
 import zipfile
 from pathlib import Path
 
-import lightgbm as lgb
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import requests
 
+from src.download_pilot_data import fetch_to_file
 from src.feature_engineering import (
     STATION_DRY_BASELINES,
     TIER_1_FEATURES,
@@ -40,6 +37,7 @@ from src.merge_radnet_weather import (
     parse_noaa_precip,
     parse_noaa_value,
 )
+from src.operating_threshold import load_fa_budget_thresholds
 from src.train_and_evaluate_rigorous import load_dataset_folds, train_lgb
 
 EVENT_STATIONS = [
@@ -86,12 +84,7 @@ WINDOW_PRE = ("2011-01-01 00:00:00", "2011-03-11 05:46:00")
 WINDOW_EVENT = ("2011-03-11 05:47:00", "2011-04-30 23:59:00")
 WINDOW_POST = ("2011-05-01 00:00:00", "2011-06-30 23:59:00")
 
-# Frozen operating thresholds (from validation calibration, 5 FA/yr budget operating points)
-FROZEN_THRESHOLDS = {
-    "Tier 4 (Physics-Motivated Nuclear)": 0.8719,
-    "Tier 3 (Weather Fusion)": 0.8726,
-    "Tier 2 (Spectral)": 0.9475,
-    "Tier 1 (Gross)": 0.9238,
+SIGMA_THRESHOLDS = {
     "Baseline: Global Dry 3-sigma": 3.0,
     "Baseline: Rolling 7d 3-sigma": 3.0,
     "Baseline: Rolling 7d 4-sigma": 4.0,
@@ -106,17 +99,7 @@ def _download_noaa_2011(station: dict) -> Path:
 
     url = f"https://noaa-global-hourly-pds.s3.amazonaws.com/2011/{station['noaa_id']}.csv"
     print(f"Downloading NOAA 2011 weather for {station['name']} from {url}...")
-    headers = {"User-Agent": "RadNet-Research/1.0"}
-    resp = requests.get(url, headers=headers, stream=True, timeout=60)
-    resp.raise_for_status()
-
-    tmp = target_path.with_suffix(".tmp")
-    with open(tmp, "wb") as f:
-        for chunk in resp.iter_content(chunk_size=65536):
-            if chunk:
-                f.write(chunk)
-    tmp.rename(target_path)
-    os.chmod(target_path, stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
+    fetch_to_file(url, target_path)
     print(f"  Saved {target_path} ({target_path.stat().st_size / (1024*1024):.2f} MB)")
     return target_path
 
@@ -216,16 +199,11 @@ def prepare_merged_2011(station: dict) -> pd.DataFrame:
     merged["synthetic_excess_cpm"] = 0.0
     merged["rad_complete_channels"] = merged["rad_complete_channels"].fillna(False)
 
-    # Fill weather gaps forward/backward
-    for col in ["pressure_hpa", "temp_c", "dewpoint_c", "rel_humidity_pct"]:
-        merged[col] = merged[col].ffill().bfill()
-    merged["precip_1h_mm"] = merged["precip_1h_mm"].fillna(0.0)
-
-    # Impute missing channels with linear interpolation for causal rolling windows
-    for k in CHANNEL_KEYS:
-        c = f"cpm_{k.lower()}"
-        merged[c] = merged[c].interpolate(method="linear", limit=6).ffill().bfill()
-    merged["gross_cpm"] = merged[[f"cpm_{k.lower()}" for k in CHANNEL_KEYS]].sum(axis=1)
+    # Gaps are filled from past hours only, for at most 6 h. Longer gaps and unknown rain stay NaN.
+    chan_cols = [f"cpm_{k.lower()}" for k in CHANNEL_KEYS]
+    fill_cols = ["pressure_hpa", "temp_c", "dewpoint_c", "rel_humidity_pct"] + chan_cols
+    merged[fill_cols] = merged[fill_cols].ffill(limit=6)
+    merged["gross_cpm"] = merged[chan_cols].sum(axis=1, min_count=len(chan_cols))
 
     return merged
 
@@ -251,11 +229,13 @@ def compute_pre_event_baseline(df_merged: pd.DataFrame) -> dict:
         "radon_washout_basis": [0.48, 0.22, 0.12, 0.08, 0.04, 0.03, 0.02, 0.01],
         "channel_mu_dry": chan_mu,
         "channel_sigma_dry": chan_sigma,
-        "k_dose_slope": 0.01344,
+        "k_dose_slope": 0.0,  # not used: 2011 files have no dose rate
     }
 
 
 def main():
+    # Tier thresholds: 5 false alarms per station-year on 2021-2022 validation
+    FROZEN_THRESHOLDS = {**load_fa_budget_thresholds(5.0), **SIGMA_THRESHOLDS}
     print("================================================================================")
     print("REAL-EVENT VALIDATION — FUKUSHIMA DAIICHI PLUME (2011)")
     print("================================================================================")
@@ -322,6 +302,7 @@ def main():
             "station_name": st_name,
             "dt": merged["dt"],
             "gross_cpm": merged["gross_cpm"],
+            "cpm_r03": merged["cpm_r03"],
             "has_radnet_obs": merged["has_radnet_obs"],
             "precip_1h_mm": merged["precip_1h_mm"],
             "hours_since_rain": feats["hours_since_rain"],

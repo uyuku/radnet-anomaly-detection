@@ -1,6 +1,6 @@
-perturbation_factor,perturbation_pct,test_detection_rate_pct_mean,test_detection_rate_pct_std,median_delay_hours_mean,sensitivity_verdict
-0.8,-20%,85.2,1.81,4.8,Modest to Moderate Sensitivity (2 to 4 points per 10% photopeak change)
-0.9,-10%,87.8,1.75,4.0,Modest to Moderate Sensitivity (2 to 4 points per 10% photopeak change)
-1.0,+0%,91.5,1.64,4.0,Modest to Moderate Sensitivity (2 to 4 points per 10% photopeak change)
-1.1,+10%,94.6,0.86,4.0,Modest to Moderate Sensitivity (2 to 4 points per 10% photopeak change)
-1.2,+20%,94.8,1.33,4.0,Modest to Moderate Sensitivity (2 to 4 points per 10% photopeak change)
+perturbation_factor,perturbation_pct,test_detection_rate_pct_mean,test_detection_rate_pct_std,median_delay_hours_mean
+0.8,-20%,81.9,0.97,6.0
+0.9,-10%,86.8,1.21,5.3
+1.0,+0%,91.0,1.05,5.0
+1.1,+10%,93.2,0.93,5.0
+1.2,+20%,95.3,0.51,5.0

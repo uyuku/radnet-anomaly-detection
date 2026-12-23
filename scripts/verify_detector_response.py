@@ -25,6 +25,7 @@ Outputs:
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -237,15 +238,30 @@ def run_detector_response_verification() -> tuple[pd.DataFrame, dict[str, Any]]:
     eff_662 = verify_662kev_hand_calculation()
     cs134_796_win = assign_radnet_window(795.864)
 
+    max_lambda_err = max(
+        100.0 * abs(lam - np.log(2.0) / hl) / (np.log(2.0) / hl) for hl, lam, _ in NNDC_REFERENCE_HALFLIVES_HOURS.values()
+    )
+    fep_hand = eff_662["total_efficiency_hand"] * eff_662["knoll_2010_reference_photofraction_2x2_nai"]
+    checks = {
+        **eff_662,
+        "fep_absolute_efficiency_hand": round(fep_hand, 4),
+        "n_nuclides": len(df_ver),
+        "n_gamma_lines": sum(len(v) for v in NUCLIDE_GAMMA_LINES.values()),
+        "n_decay_constants": len(NNDC_REFERENCE_HALFLIVES_HOURS),
+        "max_decay_constant_error_pct": round(float(max_lambda_err), 4),
+    }
+    out_json = PROJECT_ROOT / "data/processed/detector_response_662kev.json"
+    out_json.write_text(json.dumps(checks, indent=2) + "\n", encoding="utf-8")
+
     # Write technical verification note in docs/detector_response_verification.md
     md_lines = [
         "# Detector Response & NNDC NuDat 3.0 Verification Note",
         "",
         "## 1. Executive Summary",
         f"- **Nuclides Verified:** {len(df_ver)} radionuclides ({sum(len(v) for v in NUCLIDE_GAMMA_LINES.values())} gamma-ray lines) cross-checked against NNDC NuDat 3.0 / ENSDF.",
-        f"- **Half-Life / Decay Constant Agreement:** 14/14 decay constants in `src/nuclear_physics.py` match NNDC NuDat 3.0 within $\\le 0.30\\%$ relative difference (`PASS`).",
+        f"- **Half-lives:** the {len(NNDC_REFERENCE_HALFLIVES_HOURS)} decay constants in `src/nuclear_physics.py` differ from the NuDat 3.0 values by at most {max_lambda_err:.2f}%.",
         f"- **Channel Assignment Check (`Cs-134` 795.864 keV):** Assigned to **{cs134_796_win}** (`600-800 keV`), correcting an earlier prose comment that listed R06 (`800-1000 keV`). Note that the minor 801.953 keV line (8.69% intensity) falls in `R06`.",
-        f"- **662 keV Hand-Calculation vs. Code:** Hand-calculated total geometric $\\times$ attenuation efficiency is **{eff_662['total_efficiency_hand']*100:.2f}%** vs. **{eff_662['total_efficiency_family_a']*100:.2f}%** (Family A analytic) and **{eff_662['total_efficiency_family_b']*100:.2f}%** (Family B 3D Monte Carlo). The R05 photopeak fraction is **{eff_662['r05_photopeak_fraction_family_a']*100:.1f}%** (Family A) and **{eff_662['r05_photopeak_fraction_family_b']*100:.1f}%** (Family B), consistent with Knoll (2010) (~49% photofraction for a $2''\\times 2''$ $\\mathrm{{NaI(Tl)}}$ crystal at 662 keV).",
+        f"- **662 keV Hand-Calculation vs. Code:** Hand-calculated total geometric $\\times$ attenuation efficiency is **{eff_662['total_efficiency_hand']*100:.2f}%** vs. **{eff_662['total_efficiency_family_a']*100:.2f}%** (Family A analytic) and **{eff_662['total_efficiency_family_b']*100:.2f}%** (Family B 3D Monte Carlo). The R05 photopeak fraction is **{eff_662['r05_photopeak_fraction_family_a']*100:.1f}%** (Family A) and **{eff_662['r05_photopeak_fraction_family_b']*100:.1f}%** (Family B); Knoll (2010) gives about 49% for a $2''\\times 2''$ $\\mathrm{{NaI(Tl)}}$ crystal at 662 keV. The hand calculation shares its solid-angle formula and mean chord with Family A, so it checks the arithmetic of Family A, not its physics. Family B traces individual photons and loses more of them at the crystal edge.",
         "",
         "## 2. Analytical Hand-Calculation at 661.657 keV ($^{137}\\mathrm{Cs}$)",
         "| Quantity | Hand Calculation | Family A (`A_analytic`) | Family B (`B_monte_carlo`) |",
@@ -256,7 +272,7 @@ def run_detector_response_verification() -> tuple[pd.DataFrame, dict[str, Any]]:
         f"| **Total detection efficiency $\\varepsilon_{{\\mathrm{{tot}}}}(662\\text{{ keV}})$** | **{eff_662['total_efficiency_hand']:.4f}** | **{eff_662['total_efficiency_family_a']:.4f}** | **{eff_662['total_efficiency_family_b']:.4f}** |",
         f"| **R05 Photopeak window share (600–800 keV)** | **~0.4900 (Knoll 2010)** | **{eff_662['r05_photopeak_fraction_family_a']:.4f}** | **{eff_662['r05_photopeak_fraction_family_b']:.4f}** |",
         f"| **Compton continuum share (R01–R04, $<600\\text{{ keV}}$)** | **~0.5100** | **{eff_662['compton_continuum_fraction_family_a']:.4f}** | **{eff_662['compton_continuum_fraction_family_b']:.4f}** |",
-        f"| **Absolute FEP efficiency $\\varepsilon_{{\\mathrm{{FEP}}}}(662\\text{{ keV}})$** | **0.0442** | **{eff_662['fep_absolute_efficiency_family_a']:.4f}** | **{eff_662['fep_absolute_efficiency_family_b']:.4f}** |",
+        f"| **Absolute FEP efficiency $\\varepsilon_{{\\mathrm{{FEP}}}}(662\\text{{ keV}})$** | **{fep_hand:.4f}** | **{eff_662['fep_absolute_efficiency_family_a']:.4f}** | **{eff_662['fep_absolute_efficiency_family_b']:.4f}** |",
         "",
         "## 3. Radionuclide Spectral Share & Compton Fraction Summary (R02–R09)",
         "| Nuclide | Half-Life (NNDC) | Dominant Window (A / B) | Photopeak Share (A / B) | Compton Share Below Peak (A / B) | L1 Diff (A vs B) | Status |",

@@ -51,7 +51,7 @@ def audit_repository():
 
     for s_path in scripts:
         code_text = s_path.read_text(encoding="utf-8")
-        rel_path = str(s_path.relative_to(REPO_ROOT))
+        rel_path = s_path.relative_to(REPO_ROOT).as_posix()
         tree = ast.parse(code_text, filename=str(s_path))
 
         # Check if script writes results (contains to_csv, write_text, etc.)

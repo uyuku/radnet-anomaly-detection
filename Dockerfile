@@ -1,25 +1,21 @@
-# Reproducible execution environment for RadNet Anomaly Detection Benchmark
-FROM python:3.11-slim
+# Execution environment for the RadNet anomaly detection project.
+# The image contains code and documents only; mount the data folder at run time:
+#   docker build -t radnet .
+#   docker run --rm -v "$PWD/data:/workspace/data" radnet python run_pipeline.py --check
+FROM python:3.12-slim
 
-# System dependencies for OpenMP (LightGBM) and basic build tools
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    libgomp1 \
-    curl \
-    git \
+# libgomp1 is the OpenMP runtime needed by LightGBM.
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace
 
-# Install pinned Python dependencies
-COPY requirements-lock.txt /workspace/
+COPY requirements-lock.txt .
 RUN pip install --no-cache-dir -r requirements-lock.txt
 
-# Copy repository code
-COPY . /workspace/
+COPY . .
 
-ENV PYTHONPATH=/workspace
-ENV PYTHONUTF8=1
+ENV PYTHONPATH=/workspace PYTHONUTF8=1
 
-# Default command runs lightweight unit tests and verification
+# Unit tests that need no station data.
 CMD ["python", "-m", "pytest", "-q", "-m", "not integration"]

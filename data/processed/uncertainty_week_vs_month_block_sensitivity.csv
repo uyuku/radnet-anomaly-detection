@@ -1,7 +1,7 @@
 detector_id,detector_name,threshold_tau_95pct_target,total_episodes,exposure_station_years,fa_per_yr_point,month_block_n,month_boot_se,month_boot_ci_low,month_boot_ci_high,week_block_n,week_boot_se,week_boot_ci_low,week_boot_ci_high,exact_poisson_ci_low,exact_poisson_ci_high
-B4c_RadonProjection_Combined,B4c: Radon Projection + Stripped Channel Peak Z,1.155291,28,12.1638,2.3,164,1.04,0.72,4.69,707,0.67,1.15,3.73,1.53,3.33
-ML_Tier1_Gross,Tier 1 (Gross),0.629564,2179,12.1638,179.14,164,8.27,163.01,195.39,707,6.68,166.21,192.55,171.69,186.82
-ML_Tier1b_GrossWeather,Tier 1b (Gross+Weather),0.719485,851,12.1638,69.96,164,6.25,58.09,82.57,707,4.53,61.31,79.02,65.34,74.82
-ML_Tier2_Spectral,Tier 2 (Spectral),0.993985,15,12.1638,1.23,164,0.39,0.57,2.05,707,0.36,0.58,1.99,0.69,2.03
-ML_Tier3_WeatherFusion,Tier 3 (Weather Fusion),0.965832,158,12.1638,12.99,164,3.42,7.04,20.3,707,1.9,9.5,16.84,11.04,15.18
-ML_Tier4_PhysicsNuclear,Tier 4 (Physics-Motivated Nuclear),0.973951,120,12.1638,9.87,164,2.79,5.1,15.97,707,1.72,6.65,13.41,8.18,11.8
+B4c_RadonProjection_Combined,B4c: Radon Projection + Stripped Channel Peak Z,1.357177,14,12.1638,1.15,164,0.56,0.32,2.42,707,0.41,0.49,2.06,0.63,1.93
+ML_Tier1_Gross,Tier 1 (Gross),0.573599,2867,12.1638,235.7,164,10.14,216.27,255.63,707,8.06,220.25,251.77,227.15,244.49
+ML_Tier1b_GrossWeather,Tier 1b (Gross+Weather),0.733667,779,12.1638,64.04,164,5.24,53.98,74.62,707,3.89,56.67,71.95,59.62,68.7
+ML_Tier2_Spectral,Tier 2 (Spectral),0.989592,60,12.1638,4.93,164,1.36,2.51,7.81,707,0.92,3.22,6.81,3.76,6.35
+ML_Tier3_WeatherFusion,Tier 3 (Weather Fusion),0.971046,246,12.1638,20.22,164,4.38,12.19,29.05,707,2.44,15.66,25.21,17.78,22.92
+ML_Tier4_PhysicsNuclear,Tier 4 (Physics-Motivated Nuclear),0.986231,83,12.1638,6.82,164,1.77,3.74,10.67,707,1.2,4.58,9.32,5.43,8.46

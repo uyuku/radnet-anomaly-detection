@@ -1,6 +1,6 @@
 {
   "dataset_name": "RadNet Out-of-Sample Test Detector Scores",
-  "generated_at_utc": "2026-10-31T21:00:11.884703Z",
+  "generated_at_utc": "2026-12-23T07:16:13+00:00",
   "description": "Continuous hourly and per-plume out-of-sample detector scores on 2023-2025 RadNet test observations",
   "splits": {
     "training_period": "2017-01-01 to 2020-12-31 (4 years)",
@@ -10,13 +10,14 @@
   "model_parameters": {
     "random_seed": 42,
     "training_plume_family": "Family A (Analytic detector response templates)",
-    "test_plume_family": "Family B (Independent MCNP/Monte Carlo response templates)",
+    "test_plume_family": "Family B (own Monte Carlo photon transport templates)",
     "total_test_plumes": 200,
     "tuning_on_test": false
   },
   "files": {
     "hourly_scores": "data/processed/test_scores_hourly.csv.gz",
-    "per_plume_scores": "data/processed/test_scores_per_plume.csv.gz"
+    "per_plume_scores": "data/processed/test_scores_per_plume.csv.gz",
+    "thresholds": "data/processed/test_scores_thresholds.csv"
   },
   "detectors": [
     {

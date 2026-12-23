@@ -65,13 +65,13 @@ def main():
         # Panel 1: Gross & Key Spectrometry Channels
         ax1.plot(sub["dt"], sub["gross_cpm"], color="#1f77b4", lw=2.0, label="Gross CPM")
         if "cpm_r02" in sub.columns:
-            ax1.plot(sub["dt"], sub["cpm_r02"], color="#2ca02c", lw=1.2, alpha=0.8, label="Ch 2 (250-400 keV)")
+            ax1.plot(sub["dt"], sub["cpm_r02"], color="#2ca02c", lw=1.2, alpha=0.8, label="R02 (101-200 keV)")
         if "cpm_r03" in sub.columns:
-            ax1.plot(sub["dt"], sub["cpm_r03"], color="#ff7f0e", lw=1.2, alpha=0.8, label="Ch 3 (400-550 keV)")
+            ax1.plot(sub["dt"], sub["cpm_r03"], color="#ff7f0e", lw=1.2, alpha=0.8, label="R03 (201-400 keV)")
         if "cpm_r05" in sub.columns:
-            ax1.plot(sub["dt"], sub["cpm_r05"], color="#9467bd", lw=1.2, alpha=0.8, label="Ch 5 (700-900 keV)")
+            ax1.plot(sub["dt"], sub["cpm_r05"], color="#9467bd", lw=1.2, alpha=0.8, label="R05 (601-800 keV)")
         if "cpm_r07" in sub.columns:
-            ax1.plot(sub["dt"], sub["cpm_r07"], color="#8c564b", lw=1.2, alpha=0.8, label="Ch 7 (1200-1600 keV)")
+            ax1.plot(sub["dt"], sub["cpm_r07"], color="#8c564b", lw=1.2, alpha=0.8, label="R07 (1001-1400 keV)")
 
         ax1.axvline(utc_dt, color="#d62728", ls="--", lw=2.2, label=f"Alarm: {utc_dt.strftime('%Y-%m-%d %H:%M')}")
         ax1.set_ylabel("Count Rate (CPM)", fontsize=9, fontweight="bold")
@@ -134,8 +134,8 @@ def main():
             "station_name": st_name,
             "utc_hour": str(row["utc_hour"]),
             "gross_cpm": row["gross_cpm"],
-            "precip_1h_mm": row["precip_1h_mm"] if pd.notna(row["precip_1h_mm"]) else 0.0,
-            "hours_since_rain": row["hours_since_rain"] if pd.notna(row["hours_since_rain"]) else 168.0,
+            "precip_1h_mm": row["precip_1h_mm"],
+            "hours_since_rain": row["hours_since_rain"],
             "triggering_models": trig,
             "plot_relative_path": f"reports/figures/alarm_review/{plot_filename}",
             "assigned_category": "",        # BLANK FOR AUTHOR TO COMPLETE
@@ -153,7 +153,7 @@ def main():
     md_lines = [
         "# Clean-Background Test Alarm Audit: Author Review Sheet",
         "",
-        "This review sheet contains a stratified random sample of $N = 100$ clean-background alarms raised during the 2023–2025 held-out test split across the five pilot stations.",
+        "This review sheet contains a stratified random sample of 100 clean-background alarms raised during the 2023–2025 held-out test split across the five pilot stations.",
         "Each alarm includes synchronous multi-channel scintillation spectrometry, surface meteorology, and step continuity context.",
         "",
         "## Categorization Guidelines for the Author",
@@ -162,7 +162,7 @@ def main():
         "1. `rain_coincident`: Active rainfall at or immediately preceding the alarm ($P_{\\text{1h}} \\ge 0.1\\text{ mm/h}$), accompanied by characteristic radon progeny gamma surges ($^{214}\\text{Pb}$ and $^{214}\\text{Bi}$).",
         "2. `post_rain_washout`: Dry at the alarm timestamp ($P_{\\text{1h}} = 0\\text{ mm}$), but occurring within 6 hours of rain cessation with residual elevated $^{214}\\text{Bi}$ ($R_{05}$) and $^{214}\\text{Pb}$ ($R_{03}$).",
         "3. `filter_change_artifact`: Discontinuity coincident with particulate filter tape advancement or maintenance cycle (sharp baseline step $\\ge 25\\%$).",
-        "4. `instrument_step_drift`: Sensor hardware modification, phototube gain adjustment, or permanent baseline step (e.g., Tampa post-March 2023 PMT replacement).",
+        "4. `instrument_step_drift`: Lasting change of the count rate or the channel shares, such as the Tampa gain shift of late 2022.",
         "5. `other_natural`: Non-precipitation atmospheric phenomena, such as strong nocturnal temperature inversions trapping terrestrial radon, or barometric pressure front passages.",
         "6. `unexplained`: Pure statistical counting fluctuation or Poisson noise without identifiable environmental or technical cause.",
         "",
@@ -177,13 +177,13 @@ def main():
         st = r["station_name"]
         t = r["utc_hour"]
         gross = f"{r['gross_cpm']:.0f}"
-        rain = f"{r['precip_1h_mm']:.1f}"
+        rain = "no data" if pd.isna(r["precip_1h_mm"]) else f"{r['precip_1h_mm']:.1f}"
         trig = r["triggering_models"][:35] + ("..." if len(r["triggering_models"]) > 35 else "")
         plot_link = f"[{alm_id} Plot](../{r['plot_relative_path']})"
         md_lines.append(f"| {alm_id} | {st} | {t} | {gross} | {rain} | {trig} | {plot_link} | | | |")
 
     review_md_path = DOCS_DIR / "alarm_review_sheet.md"
-    review_md_path.write_text("\n".join(md_lines) + "\n")
+    review_md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     print(f"Wrote {review_md_path}")
 
 

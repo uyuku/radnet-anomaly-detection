@@ -38,13 +38,13 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-import lightgbm as lgb
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.calibration import calibration_curve
 from sklearn.metrics import brier_score_loss, log_loss
 
+from src.classifier import fit_classifier, fit_seeds, make_classifier
 from src.evaluate_baselines import (
     HOURS_PER_YEAR,
     _prepare_all_station_data,
@@ -67,7 +67,6 @@ from src.operating_threshold import (
     select_operating_threshold,
 )
 from src.train_and_evaluate_models import LABEL_MAP
-
 SEEDS_20 = list(range(42, 62))
 FA_BUDGETS_5 = [1.0, 2.0, 5.0, 10.0, 20.0]
 
@@ -78,24 +77,6 @@ TIER_CONFIGS = [
     ("Tier 3 (Weather Fusion)", "ML_Tier3_WeatherFusion", TIER_3_FEATURES),
     ("Tier 4 (Physics-Motivated Nuclear)", "ML_Tier4_PhysicsNuclear", TIER_4_NUCLEAR_FEATURES),
 ]
-
-
-def _make_lgbm(seed: int = 42, class_weight: Any = "balanced") -> lgb.LGBMClassifier:
-    return lgb.LGBMClassifier(
-        objective="multiclass",
-        num_class=3,
-        n_estimators=150,
-        learning_rate=0.05,
-        num_leaves=31,
-        max_depth=6,
-        min_child_samples=50,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        class_weight=class_weight,
-        random_state=seed,
-        n_jobs=4,
-        verbose=-1,
-    )
 
 
 def _build_val_and_test_series_dicts(
@@ -225,9 +206,7 @@ def run_threshold_diagnosis_evaluation() -> None:
 
     for tier_name, det_id, f_cols in TIER_CONFIGS:
         print(f"  Evaluating 20 seeds for {tier_name}...")
-        for seed in SEEDS_20:
-            clf = _make_lgbm(seed=seed, class_weight="balanced")
-            clf.fit(X_fit_all[f_cols], y_fit_all)
+        for seed, clf in zip(SEEDS_20, fit_seeds(SEEDS_20, X_fit_all[f_cols], y_fit_all)):
 
             v_c, v_i, t_c, t_i = {}, {}, {}, {}
             for st_id in fit_data:
@@ -758,8 +737,8 @@ def _run_label_window_sensitivity(
         y_tr = np.concatenate(y_list)
         n_pos_hours = int(np.sum(y_tr == 2))
 
-        clf = _make_lgbm(seed=42, class_weight="balanced")
-        clf.fit(X_tr, y_tr)
+        clf = make_classifier(42)
+        clf = fit_classifier(clf, X_tr, y_tr)
 
         v_c, v_i, t_c, t_i = {}, {}, {}, {}
         for st_id in fit_data:
@@ -817,11 +796,11 @@ def _run_class_weight_sensitivity(
         rain_weights = np.where(X_fit_all["precip_1h_mm"].fillna(0.0) > 0.0, 2.0, 1.0)
 
     for label_scheme, cw, sw_mode in configs:
-        clf = _make_lgbm(seed=42, class_weight=cw)
+        clf = make_classifier(42, class_weight=cw)
         if sw_mode == "rain_2x" and rain_weights is not None:
-            clf.fit(X_fit_all[TIER_4_NUCLEAR_FEATURES], y_fit_all, sample_weight=rain_weights)
+            clf = fit_classifier(clf, X_fit_all[TIER_4_NUCLEAR_FEATURES], y_fit_all, sample_weight=rain_weights)
         else:
-            clf.fit(X_fit_all[TIER_4_NUCLEAR_FEATURES], y_fit_all)
+            clf = fit_classifier(clf, X_fit_all[TIER_4_NUCLEAR_FEATURES], y_fit_all)
 
         v_c, v_i, t_c, t_i = {}, {}, {}, {}
         for st_id in fit_data:

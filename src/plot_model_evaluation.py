@@ -227,14 +227,16 @@ def plot_stratified_performance():
 
 def plot_feature_importance():
     """
-    Figure 3: Feature Importance Hierarchy in Tier 3 Weather-Fused Model.
+    Figure: Feature Importance Hierarchy in Tier 4 Physics-Motivated Nuclear GBDT.
     """
-    imp_df = pd.read_csv("data/processed/model_feature_importance.csv")
+    imp_df = pd.read_csv("data/processed/model_feature_importance_tier4.csv")
     top_df = imp_df.head(15).copy().sort_values("importance_gain", ascending=True)
 
     # Classify features by domain
     def get_feature_color(feat):
-        if any(w in feat for w in ["precip", "rain", "pressure", "temp", "dewpoint", "humidity", "washout", "dry_excess"]):
+        if any(n in feat for n in ["radon_stripping", "stripped", "bateman", "dose_spectral"]):
+            return "#9467bd"  # Purple: Nuclear Physics & Radon Stripping
+        elif any(w in feat for w in ["precip", "rain", "pressure", "temp", "dewpoint", "humidity", "washout", "dry_excess"]):
             return "#2ca02c"  # Green: Weather / Atmospheric
         elif any(s in feat for s in ["share", "ratio_r0", "ratio_mid"]):
             return "#ff7f0e"  # Orange: NaI(Tl) Spectrometry
@@ -246,7 +248,7 @@ def plot_feature_importance():
     fig, ax = plt.subplots(figsize=(10, 6.5))
     bars = ax.barh(top_df["feature"], top_df["importance_gain"] / 1e3, color=colors, edgecolor="black", alpha=0.85)
 
-    ax.set_title("Figure 3: Top 15 Feature Importances in Tier 3 Weather-Fused Model (Total Gain)\nPhysics-Driven Integration Across Weather, Spectrometry, and Gross Count Rates", fontweight="bold")
+    ax.set_title("Top 15 Feature Importances in Tier 4 Nuclear-Physics GBDT (Total Gain)\nPhysics-Driven Integration Across Weather, Spectrometry, and Bateman Residuals", fontweight="bold", fontsize=10.5)
     ax.set_xlabel("Feature Importance Gain (x 1,000)")
     ax.set_ylabel("Feature Name")
     ax.grid(True, axis="x", linestyle="--", alpha=0.5)
@@ -254,6 +256,7 @@ def plot_feature_importance():
     # Custom legend
     from matplotlib.patches import Patch
     legend_elements = [
+        Patch(facecolor="#9467bd", edgecolor="black", label="Stage 2 Nuclear Physics & Radon Residuals"),
         Patch(facecolor="#2ca02c", edgecolor="black", label="Weather & Atmospheric Interactions (NOAA)"),
         Patch(facecolor="#ff7f0e", edgecolor="black", label="NaI(Tl) Spectral Ratios & Photopeak Shares"),
         Patch(facecolor="#1f77b4", edgecolor="black", label="Gross Radiation & Exposure Rate Dynamics"),
@@ -262,7 +265,7 @@ def plot_feature_importance():
 
     out_file = FIGURES_DIR / "model_feature_importance.png"
     plt.tight_layout()
-    plt.savefig(out_file, dpi=300)
+    plt.savefig(out_file, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"Saved: {out_file}")
 

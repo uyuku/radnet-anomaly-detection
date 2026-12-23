@@ -3,7 +3,9 @@ Multi-Nuclide Physics-Motivated Synthetic Plume Injection
 Generator & Labeled Dataset Builder.
 
 Implements the deterministic, physics-motivated synthetic injection pipeline:
-1. 100% filter synchronization: Every injection ends at a real detected physical filter replacement drop.
+1. Two timing modes. `filter_terminated` ends each plume at a detected filter change (legacy benchmark).
+   `continuous_arbitrary_end` shifts plumes so they can span a filter change and end at any hour. The
+   frozen benchmark catalog uses the second mode and is written by `src/artifact_tests.py`.
 2. Perfect scenario balance: Identical 20.0% scenario proportions in all training and test environments.
 3. Spectrum logging: Explicitly logs sampled 8-channel excess shares (R02-R09) at peak passage in the catalog.
 4. Multi-nuclide time-evolving spectra & Bateman progeny kinetics:
@@ -24,7 +26,6 @@ Saves:
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -52,6 +53,7 @@ from src.nuclear_physics import (
     compute_injected_dose_rate,
     compute_multinuclide_injection_timeseries,
 )
+from src.runtime_config import BASELINES_FILE, LazyBaselines
 
 CONFIG_PATH = Path(__file__).resolve().parent.parent / "configs" / "config.yaml"
 with open(CONFIG_PATH, "r") as f:
@@ -59,15 +61,8 @@ with open(CONFIG_PATH, "r") as f:
 
 RANDOM_SEED = config.get("random_seed", 42)
 
-# Frozen train-only dry baselines (2017-2022) — used for washout labeling.
-_BASELINES_FILE = Path(__file__).resolve().parent.parent / "data" / "processed" / "station_dry_baselines_train_only.json"
-if not _BASELINES_FILE.exists():
-    raise FileNotFoundError(
-        f"Required train-only baseline file not found: {_BASELINES_FILE}. "
-        "Run: python src/compute_train_only_baselines.py"
-    )
-with open(_BASELINES_FILE, "r") as _f:
-    TRAIN_ONLY_BASELINES = json.load(_f)
+# Frozen fit-fold dry baselines (2017-2020), used for washout labelling and dose coupling.
+TRAIN_ONLY_BASELINES = LazyBaselines(BASELINES_FILE)
 
 STATIONS = [
     {"id": "al_birmingham", "name": "Birmingham, AL", "drop_thresh": -300.0},
@@ -76,25 +71,6 @@ STATIONS = [
     {"id": "tx_dallas", "name": "Dallas, TX", "drop_thresh": -300.0},
     {"id": "fl_tampa", "name": "Tampa, FL", "drop_thresh": -300.0},
 ]
-
-# Traceable dose-rate coupling slopes from data/processed/dose_rate_cpm_regression_summary.csv
-DOSE_COUPLING_SLOPES = {
-    "al_birmingham": 0.01389,
-    "dc_washington": 0.01668,
-    "ca_san_diego": 0.02359,
-    "tx_dallas": 0.01238,
-    "fl_tampa": 0.01142,
-    "pooled": 0.01344,
-}
-_DOSE_CSV = Path(__file__).resolve().parent.parent / "data" / "processed" / "dose_rate_cpm_regression_summary.csv"
-if _DOSE_CSV.exists():
-    _dose_df = pd.read_csv(_DOSE_CSV)
-    for _, _r in _dose_df.iterrows():
-        _sid = str(_r["Station_ID"])
-        if _sid == "pooled_network":
-            DOSE_COUPLING_SLOPES["pooled"] = float(_r["Slope_nSvh_per_CPM"])
-        elif _sid in DOSE_COUPLING_SLOPES:
-            DOSE_COUPLING_SLOPES[_sid] = float(_r["Slope_nSvh_per_CPM"])
 
 SCENARIOS = [
     "fission_pure_cs137",
@@ -262,6 +238,19 @@ def sample_operational_spectrum(
     return w, nuc
 
 
+def parse_filter_reset_steps(value: object) -> list[int] | None:
+    """
+    Parses `filter_reset_steps` ("24" or "12,36") from memory or from CSV.
+
+    pandas reads a column of single integers and blanks back as float ("24.0"), so a plain
+    `isdigit` test would silently drop the filter change.
+    """
+    if value is None or (isinstance(value, float) and np.isnan(value)):
+        return None
+    steps = [int(float(x)) for x in str(value).split(",") if x.strip() and x.strip().lower() != "nan"]
+    return steps or None
+
+
 def _enrich_catalog_with_snr_and_resets(
     df_catalog: pd.DataFrame,
     timing_mode: str = "filter_terminated",
@@ -278,6 +267,8 @@ def _enrich_catalog_with_snr_and_resets(
     """
     rng = np.random.RandomState(seed + 101)
     cat = df_catalog.copy()
+    # An all-empty column read back from CSV is float64 and rejects the strings written below.
+    cat["filter_reset_steps"] = pd.Series([""] * len(cat), index=cat.index, dtype=object)
     share_cols = [f"share_r0{i}" for i in range(2, 10)]
 
     for st in STATIONS:
@@ -286,7 +277,7 @@ def _enrich_catalog_with_snr_and_resets(
         df = pd.read_csv(csv_file)
         df["dt"] = pd.to_datetime(df["utc_hour"])
         df = df.sort_values("dt").reset_index(drop=True)
-        df["sigma_168h"] = df["gross_cpm"].rolling(168, min_periods=24).std().bfill().fillna(100.0)
+        df["sigma_168h"] = df["gross_cpm"].rolling(168, min_periods=24).std().ffill().fillna(100.0)
         df["precip_24h"] = df["precip_1h_mm"].rolling(24, min_periods=12).sum()
         valid = df["has_radnet_obs"].fillna(False).astype(bool) & df["rad_complete_channels"].fillna(False).astype(bool)
 
@@ -446,7 +437,7 @@ def generate_revised_injection_catalog(
         df["precip_24h"] = df["precip_1h_mm"].rolling(24, min_periods=12).sum()
         valid = df["has_radnet_obs"].fillna(False).astype(bool) & df["rad_complete_channels"].fillna(False).astype(bool)
 
-        k_dose_mean = DOSE_COUPLING_SLOPES.get(st_id, DOSE_COUPLING_SLOPES["pooled"])
+        k_dose_mean = float(TRAIN_ONLY_BASELINES[st_id]["k_dose_slope"])  # fit fold, 2017-2020
 
         train_drops = [d for d in detected_drop_indices if df.loc[d, "dt"] < pd.Timestamp("2023-01-01")]
         test_drops = [d for d in detected_drop_indices if df.loc[d, "dt"] >= pd.Timestamp("2023-01-01")]
@@ -863,8 +854,7 @@ def build_and_save_labeled_datasets(
     (`add_counting_noise`), and independent ICRP-74 + detector-geometry dose coupling
     (`independent_dose`).
     """
-    with open(_BASELINES_FILE, "r") as f:
-        train_baselines = json.load(f)
+    train_baselines = TRAIN_ONLY_BASELINES
 
     rng = np.random.RandomState(seed + 777)
     reconciliation_rows = []
@@ -927,8 +917,7 @@ def build_and_save_labeled_datasets(
 
                 spec = np.array([float(row[f"share_r0{ch_i+2}"]) for ch_i in range(8)], dtype=float)
                 k_dose = float(row["k_dose"])
-                resets_raw = str(row.get("filter_reset_steps", "") or "").strip()
-                reset_steps = [int(x) for x in resets_raw.split(",") if x.strip().isdigit()] if resets_raw else None
+                reset_steps = parse_filter_reset_steps(row.get("filter_reset_steps"))
 
                 gross_prof, ch_prof = compute_multinuclide_injection_timeseries(
                     shape_family=str(row["shape_family"]),
@@ -995,9 +984,10 @@ def build_and_save_labeled_datasets(
 
 if __name__ == "__main__":
     frozen_catalog = Path("data/processed/synthetic_injection_catalog.csv")
-    if frozen_catalog.exists():
-        print(f"Loading frozen injection catalog: {frozen_catalog}")
-        cat = pd.read_csv(frozen_catalog)
-    else:
-        cat = generate_revised_injection_catalog()
-    build_and_save_labeled_datasets(cat)
+    if not frozen_catalog.exists():
+        raise SystemExit(
+            f"{frozen_catalog} not found. Run: python src/artifact_tests.py "
+            "(it builds the frozen catalog and the labelled files)."
+        )
+    print(f"Loading frozen injection catalog: {frozen_catalog}")
+    build_and_save_labeled_datasets(pd.read_csv(frozen_catalog))

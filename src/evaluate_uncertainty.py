@@ -12,7 +12,6 @@ from pathlib import Path
 import sys
 from typing import Any
 
-import lightgbm as lgb
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -21,6 +20,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from src.classifier import fit_classifier, fit_seeds, make_classifier
 from src.artifact_tests import (
     _build_station_features_for_config,
     _enrich_catalog_with_snr_and_resets,
@@ -51,8 +51,6 @@ from src.uncertainty import (
     paired_detector_bootstrap,
     verify_interval_coverage_simulation,
 )
-
-
 def _compute_single_detector_intervals(
     plume_df: pd.DataFrame,
     month_df: pd.DataFrame,
@@ -172,7 +170,7 @@ def _compute_paired_comparisons_with_holm(
             "Exploratory B1: Tier 4 vs B4c (Non-ML) at 5 Val FA/yr Budget",
             "ML_Tier4_PhysicsNuclear",
             "B4c_RadonProjection_Combined",
-            "matched_fa_per_yr",
+            "matched_fa_budget",
             5.0,
         ),
         (
@@ -180,7 +178,7 @@ def _compute_paired_comparisons_with_holm(
             "Exploratory B2: Tier 4 vs B4c (Non-ML) at 10 Val FA/yr Budget",
             "ML_Tier4_PhysicsNuclear",
             "B4c_RadonProjection_Combined",
-            "matched_fa_per_yr",
+            "matched_fa_budget",
             10.0,
         ),
         (
@@ -188,7 +186,7 @@ def _compute_paired_comparisons_with_holm(
             "Exploratory B3: Tier 4 vs Tier 3 at 5 Val FA/yr Budget (Matched Max Det)",
             "ML_Tier4_PhysicsNuclear",
             "ML_Tier3_WeatherFusion",
-            "matched_fa_per_yr",
+            "matched_fa_budget",
             5.0,
         ),
         (
@@ -196,7 +194,7 @@ def _compute_paired_comparisons_with_holm(
             "Exploratory B4: Tier 4 vs Tier 3 at 10 Val FA/yr Budget (Matched Max Det)",
             "ML_Tier4_PhysicsNuclear",
             "ML_Tier3_WeatherFusion",
-            "matched_fa_per_yr",
+            "matched_fa_budget",
             10.0,
         ),
         (
@@ -244,7 +242,7 @@ def _compute_paired_comparisons_with_holm(
             & (month_df["operating_target"] == op_target)
         ]
         if pa.empty or pb.empty or ma.empty or mb.empty:
-            continue
+            raise ValueError(f"No rows for comparison '{label}' ({op_type}, {op_target})")
 
         res = paired_detector_bootstrap(pa, pb, ma, mb, n_boot=n_boot, alpha=0.05, seed=42 + idx)
         rows.append({
@@ -355,9 +353,9 @@ def _build_grid_evaluation_matrices(
 def _generate_perturbed_catalog(base_catalog: pd.DataFrame, catalog_seed: int) -> pd.DataFrame:
     """
     Generates an independent synthetic plume catalog with RNG seed `catalog_seed`
-    preserving the exact split, station, environment, and 48-hour buffer constraints,
-    while resampling plume start times, nuclide scenarios, passage/retention durations,
-    peak CPMs, and rise parameters.
+    keeping each plume's split, station, environment and start time, while resampling
+    nuclide scenario, passage/retention durations, peak CPM (log-normal factor) and
+    rise parameters.
     """
     rng = np.random.default_rng(catalog_seed)
     cat = base_catalog.copy()
@@ -462,22 +460,8 @@ def run_uncertainty_pipeline() -> None:
         ("Tier 3 (Weather Fusion)", "ML_Tier3_WeatherFusion", TIER_3_FEATURES),
         ("Tier 4 (Physics-Motivated Nuclear)", "ML_Tier4_PhysicsNuclear", TIER_4_NUCLEAR_FEATURES),
     ]:
-        clf = lgb.LGBMClassifier(
-            objective="multiclass",
-            num_class=3,
-            n_estimators=150,
-            learning_rate=0.05,
-            num_leaves=31,
-            max_depth=6,
-            min_child_samples=50,
-            subsample=0.8,
-            colsample_bytree=0.8,
-            class_weight="balanced",
-            random_state=42,
-            n_jobs=4,
-            verbose=-1,
-        )
-        clf.fit(X_fit[f_cols], y_fit)
+        clf = make_classifier(42)
+        clf = fit_classifier(clf, X_fit[f_cols], y_fit)
         det_scores[det_id] = {
             "name": t_name,
             "val_cln": {st: clf.predict_proba(val_data[st]["feats_cln"][f_cols])[:, 2] for st in fit_data},
@@ -627,10 +611,17 @@ def run_uncertainty_pipeline() -> None:
     cat_run_rows = []
 
     cat_runs_path = Path("data/processed/uncertainty_catalog_seed_runs.csv")
-    if cat_runs_path.exists() and "--recompute-catalogs" not in sys.argv:
+    inputs_mtime = max(
+        Path(p).stat().st_mtime
+        for p in (legacy_path, "data/processed/station_dry_baselines_train_only.json", "data/processed/response_templates.json")
+        if Path(p).exists()
+    )
+    fresh = cat_runs_path.exists() and cat_runs_path.stat().st_mtime > inputs_mtime
+    if fresh and "--recompute-catalogs" not in sys.argv:
         df_cat_runs = pd.read_csv(cat_runs_path)
         print(f"Loaded existing {cat_runs_path} ({len(df_cat_runs)} rows)")
     else:
+        # The fits of one catalog do not depend on each other, so the seeds are fitted side by side.
         for c_seed in catalog_seeds:
             print(f"  Evaluating catalog_seed={c_seed} across 3 model seeds...")
             cat_pert = _generate_perturbed_catalog(base_catalog, catalog_seed=c_seed)
@@ -659,29 +650,17 @@ def run_uncertainty_pipeline() -> None:
             val_slices_c = [sl for st in tr_c for sl in tr_c[st]["val_inj_slices"]]
             test_slices_c = [sl for st in te_c for sl in te_c[st]["test_inj_slices"]]
 
+            tiers = [
+                ("Tier 1 (Gross)", "ML_Tier1_Gross", TIER_1_FEATURES),
+                ("Tier 2 (Spectral)", "ML_Tier2_Spectral", TIER_2_FEATURES),
+                ("Tier 3 (Weather Fusion)", "ML_Tier3_WeatherFusion", TIER_3_FEATURES),
+                ("Tier 4 (Physics-Motivated Nuclear)", "ML_Tier4_PhysicsNuclear", TIER_4_NUCLEAR_FEATURES),
+            ]
+            fitted = {det_id: dict(zip(model_seeds, fit_seeds(model_seeds, x_tr_c[f_cols], y_tr_c))) for _, det_id, f_cols in tiers}
+
             for m_seed in model_seeds:
-                for t_name, det_id, f_cols in [
-                    ("Tier 1 (Gross)", "ML_Tier1_Gross", TIER_1_FEATURES),
-                    ("Tier 2 (Spectral)", "ML_Tier2_Spectral", TIER_2_FEATURES),
-                    ("Tier 3 (Weather Fusion)", "ML_Tier3_WeatherFusion", TIER_3_FEATURES),
-                    ("Tier 4 (Physics-Motivated Nuclear)", "ML_Tier4_PhysicsNuclear", TIER_4_NUCLEAR_FEATURES),
-                ]:
-                    clf_c = lgb.LGBMClassifier(
-                        objective="multiclass",
-                        num_class=3,
-                        n_estimators=150,
-                        learning_rate=0.05,
-                        num_leaves=31,
-                        max_depth=6,
-                        min_child_samples=50,
-                        subsample=0.8,
-                        colsample_bytree=0.8,
-                        class_weight="balanced",
-                        random_state=m_seed,
-                        n_jobs=4,
-                        verbose=-1,
-                    )
-                    clf_c.fit(x_tr_c[f_cols], y_tr_c)
+                for t_name, det_id, f_cols in tiers:
+                    clf_c = fitted[det_id].pop(m_seed)
 
                     vp_inj = {st: clf_c.predict_proba(tr_c[st]["feats_inj"][f_cols])[:, 2] for st in tr_c}
                     vp_cln = {st: clf_c.predict_proba(tr_c[st]["feats_cln"][f_cols])[:, 2] for st in tr_c}

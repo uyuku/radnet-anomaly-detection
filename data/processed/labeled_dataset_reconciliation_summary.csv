@@ -1,11 +1,11 @@
 Station_ID,Station_Name,Split,Total_Hours,Normal_Hours,Washout_Hours,Fission_Hours,Unobserved_Hours
-al_birmingham,"Birmingham, AL",train,52584,40209,875,1568,9932
-al_birmingham,"Birmingham, AL",test,26304,21944,353,2116,1891
-dc_washington,"Washington, DC",train,52584,43029,1186,1405,6964
-dc_washington,"Washington, DC",test,26304,20047,237,1982,4038
-ca_san_diego,"San Diego, CA",train,52584,47347,6,1504,3727
-ca_san_diego,"San Diego, CA",test,26304,23001,0,1963,1340
-tx_dallas,"Dallas, TX",train,52584,43980,1024,1388,6192
-tx_dallas,"Dallas, TX",test,26304,13435,243,1800,10826
-fl_tampa,"Tampa, FL",train,52584,42836,209,1373,8166
-fl_tampa,"Tampa, FL",test,26304,17378,19,2110,6797
+al_birmingham,"Birmingham, AL",train,52584,40251,815,1586,9932
+al_birmingham,"Birmingham, AL",test,26304,22214,358,1841,1891
+dc_washington,"Washington, DC",train,52584,42425,1750,1445,6964
+dc_washington,"Washington, DC",test,26304,19979,361,1926,4038
+ca_san_diego,"San Diego, CA",train,52584,47277,5,1575,3727
+ca_san_diego,"San Diego, CA",test,26304,23109,0,1855,1340
+tx_dallas,"Dallas, TX",train,52584,43874,997,1521,6192
+tx_dallas,"Dallas, TX",test,26304,13420,234,1824,10826
+fl_tampa,"Tampa, FL",train,52584,42628,251,1539,8166
+fl_tampa,"Tampa, FL",test,26304,17099,23,2385,6797

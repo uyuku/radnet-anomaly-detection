@@ -31,6 +31,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.metrics import roc_auc_score
 
+from src.classifier import fission_scores, fit_classifier, fit_seeds
 from src.analyze_filter_cycles_multi_station import detect_filter_drops
 from src.detector_response import (
     apply_counting_noise,
@@ -60,11 +61,14 @@ from src.synthetic_injection import (
     build_and_save_labeled_datasets,
     classify_snr_bin,
     generate_revised_injection_catalog,
+    parse_filter_reset_steps,
 )
+from src.runtime_config import LGBM_DETERMINISTIC, N_JOBS
 
 LABEL_MAP = {"normal": 0, "radon_washout": 1, "fission_product": 2}
 HOURS_PER_YEAR = 8766.0
 SEEDS_20 = list(range(42, 62))
+WARMUP_HOURS = 250
 
 TIER_DEFS: list[tuple[str, list[str]]] = [
     ("Tier 1 (Gross)", TIER_1_FEATURES),
@@ -107,7 +111,7 @@ def evaluate_filter_age_leakage(
     Trains a LightGBM binary classifier using ONLY `hours_since_last_filter_drop` and
     `hour_of_day` on 2017-2020 to separate `injection_active` hours from clean hours
     on 2021-2022 validation and 2023-2025 test.
-    Pass condition: validation AUC near 0.5 (|AUC - 0.5| <= 0.05).
+    Pass condition: validation AUC near 0.5 (|AUC - 0.5| <= 0.05). The test AUC is reported next to it.
     Also tests whether Tier 4's score at plume onset correlates with filter age.
     """
     x_tr, y_tr = [], []
@@ -159,10 +163,11 @@ def evaluate_filter_age_leakage(
         min_child_samples=50,
         class_weight="balanced",
         random_state=seed,
-        n_jobs=1,
+        n_jobs=N_JOBS,
+        **LGBM_DETERMINISTIC,
         verbose=-1,
     )
-    clf.fit(X_train, y_train)
+    clf = fit_classifier(clf, X_train, y_train)
 
     p_val = clf.predict_proba(X_val)[:, 1]
     p_te = clf.predict_proba(X_test)[:, 1]
@@ -181,7 +186,7 @@ def evaluate_filter_age_leakage(
             onset_r = float(res.statistic)
             onset_p = float(res.pvalue)
 
-    verdict = "PASS (no filter-age leakage)" if abs(auc_val - 0.5) <= 0.055 else "ARTIFACT_DETECTED (filter-age leakage)"
+    verdict = "PASS (no filter-age leakage)" if abs(auc_val - 0.5) <= 0.05 else "ARTIFACT_DETECTED (filter-age leakage)"
     return {
         "timing_variant": timing_label,
         "fraction_plumes_ending_at_filter_drop": round(frac_end_at_drop, 4),
@@ -348,8 +353,7 @@ def _build_station_features_for_config(
                     }
 
                 k_dose = float(row["k_dose"])
-                resets_raw = str(row.get("filter_reset_steps", "") or "").strip()
-                reset_steps = [int(x) for x in resets_raw.split(",") if x.strip().isdigit()] if resets_raw else None
+                reset_steps = parse_filter_reset_steps(row.get("filter_reset_steps"))
 
                 gross_prof, ch_prof = compute_multinuclide_injection_timeseries(
                     shape_family=str(row["shape_family"]),
@@ -403,7 +407,7 @@ def _build_station_features_for_config(
                     if len(idx) > 0:
                         val_inj_slices.append((st_id, idx, str(r["injection_id"])))
                 train_data[st_id] = {
-                    "df_warmup": sub.iloc[-250:].copy(),
+                    "df_warmup": sub.iloc[-WARMUP_HOURS:].copy(),
                     "feats_inj": feats_inj,
                     "feats_cln": feats_cln,
                     "m_tr": m_tr,
@@ -460,7 +464,6 @@ def _evaluate_tier_on_prepared_data(
     feature_cols: list[str],
     seeds: list[int],
     target_det: float = 0.95,
-    exclude_train_scenario: str | None = None,
     only_test_scenario: str | None = None,
 ) -> dict:
     """
@@ -475,10 +478,7 @@ def _evaluate_tier_on_prepared_data(
 
     for st_id, tr_d in train_data.items():
         f_inj = tr_d["feats_inj"]
-        m_tr = tr_d["m_tr"].copy()
-        if exclude_train_scenario is not None:
-            # Exclude rows belonging to the held-out scenario
-            pass
+        m_tr = tr_d["m_tr"]
         x_tr_list.append(f_inj.loc[m_tr, feature_cols])
         y_tr_list.append(f_inj.loc[m_tr, "label"].map(LABEL_MAP))
         val_slices_all.extend(tr_d["val_inj_slices"])
@@ -503,30 +503,30 @@ def _evaluate_tier_on_prepared_data(
     per_plume_records = []
     onset_age_scores = []
 
-    for seed in seeds:
-        clf = lgb.LGBMClassifier(
-            n_estimators=150,
-            learning_rate=0.05,
-            num_leaves=31,
-            max_depth=6,
-            min_child_samples=50,
-            subsample=0.8,
-            colsample_bytree=0.8,
-            class_weight="balanced",
-            random_state=seed,
-            n_jobs=4,
-            verbose=-1,
-        )
-        clf.fit(X_train, y_train)
+    models = fit_seeds(seeds, X_train, y_train)
+    def plume_rows(data: dict[str, dict], feats: str, slices: list[tuple]) -> dict[str, np.ndarray]:
+        masks = {st_id: np.zeros(len(d[feats]), dtype=bool) for st_id, d in data.items()}
+        for sl in slices:
+            masks[sl[0]][sl[1]] = True
+        return masks
+
+    # Injected series are only read inside the plume windows, validation scores only in 2021-2022.
+    seed_scores = {
+        name: fission_scores(models, {st_id: d[feats][feature_cols] for st_id, d in data.items()}, rows)
+        for name, data, feats, rows in [
+            ("val_inj", train_data, "feats_inj", plume_rows(train_data, "feats_inj", val_slices_all)),
+            ("val_cln", train_data, "feats_cln", {st_id: d["m_val_calendar"] for st_id, d in train_data.items()}),
+            ("test_inj", test_data, "feats_inj", plume_rows(test_data, "feats_inj", test_slices_all)),
+            ("test_cln", test_data, "feats_cln", {st_id: np.ones(len(d["feats_cln"]), bool) for st_id, d in test_data.items()}),
+        ]
+    }
+
+    for seed_i, seed in enumerate(seeds):
 
         # Vectorized validation threshold selection matching train_and_evaluate_rigorous.py
-        val_p_inj = {}
-        val_p_cln = {}
-        val_obs_hours = 0
-        for st_id, tr_d in train_data.items():
-            val_p_inj[st_id] = clf.predict_proba(tr_d["feats_inj"][feature_cols])[:, 2]
-            val_p_cln[st_id] = clf.predict_proba(tr_d["feats_cln"][feature_cols])[:, 2]
-            val_obs_hours += int(tr_d["val_valid"].sum())
+        val_p_inj = seed_scores["val_inj"][seed_i]
+        val_p_cln = seed_scores["val_cln"][seed_i]
+        val_obs_hours = sum(int(tr_d["val_valid"].sum()) for tr_d in train_data.values())
         val_st_years = max(1e-6, val_obs_hours / HOURS_PER_YEAR)
 
         tau_det = np.zeros(len(THRESHOLD_GRID))
@@ -558,17 +558,13 @@ def _evaluate_tier_on_prepared_data(
         taus.append(tau)
 
         # Test evaluation
-        test_p_inj = {}
-        test_p_cln = {}
+        test_p_inj = seed_scores["test_inj"][seed_i]
+        test_p_cln = seed_scores["test_cln"][seed_i]
         tot_ep = 0
         tot_alarm_hrs = 0
         rain_alarm_hrs = 0
         for st_id, te_d in test_data.items():
-            p_i = clf.predict_proba(te_d["feats_inj"][feature_cols])[:, 2]
-            p_c = clf.predict_proba(te_d["feats_cln"][feature_cols])[:, 2]
-            test_p_inj[st_id] = p_i
-            test_p_cln[st_id] = p_c
-
+            p_c = test_p_cln[st_id]
             val_m = te_d["valid"].to_numpy(dtype=bool)
             al = (p_c >= tau) & val_m
             prior = np.concatenate([[False], al[:-1]])
@@ -606,7 +602,7 @@ def _evaluate_tier_on_prepared_data(
                 "detected": int(is_det),
                 "delay_hours": delay_h,
                 "onset_score": float(p_i_sub[0]),
-                " onset_channel_max_z": float(
+                "onset_channel_max_z": float(
                     np.max([
                         abs(test_data[st_id]["feats_inj"].loc[idx[0], "stripped_excess_r03_z"]),
                         abs(test_data[st_id]["feats_inj"].loc[idx[0], "stripped_excess_r05_z"]),
@@ -666,7 +662,7 @@ def evaluate_snr_stratification(
                 det_rate = round(100.0 * float(sub_b["detected"].mean()), 2)
                 med_delay = round(float(sub_b.loc[sub_b["detected"] == 1, "delay_hours"].median()), 2) if (sub_b["detected"] == 1).any() else np.nan
                 mean_gross_snr = round(float(sub_b["peak_snr_168h"].mean()), 2)
-                mean_ch_z = round(float(sub_b[" onset_channel_max_z"].mean()), 2)
+                mean_ch_z = round(float(sub_b["onset_channel_max_z"].mean()), 2)
                 rows.append({
                     "benchmark": benchmark_label,
                     "tier_name": tier_name,
@@ -676,12 +672,6 @@ def evaluate_snr_stratification(
                     "mean_onset_channel_stripped_z": mean_ch_z,
                     "realized_detection_pct": det_rate,
                     "median_delay_hours": med_delay,
-                    "explanation": (
-                        "Sub-1-sigma gross plumes concentrate 38-68% of counts in a single photopeak channel "
-                        "(R03/R05/R07) whose dry SD is ~18% of gross SD, yielding >2 sigma channel excess."
-                        if b == "<1.0_sigma"
-                        else "Standard multi-sigma gross and spectral excess."
-                    ),
                 })
     return pd.DataFrame(rows)
 
@@ -717,19 +707,26 @@ def run_all_artifact_evaluations() -> None:
         merged_by_station[st_id] = df
 
         sub_tr = df[(df["dt"] >= "2017-01-01") & (df["dt"] < "2023-01-01")].copy().reset_index(drop=True)
-        sub_te = df[(df["dt"] >= "2023-01-01") & (df["dt"] < "2026-01-01")].copy().reset_index(drop=True)
+        # 250 h of 2022 history, as for the injected test series, so both start 2023 with full windows
+        first_te = int(np.flatnonzero(df["dt"] >= "2023-01-01")[0])
+        sub_te = df.iloc[first_te - WARMUP_HOURS :][lambda d: d["dt"] < "2026-01-01"].copy().reset_index(drop=True)
         for s_df in (sub_tr, sub_te):
             s_df["label"] = "normal"
             s_df["injection_active"] = False
         clean_feats_cache[(st_id, "train")] = compute_features_for_series(sub_tr, st_id, use_injected=False)
-        clean_feats_cache[(st_id, "test")] = compute_features_for_series(sub_te, st_id, use_injected=False)
+        clean_feats_cache[(st_id, "test")] = compute_features_for_series(sub_te, st_id, use_injected=False).iloc[
+            WARMUP_HOURS:
+        ].reset_index(drop=True)
 
     # Prepare catalogs:
     # (1) Legacy v1 catalog (hand-written templates, filter-terminated)
     legacy_path = Path("data/processed/synthetic_injection_catalog_legacy_v1.csv")
-    if not legacy_path.exists():
-        legacy_path = Path("data/processed/synthetic_injection_catalog.csv")
-    cat_legacy_raw = pd.read_csv(legacy_path)
+    if legacy_path.exists():
+        cat_legacy_raw = pd.read_csv(legacy_path)
+    else:
+        cat_legacy_raw = generate_revised_injection_catalog(
+            timing_mode="filter_terminated", use_derived_templates=False, seed=42, save_path=legacy_path
+        )
     cat_legacy = _enrich_catalog_with_snr_and_resets(
         cat_legacy_raw, timing_mode="filter_terminated", use_derived_templates=False, seed=42
     )
@@ -744,7 +741,14 @@ def run_all_artifact_evaluations() -> None:
         cat_legacy_raw, timing_mode="continuous_arbitrary_end", use_derived_templates=True, seed=42
     )
 
-    print("=== Step 3: Evaluating Old Legacy Benchmark vs Realism Ablations (Part C, D, E) ===")
+    # Every other stage starts from this catalog and these labelled files.
+    print("=== Step 3: Saving the Realistic Catalog and Labeled Datasets ===")
+    cat_realistic.to_csv("data/processed/synthetic_injection_catalog.csv", index=False)
+    build_and_save_labeled_datasets(
+        cat_realistic, add_counting_noise=True, independent_dose=True, seed=42, save_files=True
+    )
+
+    print("=== Step 4: Evaluating Old Legacy Benchmark vs Realism Ablations (Part C, D, E) ===")
     # A. Old legacy benchmark (20 seeds)
     tr_old, te_old = _build_station_features_for_config(
         cat_legacy, merged_by_station, clean_feats_cache, train_baselines,
@@ -857,8 +861,8 @@ def run_all_artifact_evaluations() -> None:
     pd.DataFrame(timing_rows).to_csv("data/processed/plume_timing_comparison.csv", index=False)
     print("Wrote data/processed/plume_timing_comparison.csv")
 
-    # === Step 4: Part D Artifact Tests 1-4 ===
-    print("=== Step 4: Running Part D Artifact Tests 1-4 ===")
+    # === Step 5: Part D Artifact Tests 1-4 ===
+    print("=== Step 5: Running Part D Artifact Tests 1-4 ===")
     # D.1 Filter-age leakage
     leak_old = evaluate_filter_age_leakage(
         cat_legacy, merged_by_station, "legacy_filter_terminated",
@@ -881,6 +885,13 @@ def run_all_artifact_evaluations() -> None:
     res_t4_circ = ab2_results["Tier 4 (Physics-Motivated Nuclear)"]
     res_t4_removed = _evaluate_tier_on_prepared_data(tr_new, te_new, tier4_no_dose_cols, seeds=SEEDS_20, target_det=0.95)
     res_t4_indep = new_results["Tier 4 (Physics-Motivated Nuclear)"]
+
+    def _dose_verdict(res: dict) -> str:
+        d_det = res["det_pct_mean"] - res_t4_circ["det_pct_mean"]
+        d_fa = res["fa_per_yr_mean"] - res_t4_circ["fa_per_yr_mean"]
+        status = "PASS" if abs(d_det) < 1.0 else "CHECK"
+        return f"{status} (detection {d_det:+.2f} pp, false alarms {d_fa:+.2f}/yr against the circular case)"
+
     dose_rows = [
         {
             "condition": "0_circular_dose_coupling (same k_dose_channel in generator and feature)",
@@ -902,7 +913,7 @@ def run_all_artifact_evaluations() -> None:
             "fa_per_yr_mean": res_t4_removed["fa_per_yr_mean"],
             "fa_per_yr_std": res_t4_removed["fa_per_yr_std"],
             "median_delay_hrs": res_t4_removed["median_delay_hrs"],
-            "verdict": "PASS (feature removal changes detection by < 1 pp)",
+            "verdict": _dose_verdict(res_t4_removed),
         },
         {
             "condition": "b_kept_with_independent_dose_coupling",
@@ -913,7 +924,7 @@ def run_all_artifact_evaluations() -> None:
             "fa_per_yr_mean": res_t4_indep["fa_per_yr_mean"],
             "fa_per_yr_std": res_t4_indep["fa_per_yr_std"],
             "median_delay_hrs": res_t4_indep["median_delay_hrs"],
-            "verdict": "PASS (independent coupling eliminates circularity with minimal impact)",
+            "verdict": _dose_verdict(res_t4_indep),
         },
     ]
     pd.DataFrame(dose_rows).to_csv("data/processed/artifact_dose_circularity.csv", index=False)
@@ -929,8 +940,8 @@ def run_all_artifact_evaluations() -> None:
     df_snr.to_csv("data/processed/artifact_snr_stratification.csv", index=False)
     print("Wrote data/processed/artifact_snr_stratification.csv")
 
-    # === Step 5: Part B Hold-Out Template Tests ===
-    print("=== Step 5: Running Part B Hold-Out Template Evaluations ===")
+    # === Step 6: Part B Hold-Out Template Tests ===
+    print("=== Step 6: Running Part B Hold-Out Template Evaluations ===")
     holdout_rows = []
     SEEDS_3 = [42, 43, 44]
 
@@ -1016,13 +1027,6 @@ def run_all_artifact_evaluations() -> None:
 
     pd.DataFrame(holdout_rows).to_csv("data/processed/benchmark_holdout_templates.csv", index=False)
     print("Wrote data/processed/benchmark_holdout_templates.csv")
-
-    # === Step 6: Save Regenerated Realistic Catalog and Labeled Datasets ===
-    print("=== Step 6: Saving Regenerated Realistic Catalog & Labeled Datasets ===")
-    cat_realistic.to_csv("data/processed/synthetic_injection_catalog.csv", index=False)
-    build_and_save_labeled_datasets(
-        cat_realistic, add_counting_noise=True, independent_dose=True, seed=42, save_files=True
-    )
 
 
 def train_data_with_excluded_scenario(

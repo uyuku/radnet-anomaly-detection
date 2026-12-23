@@ -30,17 +30,17 @@ rolling_cpm_5s,Rolling 7-Day Mean + Global Sigma,5.0,"San Diego, CA",ca_san_dieg
 rolling_cpm_5s,Rolling 7-Day Mean + Global Sigma,5.0,"Dallas, TX",tx_dallas,7.06,Rolling 168h + 5.0s (1646.6 CPM),417,59.09,193,27.35,74.1,85.37,86.81,88.08,11.51,2.16
 rolling_cpm_5s,Rolling 7-Day Mean + Global Sigma,5.0,"Tampa, FL",fl_tampa,7.13,Rolling 168h + 5.0s (2046.1 CPM),6,0.84,5,0.7,66.67,66.67,66.67,80.0,0.0,1.2
 dose_rate_3s,Global Dose Rate Sigma,3.0,"Birmingham, AL",al_birmingham,7.35,62.0 nSv/h (3.0s over 52.9),2501,340.07,851,115.71,58.78,71.97,76.93,68.63,8.84,2.94
-dose_rate_3s,Global Dose Rate Sigma,3.0,"Washington, DC",dc_washington,7.4,46.7 nSv/h (3.0s over 30.8),1848,249.74,475,64.19,33.66,41.23,44.16,65.47,44.81,3.89
+dose_rate_3s,Global Dose Rate Sigma,3.0,"Washington, DC",dc_washington,7.4,45.3 nSv/h (3.0s over 30.9),2041,275.83,498,67.3,33.17,40.91,43.8,66.87,44.59,4.1
 dose_rate_3s,Global Dose Rate Sigma,3.0,"San Diego, CA",ca_san_diego,8.08,119.8 nSv/h (3.0s over 100.5),49,6.06,32,3.96,36.73,51.02,51.02,31.25,44.9,1.53
 dose_rate_3s,Global Dose Rate Sigma,3.0,"Dallas, TX",tx_dallas,7.06,46.3 nSv/h (3.0s over 39.4),2153,305.07,677,95.93,59.17,76.82,80.31,69.87,15.42,3.18
-dose_rate_3s,Global Dose Rate Sigma,3.0,"Tampa, FL",fl_tampa,7.13,46.6 nSv/h (3.0s over 30.9),41,5.75,26,3.65,78.05,90.24,90.24,92.31,9.76,1.58
+dose_rate_3s,Global Dose Rate Sigma,3.0,"Tampa, FL",fl_tampa,7.13,37.1 nSv/h (3.0s over 31.7),741,103.92,374,52.45,53.85,65.59,66.8,56.95,27.8,1.98
 dose_rate_4s,Global Dose Rate Sigma,4.0,"Birmingham, AL",al_birmingham,7.35,65.0 nSv/h (4.0s over 52.9),1500,203.96,541,73.56,70.93,83.07,85.73,80.96,3.53,2.77
-dose_rate_4s,Global Dose Rate Sigma,4.0,"Washington, DC",dc_washington,7.4,52.0 nSv/h (4.0s over 30.8),1018,137.57,295,39.87,33.99,41.26,44.11,64.07,45.19,3.45
+dose_rate_4s,Global Dose Rate Sigma,4.0,"Washington, DC",dc_washington,7.4,50.1 nSv/h (4.0s over 30.9),1238,167.31,366,49.46,34.81,42.08,44.75,63.93,44.83,3.38
 dose_rate_4s,Global Dose Rate Sigma,4.0,"San Diego, CA",ca_san_diego,8.08,126.2 nSv/h (4.0s over 100.5),17,2.1,9,1.11,58.82,70.59,70.59,55.56,23.53,1.89
 dose_rate_4s,Global Dose Rate Sigma,4.0,"Dallas, TX",tx_dallas,7.06,48.7 nSv/h (4.0s over 39.4),1611,228.27,532,75.38,67.41,85.1,88.64,80.26,7.95,3.03
-dose_rate_4s,Global Dose Rate Sigma,4.0,"Tampa, FL",fl_tampa,7.13,51.9 nSv/h (4.0s over 30.9),12,1.68,10,1.4,75.0,83.33,83.33,90.0,16.67,1.2
+dose_rate_4s,Global Dose Rate Sigma,4.0,"Tampa, FL",fl_tampa,7.13,39.0 nSv/h (4.0s over 31.7),474,66.47,240,33.66,63.71,76.58,77.22,69.17,19.62,1.98
 dose_rate_5s,Global Dose Rate Sigma,5.0,"Birmingham, AL",al_birmingham,7.35,68.1 nSv/h (5.0s over 52.9),996,135.43,393,53.44,76.71,87.75,88.96,86.51,2.51,2.53
-dose_rate_5s,Global Dose Rate Sigma,5.0,"Washington, DC",dc_washington,7.4,57.4 nSv/h (5.0s over 30.8),665,89.87,201,27.16,34.59,41.95,44.66,65.17,44.21,3.31
+dose_rate_5s,Global Dose Rate Sigma,5.0,"Washington, DC",dc_washington,7.4,54.9 nSv/h (5.0s over 30.9),851,115.01,256,34.6,33.96,42.07,44.65,65.23,44.3,3.32
 dose_rate_5s,Global Dose Rate Sigma,5.0,"San Diego, CA",ca_san_diego,8.08,132.6 nSv/h (5.0s over 100.5),7,0.87,6,0.74,57.14,71.43,71.43,66.67,28.57,1.17
 dose_rate_5s,Global Dose Rate Sigma,5.0,"Dallas, TX",tx_dallas,7.06,51.0 nSv/h (5.0s over 39.4),1279,181.23,440,62.35,72.71,90.3,92.89,87.05,4.46,2.91
-dose_rate_5s,Global Dose Rate Sigma,5.0,"Tampa, FL",fl_tampa,7.13,57.1 nSv/h (5.0s over 30.9),4,0.56,4,0.56,100.0,100.0,100.0,100.0,0.0,1.0
+dose_rate_5s,Global Dose Rate Sigma,5.0,"Tampa, FL",fl_tampa,7.13,40.8 nSv/h (5.0s over 31.7),241,33.8,123,17.25,74.69,89.21,90.04,83.74,7.88,1.96

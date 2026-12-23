@@ -9,7 +9,6 @@ import hashlib
 import os
 import stat
 import sys
-import time
 import zipfile
 from pathlib import Path
 
@@ -17,11 +16,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import numpy as np
 import pandas as pd
-import requests
 
-from src.download_pilot_data import log_download, update_manifest
+from src.download_pilot_data import fetch_to_file, format_size, log_download, update_manifest
 from src.generalization_tampa import audit_station_raw_data_quality
-from src.merge_radnet_weather import CHANNEL_KEYS, YEARS, load_and_clean_noaa
+from src.merge_radnet_weather import CHANNEL_KEYS, YEARS, clean_dose_rate, load_and_clean_noaa
 
 EXTENDED_CANDIDATES = [
     {
@@ -107,37 +105,16 @@ def _download_file(url: str, target_path: Path, station_label: str, notes: str) 
                 target_path.unlink()
         if not is_bad_html:
             sha256 = hashlib.sha256(target_path.read_bytes()).hexdigest()
-            size_mb = target_path.stat().st_size / (1024 * 1024)
-            size_str = f"{size_mb:.2f} MB" if size_mb >= 1 else f"{target_path.stat().st_size / 1024:.1f} KB"
+            size_str = format_size(target_path)
             update_manifest(target_path.name, sha256)
             log_download(station_label, url, target_path.name, sha256, size_str, notes)
             return
 
-    headers = {"User-Agent": "RadNet-Research/1.0"}
-    for attempt in range(3):
-        try:
-            resp = requests.get(url, headers=headers, stream=True, timeout=60)
-            resp.raise_for_status()
-            tmp = target_path.with_suffix(".tmp")
-            hasher = hashlib.sha256()
-            with open(tmp, "wb") as f:
-                for chunk in resp.iter_content(chunk_size=65536):
-                    if chunk:
-                        f.write(chunk)
-                        hasher.update(chunk)
-            tmp.rename(target_path)
-            os.chmod(target_path, stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
-            file_hash = hasher.hexdigest()
-            size_mb = target_path.stat().st_size / (1024 * 1024)
-            size_str = f"{size_mb:.2f} MB" if size_mb >= 1 else f"{target_path.stat().st_size / 1024:.1f} KB"
-            update_manifest(target_path.name, file_hash)
-            log_download(station_label, url, target_path.name, file_hash, size_str, notes)
-            print(f"  Downloaded {target_path.name} ({size_str})")
-            return
-        except Exception as exc:
-            print(f"  Attempt {attempt + 1} failed for {url}: {exc}")
-            time.sleep(2)
-    raise RuntimeError(f"Failed to download {url}")
+    file_hash = fetch_to_file(url, target_path)
+    size_str = format_size(target_path)
+    update_manifest(target_path.name, file_hash)
+    log_download(station_label, url, target_path.name, file_hash, size_str, notes)
+    print(f"  Downloaded {target_path.name} ({size_str})")
 
 
 def _load_and_clean_radnet_flexible(station: dict) -> pd.DataFrame:
@@ -170,7 +147,7 @@ def _load_and_clean_radnet_flexible(station: dict) -> pd.DataFrame:
     df.loc[df["rad_complete_channels"], "gross_cpm"] = df.loc[df["rad_complete_channels"], chan_cols].sum(axis=1)
 
     dose_col = "DOSE EQUIVALENT RATE (nSv/h)"
-    df["dose_rate_nsvh"] = pd.to_numeric(df[dose_col], errors="coerce") if dose_col in df.columns else np.nan
+    df["dose_rate_nsvh"] = clean_dose_rate(df[dose_col]) if dose_col in df.columns else np.nan
 
     rename_dict = {chan_cols_map[k]: f"cpm_{k.lower()}" for k in CHANNEL_KEYS}
     df = df.rename(columns=rename_dict)
@@ -213,28 +190,24 @@ def prepare_all_extended_stations() -> None:
             )
 
         out_merged = Path(f"data/processed/merged_{st_id}_2017_2025.csv.gz")
-        if out_merged.exists():
-            merged = pd.read_csv(out_merged)
-            merged["utc_hour"] = pd.to_datetime(merged["utc_hour"])
-        else:
-            df_rad = _load_and_clean_radnet_flexible(st)
-            df_weather = load_and_clean_noaa(st)
-            grid = pd.date_range("2017-01-01 00:00:00", "2025-12-31 23:00:00", freq="h", name="utc_hour")
-            df_grid = pd.DataFrame(index=grid).reset_index()
-            merged = pd.merge(df_grid, df_rad, on="utc_hour", how="left")
-            merged = pd.merge(merged, df_weather, on="utc_hour", how="left")
-            merged["station_id"] = st_id.upper()
-            merged["station_name"] = st["name"]
-            merged["year"] = merged["utc_hour"].dt.year
-            merged["month"] = merged["utc_hour"].dt.month
-            merged["day"] = merged["utc_hour"].dt.day
-            merged["hour_utc"] = merged["utc_hour"].dt.hour
-            merged["dayofweek"] = merged["utc_hour"].dt.dayofweek
-            merged["has_radnet_obs"] = merged["gross_cpm"].notna()
-            merged["has_weather_obs"] = merged["temp_c"].notna()
-            merged["is_raining"] = merged["precip_1h_mm"] > 0.0
-            merged.to_csv(out_merged, compression="gzip", index=False)
-            print(f"  Saved {out_merged} ({len(merged):,} rows)")
+        df_rad = _load_and_clean_radnet_flexible(st)
+        df_weather = load_and_clean_noaa(st)
+        grid = pd.date_range("2017-01-01 00:00:00", "2025-12-31 23:00:00", freq="h", name="utc_hour")
+        df_grid = pd.DataFrame(index=grid).reset_index()
+        merged = pd.merge(df_grid, df_rad, on="utc_hour", how="left")
+        merged = pd.merge(merged, df_weather, on="utc_hour", how="left")
+        merged["station_id"] = st_id.upper()
+        merged["station_name"] = st["name"]
+        merged["year"] = merged["utc_hour"].dt.year
+        merged["month"] = merged["utc_hour"].dt.month
+        merged["day"] = merged["utc_hour"].dt.day
+        merged["hour_utc"] = merged["utc_hour"].dt.hour
+        merged["dayofweek"] = merged["utc_hour"].dt.dayofweek
+        merged["has_radnet_obs"] = merged["gross_cpm"].notna()
+        merged["has_weather_obs"] = merged["temp_c"].notna()
+        merged["is_raining"] = merged["precip_1h_mm"] > 0.0
+        merged.to_csv(out_merged, compression="gzip", index=False)
+        print(f"  Saved {out_merged} ({len(merged):,} rows)")
 
         qual_summary, _ = audit_station_raw_data_quality(merged, st_id)
         dts = pd.to_datetime(merged["utc_hour"])

@@ -1,6 +1,6 @@
 Station,Dry Hours Analyzed,Mean Dry Gross (CPM),Diurnal Amplitude (CPM),Diurnal Amplitude (%),Peak Local Hour,Trough Local Hour,Mean Dry Dose (nSv/h),Dose Amplitude (nSv/h)
 "Birmingham, AL",43064,3885.2,290.9,7.49,07:00,19:00,52.9,1.8
-"Washington, DC",42502,2031.6,150.6,7.41,08:00,21:00,30.8,1.1
+"Washington, DC",42502,2031.6,150.6,7.41,08:00,21:00,30.9,1.0
 "San Diego, CA",61508,6940.7,451.2,6.5,07:00,18:00,100.5,2.8
 "Dallas, TX",46876,2918.7,299.9,10.28,08:00,19:00,39.4,1.2
-"Tampa, FL",42370,2081.5,255.3,12.27,08:00,19:00,30.9,1.5
+"Tampa, FL",42370,2081.5,255.3,12.27,08:00,19:00,31.7,1.5

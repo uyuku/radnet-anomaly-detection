@@ -1,0 +1,86 @@
+detector_id,detector_name,split,operating_point_type,operating_target,threshold_label,val_constraint_met,n_plumes,detection_pct,detection_le_6h_pct,detection_le_12h_pct,detection_le_24h_pct,median_delay_hours,false_alarm_episodes,fa_per_station_year,rain_coincident_fa_pct,observed_station_years,scenario_group,val_detection_pct,val_fa_per_yr
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),test,fixed_3sigma,3.0,3.0,True,200,47.5,14.0,33.5,46.0,9.0,1005,82.62,32.5,12.1638,ALL_POOLED,,
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),test,fixed_3sigma,3.0,3.0,True,31,74.19,14.0,33.5,46.0,8.0,1005,82.62,32.5,12.1638,S1_Dry_Single_Nuclide,,
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),test,fixed_3sigma,3.0,3.0,True,100,50.0,14.0,33.5,46.0,10.0,1005,82.62,32.5,12.1638,S2_Rain_Coincident,,
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),test,fixed_3sigma,3.0,3.0,True,49,22.45,14.0,33.5,46.0,15.0,1005,82.62,32.5,12.1638,S3_Low_Level_Prolonged,,
+B1a_Rolling3sigma,Rolling 7-Day 3sigma (Z >= 3.0),test,fixed_3sigma,3.0,3.0,True,20,55.0,14.0,33.5,46.0,8.0,1005,82.62,32.5,12.1638,S4_Complex_Reactor_Mix,,
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,5.0,0.78120,True,200,94.5,39.0,87.5,93.5,7.0,115,9.45,1.0,12.1638,ALL_POOLED,100.0,4.37
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,5.0,0.78120,True,31,100.0,39.0,87.5,93.5,6.0,115,9.45,1.0,12.1638,S1_Dry_Single_Nuclide,100.0,4.37
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,5.0,0.78120,True,100,95.0,39.0,87.5,93.5,8.0,115,9.45,1.0,12.1638,S2_Rain_Coincident,100.0,4.37
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,5.0,0.78120,True,49,87.76,39.0,87.5,93.5,6.0,115,9.45,1.0,12.1638,S3_Low_Level_Prolonged,100.0,4.37
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,5.0,0.78120,True,20,100.0,39.0,87.5,93.5,7.5,115,9.45,1.0,12.1638,S4_Complex_Reactor_Mix,100.0,4.37
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,5.0,1.85302,True,200,84.0,11.5,61.5,79.0,10.0,14,1.15,2.7,12.1638,ALL_POOLED,98.91,0.71
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,5.0,1.85302,True,31,93.55,11.5,61.5,79.0,8.0,14,1.15,2.7,12.1638,S1_Dry_Single_Nuclide,98.91,0.71
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,5.0,1.85302,True,100,92.0,11.5,61.5,79.0,11.0,14,1.15,2.7,12.1638,S2_Rain_Coincident,98.91,0.71
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,5.0,1.85302,True,49,55.1,11.5,61.5,79.0,8.0,14,1.15,2.7,12.1638,S3_Low_Level_Prolonged,98.91,0.71
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,5.0,1.85302,True,20,100.0,11.5,61.5,79.0,10.5,14,1.15,2.7,12.1638,S4_Complex_Reactor_Mix,98.91,0.71
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.98623,True,200,94.5,66.5,87.5,93.0,5.0,83,6.82,9.0,12.1638,ALL_POOLED,100.0,0.0
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.98623,True,31,100.0,66.5,87.5,93.0,5.0,83,6.82,9.0,12.1638,S1_Dry_Single_Nuclide,100.0,0.0
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.98623,True,100,96.0,66.5,87.5,93.0,5.5,83,6.82,9.0,12.1638,S2_Rain_Coincident,100.0,0.0
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.98623,True,49,85.71,66.5,87.5,93.0,3.0,83,6.82,9.0,12.1638,S3_Low_Level_Prolonged,100.0,0.0
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.98623,True,20,100.0,66.5,87.5,93.0,5.5,83,6.82,9.0,12.1638,S4_Complex_Reactor_Mix,100.0,0.0
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.97594,True,200,97.0,74.5,90.0,95.5,4.0,95,7.81,3.6,12.1638,ALL_POOLED,100.0,0.59
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.97594,True,31,100.0,74.5,90.0,95.5,4.0,95,7.81,3.6,12.1638,S1_Dry_Single_Nuclide,100.0,0.59
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.97594,True,100,98.0,74.5,90.0,95.5,5.0,95,7.81,3.6,12.1638,S2_Rain_Coincident,100.0,0.59
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.97594,True,49,91.84,74.5,90.0,95.5,3.0,95,7.81,3.6,12.1638,S3_Low_Level_Prolonged,100.0,0.59
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,5.0,0.97594,True,20,100.0,74.5,90.0,95.5,5.5,95,7.81,3.6,12.1638,S4_Complex_Reactor_Mix,100.0,0.59
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,5.0,0.88002,True,200,99.0,88.5,97.0,99.0,4.0,110,9.04,3.2,12.1638,ALL_POOLED,100.0,1.18
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,5.0,0.88002,True,31,100.0,88.5,97.0,99.0,3.0,110,9.04,3.2,12.1638,S1_Dry_Single_Nuclide,100.0,1.18
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,5.0,0.88002,True,100,100.0,88.5,97.0,99.0,4.0,110,9.04,3.2,12.1638,S2_Rain_Coincident,100.0,1.18
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,5.0,0.88002,True,49,95.92,88.5,97.0,99.0,2.0,110,9.04,3.2,12.1638,S3_Low_Level_Prolonged,100.0,1.18
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,5.0,0.88002,True,20,100.0,88.5,97.0,99.0,4.0,110,9.04,3.2,12.1638,S4_Complex_Reactor_Mix,100.0,1.18
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,5.0,ML>=0.9759|Phys>=1.8530,True,200,97.0,74.5,91.0,95.5,4.0,107,8.8,3.2,12.1638,ALL_POOLED,100.0,1.3
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,5.0,ML>=0.9759|Phys>=1.8530,True,31,100.0,74.5,91.0,95.5,4.0,107,8.8,3.2,12.1638,S1_Dry_Single_Nuclide,100.0,1.3
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,5.0,ML>=0.9759|Phys>=1.8530,True,100,98.0,74.5,91.0,95.5,5.0,107,8.8,3.2,12.1638,S2_Rain_Coincident,100.0,1.3
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,5.0,ML>=0.9759|Phys>=1.8530,True,49,91.84,74.5,91.0,95.5,3.0,107,8.8,3.2,12.1638,S3_Low_Level_Prolonged,100.0,1.3
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,5.0,ML>=0.9759|Phys>=1.8530,True,20,100.0,74.5,91.0,95.5,5.5,107,8.8,3.2,12.1638,S4_Complex_Reactor_Mix,100.0,1.3
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,5.0,ML>=0.8800|Phys>=1.8530,True,200,99.0,88.5,97.0,99.0,4.0,115,9.45,3.3,12.1638,ALL_POOLED,100.0,1.89
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,5.0,ML>=0.8800|Phys>=1.8530,True,31,100.0,88.5,97.0,99.0,3.0,115,9.45,3.3,12.1638,S1_Dry_Single_Nuclide,100.0,1.89
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,5.0,ML>=0.8800|Phys>=1.8530,True,100,100.0,88.5,97.0,99.0,4.0,115,9.45,3.3,12.1638,S2_Rain_Coincident,100.0,1.89
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,5.0,ML>=0.8800|Phys>=1.8530,True,49,95.92,88.5,97.0,99.0,2.0,115,9.45,3.3,12.1638,S3_Low_Level_Prolonged,100.0,1.89
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,5.0,ML>=0.8800|Phys>=1.8530,True,20,100.0,88.5,97.0,99.0,4.0,115,9.45,3.3,12.1638,S4_Complex_Reactor_Mix,100.0,1.89
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,5.0,"w=0.60,tau=0.6050",True,200,92.5,50.5,86.5,91.5,6.0,27,2.22,0.0,12.1638,ALL_POOLED,100.0,0.47
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,5.0,"w=0.60,tau=0.6050",True,31,100.0,50.5,86.5,91.5,6.0,27,2.22,0.0,12.1638,S1_Dry_Single_Nuclide,100.0,0.47
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,5.0,"w=0.60,tau=0.6050",True,100,94.0,50.5,86.5,91.5,7.0,27,2.22,0.0,12.1638,S2_Rain_Coincident,100.0,0.47
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,5.0,"w=0.60,tau=0.6050",True,49,81.63,50.5,86.5,91.5,5.0,27,2.22,0.0,12.1638,S3_Low_Level_Prolonged,100.0,0.47
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,5.0,"w=0.60,tau=0.6050",True,20,100.0,50.5,86.5,91.5,7.0,27,2.22,0.0,12.1638,S4_Complex_Reactor_Mix,100.0,0.47
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,10.0,0.78120,True,200,94.5,39.0,87.5,93.5,7.0,115,9.45,1.0,12.1638,ALL_POOLED,100.0,4.37
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,10.0,0.78120,True,31,100.0,39.0,87.5,93.5,6.0,115,9.45,1.0,12.1638,S1_Dry_Single_Nuclide,100.0,4.37
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,10.0,0.78120,True,100,95.0,39.0,87.5,93.5,8.0,115,9.45,1.0,12.1638,S2_Rain_Coincident,100.0,4.37
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,10.0,0.78120,True,49,87.76,39.0,87.5,93.5,6.0,115,9.45,1.0,12.1638,S3_Low_Level_Prolonged,100.0,4.37
+Stage1_B4c,Stage 1 (B4c): Spectral Radon Projection,test,matched_fa_budget,10.0,0.78120,True,20,100.0,39.0,87.5,93.5,7.5,115,9.45,1.0,12.1638,S4_Complex_Reactor_Mix,100.0,4.37
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,10.0,0.80373,True,200,95.5,41.0,88.0,94.0,7.0,148,12.17,1.0,12.1638,ALL_POOLED,100.0,9.81
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,10.0,0.80373,True,31,100.0,41.0,88.0,94.0,6.0,148,12.17,1.0,12.1638,S1_Dry_Single_Nuclide,100.0,9.81
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,10.0,0.80373,True,100,97.0,41.0,88.0,94.0,8.0,148,12.17,1.0,12.1638,S2_Rain_Coincident,100.0,9.81
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,10.0,0.80373,True,49,87.76,41.0,88.0,94.0,6.0,148,12.17,1.0,12.1638,S3_Low_Level_Prolonged,100.0,9.81
+Stage1_Stage2_Combined,Stage 1+2 Combined Physical Rules,test,matched_fa_budget,10.0,0.80373,True,20,100.0,41.0,88.0,94.0,7.5,148,12.17,1.0,12.1638,S4_Complex_Reactor_Mix,100.0,9.81
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.98623,True,200,94.5,66.5,87.5,93.0,5.0,83,6.82,9.0,12.1638,ALL_POOLED,100.0,0.0
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.98623,True,31,100.0,66.5,87.5,93.0,5.0,83,6.82,9.0,12.1638,S1_Dry_Single_Nuclide,100.0,0.0
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.98623,True,100,96.0,66.5,87.5,93.0,5.5,83,6.82,9.0,12.1638,S2_Rain_Coincident,100.0,0.0
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.98623,True,49,85.71,66.5,87.5,93.0,3.0,83,6.82,9.0,12.1638,S3_Low_Level_Prolonged,100.0,0.0
+Standard_Tier4,Standard Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.98623,True,20,100.0,66.5,87.5,93.0,5.5,83,6.82,9.0,12.1638,S4_Complex_Reactor_Mix,100.0,0.0
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.97594,True,200,97.0,74.5,90.0,95.5,4.0,95,7.81,3.6,12.1638,ALL_POOLED,100.0,0.59
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.97594,True,31,100.0,74.5,90.0,95.5,4.0,95,7.81,3.6,12.1638,S1_Dry_Single_Nuclide,100.0,0.59
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.97594,True,100,98.0,74.5,90.0,95.5,5.0,95,7.81,3.6,12.1638,S2_Rain_Coincident,100.0,0.59
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.97594,True,49,91.84,74.5,90.0,95.5,3.0,95,7.81,3.6,12.1638,S3_Low_Level_Prolonged,100.0,0.59
+Transit_Tier4,Transit-Only Tier 4 Nuclear GBDT,test,matched_fa_budget,10.0,0.97594,True,20,100.0,74.5,90.0,95.5,5.5,95,7.81,3.6,12.1638,S4_Complex_Reactor_Mix,100.0,0.59
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,10.0,0.88002,True,200,99.0,88.5,97.0,99.0,4.0,110,9.04,3.2,12.1638,ALL_POOLED,100.0,1.18
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,10.0,0.88002,True,31,100.0,88.5,97.0,99.0,3.0,110,9.04,3.2,12.1638,S1_Dry_Single_Nuclide,100.0,1.18
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,10.0,0.88002,True,100,100.0,88.5,97.0,99.0,4.0,110,9.04,3.2,12.1638,S2_Rain_Coincident,100.0,1.18
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,10.0,0.88002,True,49,95.92,88.5,97.0,99.0,2.0,110,9.04,3.2,12.1638,S3_Low_Level_Prolonged,100.0,1.18
+Local168h_Transit_Tier4,Local-168h Transit Tier 4 GBDT,test,matched_fa_budget,10.0,0.88002,True,20,100.0,88.5,97.0,99.0,4.0,110,9.04,3.2,12.1638,S4_Complex_Reactor_Mix,100.0,1.18
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,10.0,ML>=0.9759|Phys>=1.8530,True,200,97.0,74.5,91.0,95.5,4.0,107,8.8,3.2,12.1638,ALL_POOLED,100.0,1.3
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,10.0,ML>=0.9759|Phys>=1.8530,True,31,100.0,74.5,91.0,95.5,4.0,107,8.8,3.2,12.1638,S1_Dry_Single_Nuclide,100.0,1.3
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,10.0,ML>=0.9759|Phys>=1.8530,True,100,98.0,74.5,91.0,95.5,5.0,107,8.8,3.2,12.1638,S2_Rain_Coincident,100.0,1.3
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,10.0,ML>=0.9759|Phys>=1.8530,True,49,91.84,74.5,91.0,95.5,3.0,107,8.8,3.2,12.1638,S3_Low_Level_Prolonged,100.0,1.3
+Hybrid_H1,Hybrid Rule H1 (Transit T4 OR Stage 1+2),test,matched_fa_budget,10.0,ML>=0.9759|Phys>=1.8530,True,20,100.0,74.5,91.0,95.5,5.5,107,8.8,3.2,12.1638,S4_Complex_Reactor_Mix,100.0,1.3
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,10.0,ML>=0.8800|Phys>=1.8530,True,200,99.0,88.5,97.0,99.0,4.0,115,9.45,3.3,12.1638,ALL_POOLED,100.0,1.89
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,10.0,ML>=0.8800|Phys>=1.8530,True,31,100.0,88.5,97.0,99.0,3.0,115,9.45,3.3,12.1638,S1_Dry_Single_Nuclide,100.0,1.89
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,10.0,ML>=0.8800|Phys>=1.8530,True,100,100.0,88.5,97.0,99.0,4.0,115,9.45,3.3,12.1638,S2_Rain_Coincident,100.0,1.89
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,10.0,ML>=0.8800|Phys>=1.8530,True,49,95.92,88.5,97.0,99.0,2.0,115,9.45,3.3,12.1638,S3_Low_Level_Prolonged,100.0,1.89
+Hybrid_H1_Local168h,Hybrid Rule H1 Local-168h (Self-Healing),test,matched_fa_budget,10.0,ML>=0.8800|Phys>=1.8530,True,20,100.0,88.5,97.0,99.0,4.0,115,9.45,3.3,12.1638,S4_Complex_Reactor_Mix,100.0,1.89
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,10.0,"w=0.60,tau=0.6050",True,200,92.5,50.5,86.5,91.5,6.0,27,2.22,0.0,12.1638,ALL_POOLED,100.0,0.47
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,10.0,"w=0.60,tau=0.6050",True,31,100.0,50.5,86.5,91.5,6.0,27,2.22,0.0,12.1638,S1_Dry_Single_Nuclide,100.0,0.47
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,10.0,"w=0.60,tau=0.6050",True,100,94.0,50.5,86.5,91.5,7.0,27,2.22,0.0,12.1638,S2_Rain_Coincident,100.0,0.47
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,10.0,"w=0.60,tau=0.6050",True,49,81.63,50.5,86.5,91.5,5.0,27,2.22,0.0,12.1638,S3_Low_Level_Prolonged,100.0,0.47
+Hybrid_H2,Hybrid Rule H2 (Cross-Fit Isotonic Fusion),test,matched_fa_budget,10.0,"w=0.60,tau=0.6050",True,20,100.0,50.5,86.5,91.5,7.0,27,2.22,0.0,12.1638,S4_Complex_Reactor_Mix,100.0,0.47

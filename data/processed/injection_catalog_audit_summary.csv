@@ -1,7 +1,7 @@
 environment,split,count,drop_sync_pct,scenario_balance_pct,min_buffer_hours,dur_min_h,dur_median_h,dur_max_h,peak_min_cpm,peak_median_cpm,peak_max_cpm,fukushima_hi_energy_pct,shapes
-train_strictly_dry,train,175,0.6,20.0,49.0,10,17.0,35,260.4,1410.0,2494.2,0.47,"linear_ramp, step"
-train_rain_coincident,train,75,2.7,20.0,49.0,25,47.0,94,265.3,1538.6,2499.3,0.47,"linear_ramp, step"
-test_standard_strictly_dry,test,50,0.0,20.0,49.0,36,44.0,75,711.6,975.4,1198.5,0.31,"exponential, sigmoidal"
-test_stress_strictly_dry,test,50,2.0,20.0,49.0,8,12.5,20,252.1,348.2,599.3,0.34,"exponential, sigmoidal"
-test_standard_rain,test,50,0.0,20.0,49.0,38,68.5,164,712.1,951.0,1198.1,0.35,"exponential, sigmoidal"
-test_stress_rain,test,50,2.0,20.0,49.0,28,49.0,140,256.0,404.9,595.3,0.29,"exponential, sigmoidal"
+train_strictly_dry,train,175,0.6,20.0,49.0,10,17.0,35,252.2,1426.0,2494.6,0.43,"linear_ramp, step"
+train_rain_coincident,train,75,4.0,20.0,49.0,28,60.0,96,262.3,1448.7,2497.0,0.47,"linear_ramp, step"
+test_standard_strictly_dry,test,50,6.0,20.0,49.0,36,41.0,73,706.3,985.0,1196.9,0.31,"exponential, sigmoidal"
+test_stress_strictly_dry,test,50,0.0,20.0,49.0,8,13.5,20,254.5,412.0,598.1,0.34,"exponential, sigmoidal"
+test_standard_rain,test,50,6.0,20.0,49.0,36,73.0,163,700.0,901.5,1189.6,0.29,"exponential, sigmoidal"
+test_stress_rain,test,50,0.0,20.0,49.0,26,48.0,139,260.4,380.1,596.3,0.31,"exponential, sigmoidal"

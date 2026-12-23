@@ -1,0 +1,16 @@
+evaluation_period,station_id,lambda_ph_core,lambda_ph_r08,max_ph_core,max_ph_r08,core_gain_drift_triggered,first_core_alert_utc,last_core_alert_utc,k40_r08_advisory_triggered,first_r08_advisory_utc,tampa_latency_days_from_2023_01_01,loso_uncal_fa_yr,loso_uncal_det_pct,loso_self_heal_fa_yr,loso_self_heal_det_pct,uncal_std_t4_10fa_yr,uncal_h1_glob_10fa_yr,self_heal_local_ml_10fa_yr,self_heal_h1_5fa_yr,self_heal_h1_5fa_det_pct,self_heal_h1_10fa_yr,self_heal_h1_10fa_det_pct
+2017_2025_Retrospective,al_birmingham,100.0,25.0,7.52,0.45,False,NONE,NONE,False,NONE,,,,,,0.0,1.08,0.0,1.08,97.5,1.08,97.5
+2017_2025_Retrospective,dc_washington,100.0,25.0,4351.15,4910.85,True,2021-11-05 22:00:00,2025-12-31 23:00:00,True,2021-11-04 12:00:00,,,,,,0.39,0.0,1.18,1.18,100.0,1.18,100.0
+2017_2025_Retrospective,ca_san_diego,100.0,25.0,60.67,173.53,False,NONE,NONE,True,2025-03-08 22:00:00,,,,,,13.69,17.21,13.69,17.21,92.5,17.21,92.5
+2017_2025_Retrospective,tx_dallas,100.0,25.0,0.17,7936.18,False,NONE,NONE,True,2022-11-09 03:00:00,,,,,,0.0,0.0,0.0,0.0,97.5,0.0,97.5
+2017_2025_Retrospective,fl_tampa,100.0,25.0,55723.61,0.0,True,2022-11-05 11:00:00,2025-12-31 23:00:00,False,NONE,-56.54,32.8,97.5,9.44,95.0,19.32,24.72,37.75,36.4,100.0,36.4,100.0
+2026_YTD_Prospective,al_birmingham,100.0,25.0,0.0,35.36,False,NONE,NONE,False,NONE,,,,,,0.0,1.27,0.0,1.27,,1.27,
+2026_YTD_Prospective,dc_washington,100.0,25.0,17.64,37608.63,False,NONE,NONE,True,2026-01-11 23:00:00,,,,,,5.77,3.46,5.77,3.46,,3.46,
+2026_YTD_Prospective,ca_san_diego,100.0,25.0,1.22,4967.55,False,NONE,NONE,True,2026-01-11 11:00:00,,,,,,0.0,0.0,0.0,0.0,,0.0,
+2026_YTD_Prospective,fl_tampa,100.0,25.0,0.0,0.0,False,NONE,NONE,False,NONE,,,,,,0.0,0.0,0.0,0.0,,0.0,
+2026_YTD_Prospective,az_phoenix,100.0,25.0,21.52,4209.71,False,NONE,NONE,True,2026-01-09 15:00:00,,,,,,3.4,7.92,3.4,7.92,,7.92,
+2026_YTD_Prospective,ne_omaha,100.0,25.0,40.09,32.65,False,NONE,NONE,False,NONE,,,,,,47.1,35.32,47.1,35.32,,35.32,
+2026_YTD_Prospective,hi_honolulu,100.0,25.0,2488.9,24969.96,True,2026-01-13 13:00:00,2026-11-24 23:00:00,True,2026-01-10 06:00:00,,,,,,7.25,4.84,10.88,12.09,,12.09,
+2026_YTD_Prospective,ak_anchorage,100.0,25.0,2884.69,7884.71,True,2026-03-20 11:00:00,2026-11-24 23:00:00,True,2026-03-19 14:00:00,,,,,,71.49,44.68,41.7,40.21,,40.21,
+2026_YTD_Prospective,la_baton_rouge,100.0,25.0,0.0,3259.99,False,NONE,NONE,True,2026-01-15 08:00:00,,,,,,9.5,12.21,9.5,12.21,,12.21,
+2026_YTD_Prospective,vt_burlington,100.0,25.0,0.0,10425.84,False,NONE,NONE,True,2026-01-13 03:00:00,,,,,,4.72,0.0,4.72,0.0,,0.0,

@@ -1,211 +1,211 @@
 detector,test_fa_per_yr,fa_ci_low,fa_ci_high,test_det_pct,det_ci_low_pct,det_ci_high_pct
-Tier 4: Physics-Motivated Nuclear GBDT,0.0,0.0,0.0,5.5,3.0,8.01
-Tier 4: Physics-Motivated Nuclear GBDT,0.0,0.0,0.0,5.5,3.0,8.01
-Tier 4: Physics-Motivated Nuclear GBDT,0.0,0.0,0.0,5.5,3.0,8.01
-Tier 4: Physics-Motivated Nuclear GBDT,0.0,0.0,0.0,5.5,3.0,8.01
-Tier 4: Physics-Motivated Nuclear GBDT,0.0,0.0,0.0,5.5,3.0,8.01
-Tier 4: Physics-Motivated Nuclear GBDT,2.63,0.66,5.31,87.5,83.5,91.0
-Tier 4: Physics-Motivated Nuclear GBDT,2.63,0.66,5.31,87.5,83.5,91.0
-Tier 4: Physics-Motivated Nuclear GBDT,2.63,0.66,5.31,87.5,83.5,91.0
-Tier 4: Physics-Motivated Nuclear GBDT,2.63,0.66,5.31,87.5,83.5,91.0
-Tier 4: Physics-Motivated Nuclear GBDT,2.63,0.66,5.31,87.5,83.5,91.0
-Tier 4: Physics-Motivated Nuclear GBDT,2.63,0.66,5.31,87.5,83.5,91.0
-Tier 4: Physics-Motivated Nuclear GBDT,2.63,0.66,5.31,87.5,83.5,91.0
-Tier 4: Physics-Motivated Nuclear GBDT,6.98,2.74,12.95,94.5,91.5,97.0
-Tier 4: Physics-Motivated Nuclear GBDT,6.98,2.74,12.95,94.5,91.5,97.0
-Tier 4: Physics-Motivated Nuclear GBDT,6.98,2.74,12.95,94.5,91.5,97.0
-Tier 4: Physics-Motivated Nuclear GBDT,12.08,6.42,19.8,98.0,96.0,99.5
-Tier 4: Physics-Motivated Nuclear GBDT,12.08,6.42,19.8,98.0,96.0,99.5
-Tier 4: Physics-Motivated Nuclear GBDT,12.08,6.42,19.8,98.0,96.0,99.5
-Tier 4: Physics-Motivated Nuclear GBDT,18.24,11.18,27.3,98.5,97.0,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,18.24,11.18,27.3,98.5,97.0,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,25.39,16.28,36.14,99.0,97.5,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,32.53,22.06,45.22,99.0,97.5,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,39.52,27.61,53.68,99.0,97.5,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,46.5,32.84,63.17,99.0,97.5,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,53.24,38.17,71.15,99.0,97.5,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,65.56,47.43,86.44,99.5,98.5,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,81.5,61.18,105.25,99.5,98.5,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,101.38,78.31,126.37,99.5,98.5,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,121.84,97.41,149.71,99.5,98.5,100.0
-Tier 4: Physics-Motivated Nuclear GBDT,148.62,121.08,179.01,99.5,98.5,100.0
-Tier 3: Weather Fusion GBDT,0.0,0.0,0.0,6.0,3.0,9.5
-Tier 3: Weather Fusion GBDT,0.0,0.0,0.0,6.0,3.0,9.5
-Tier 3: Weather Fusion GBDT,0.0,0.0,0.0,6.0,3.0,9.5
-Tier 3: Weather Fusion GBDT,0.0,0.0,0.0,6.0,3.0,9.5
-Tier 3: Weather Fusion GBDT,0.0,0.0,0.0,6.0,3.0,9.5
-Tier 3: Weather Fusion GBDT,0.0,0.0,0.0,6.0,3.0,9.5
-Tier 3: Weather Fusion GBDT,2.96,1.89,4.26,91.0,87.5,94.0
-Tier 3: Weather Fusion GBDT,2.96,1.89,4.26,91.0,87.5,94.0
-Tier 3: Weather Fusion GBDT,2.96,1.89,4.26,91.0,87.5,94.0
-Tier 3: Weather Fusion GBDT,2.96,1.89,4.26,91.0,87.5,94.0
-Tier 3: Weather Fusion GBDT,2.96,1.89,4.26,91.0,87.5,94.0
-Tier 3: Weather Fusion GBDT,2.96,1.89,4.26,91.0,87.5,94.0
-Tier 3: Weather Fusion GBDT,2.96,1.89,4.26,91.0,87.5,94.0
-Tier 3: Weather Fusion GBDT,2.96,1.89,4.26,91.0,87.5,94.0
-Tier 3: Weather Fusion GBDT,2.96,1.89,4.26,91.0,87.5,94.0
-Tier 3: Weather Fusion GBDT,14.05,8.65,20.12,92.5,89.5,95.5
-Tier 3: Weather Fusion GBDT,14.05,8.65,20.12,92.5,89.5,95.5
-Tier 3: Weather Fusion GBDT,14.05,8.65,20.12,92.5,89.5,95.5
-Tier 3: Weather Fusion GBDT,14.05,8.65,20.12,92.5,89.5,95.5
-Tier 3: Weather Fusion GBDT,24.73,16.08,34.83,95.5,92.5,98.0
-Tier 3: Weather Fusion GBDT,24.73,16.08,34.83,95.5,92.5,98.0
-Tier 3: Weather Fusion GBDT,33.68,22.66,46.43,96.0,93.0,98.5
-Tier 3: Weather Fusion GBDT,33.68,22.66,46.43,96.0,93.0,98.5
-Tier 3: Weather Fusion GBDT,49.46,34.43,66.61,96.5,94.0,98.5
-Tier 3: Weather Fusion GBDT,56.6,39.64,76.04,98.0,96.0,99.5
-Tier 3: Weather Fusion GBDT,70.08,49.94,92.88,98.0,96.0,99.5
-Tier 3: Weather Fusion GBDT,84.04,59.54,111.16,98.5,97.0,100.0
-Tier 3: Weather Fusion GBDT,103.84,75.1,136.74,98.5,97.0,100.0
-Tier 3: Weather Fusion GBDT,122.49,88.99,160.51,99.0,97.5,100.0
-Tier 3: Weather Fusion GBDT,147.06,108.03,190.49,99.0,97.5,100.0
-Tier 2: Spectral GBDT,0.0,0.0,0.0,5.5,3.0,9.0
-Tier 2: Spectral GBDT,0.0,0.0,0.0,5.5,3.0,9.0
-Tier 2: Spectral GBDT,0.0,0.0,0.0,5.5,3.0,9.0
-Tier 2: Spectral GBDT,0.0,0.0,0.0,5.5,3.0,9.0
-Tier 2: Spectral GBDT,0.0,0.0,0.0,5.5,3.0,9.0
-Tier 2: Spectral GBDT,0.0,0.0,0.0,5.5,3.0,9.0
-Tier 2: Spectral GBDT,2.96,1.71,4.5,88.0,84.5,91.01
-Tier 2: Spectral GBDT,2.96,1.71,4.5,88.0,84.5,91.01
-Tier 2: Spectral GBDT,2.96,1.71,4.5,88.0,84.5,91.01
-Tier 2: Spectral GBDT,2.96,1.71,4.5,88.0,84.5,91.01
-Tier 2: Spectral GBDT,2.96,1.71,4.5,88.0,84.5,91.01
-Tier 2: Spectral GBDT,2.96,1.71,4.5,88.0,84.5,91.01
-Tier 2: Spectral GBDT,2.96,1.71,4.5,88.0,84.5,91.01
-Tier 2: Spectral GBDT,2.96,1.71,4.5,88.0,84.5,91.01
-Tier 2: Spectral GBDT,2.96,1.71,4.5,88.0,84.5,91.01
-Tier 2: Spectral GBDT,15.28,9.24,22.49,90.0,86.99,93.0
-Tier 2: Spectral GBDT,15.28,9.24,22.49,90.0,86.99,93.0
-Tier 2: Spectral GBDT,15.28,9.24,22.49,90.0,86.99,93.0
-Tier 2: Spectral GBDT,15.28,9.24,22.49,90.0,86.99,93.0
-Tier 2: Spectral GBDT,25.3,15.33,37.06,90.5,87.0,93.5
-Tier 2: Spectral GBDT,25.3,15.33,37.06,90.5,87.0,93.5
-Tier 2: Spectral GBDT,34.01,21.16,48.94,92.0,89.0,95.0
-Tier 2: Spectral GBDT,34.01,21.16,48.94,92.0,89.0,95.0
-Tier 2: Spectral GBDT,43.87,27.0,63.06,92.0,89.0,95.0
-Tier 2: Spectral GBDT,52.09,32.82,74.18,92.5,89.5,95.5
-Tier 2: Spectral GBDT,68.43,43.8,97.01,93.0,90.0,96.0
-Tier 2: Spectral GBDT,82.73,53.32,116.11,93.0,90.0,96.0
-Tier 2: Spectral GBDT,100.39,65.35,140.8,93.5,90.5,96.0
-Tier 2: Spectral GBDT,124.96,82.32,174.37,95.0,92.0,97.5
-Tier 2: Spectral GBDT,150.01,112.53,195.39,99.0,97.5,100.0
-Non-ML Radon Stripping (B4c),0.0,0.0,0.0,5.5,3.0,8.5
-Non-ML Radon Stripping (B4c),0.0,0.0,0.0,5.5,3.0,8.5
-Non-ML Radon Stripping (B4c),1.31,0.34,2.74,74.5,69.0,80.0
-Non-ML Radon Stripping (B4c),1.31,0.34,2.74,74.5,69.0,80.0
-Non-ML Radon Stripping (B4c),1.31,0.34,2.74,74.5,69.0,80.0
-Non-ML Radon Stripping (B4c),1.31,0.34,2.74,74.5,69.0,80.0
-Non-ML Radon Stripping (B4c),1.31,0.34,2.74,74.5,69.0,80.0
-Non-ML Radon Stripping (B4c),1.31,0.34,2.74,74.5,69.0,80.0
-Non-ML Radon Stripping (B4c),1.31,0.34,2.74,74.5,69.0,80.0
-Non-ML Radon Stripping (B4c),1.31,0.34,2.74,74.5,69.0,80.0
-Non-ML Radon Stripping (B4c),4.68,1.93,8.43,84.5,79.5,89.0
-Non-ML Radon Stripping (B4c),4.68,1.93,8.43,84.5,79.5,89.0
-Non-ML Radon Stripping (B4c),4.68,1.93,8.43,84.5,79.5,89.0
-Non-ML Radon Stripping (B4c),7.89,4.21,12.55,89.0,85.0,93.0
-Non-ML Radon Stripping (B4c),7.89,4.21,12.55,89.0,85.0,93.0
-Non-ML Radon Stripping (B4c),10.84,6.46,16.1,90.5,86.5,94.0
-Non-ML Radon Stripping (B4c),10.84,6.46,16.1,90.5,86.5,94.0
-Non-ML Radon Stripping (B4c),14.46,9.44,20.27,92.5,89.0,95.5
-Non-ML Radon Stripping (B4c),17.66,12.16,23.89,94.0,91.0,96.5
-Non-ML Radon Stripping (B4c),21.28,15.52,27.86,94.5,91.5,97.0
-Non-ML Radon Stripping (B4c),26.45,19.79,33.76,95.5,93.0,98.0
-Non-ML Radon Stripping (B4c),29.66,22.73,37.27,95.5,93.0,98.0
-Non-ML Radon Stripping (B4c),36.23,28.52,44.19,95.5,93.0,98.0
-Non-ML Radon Stripping (B4c),45.19,36.94,53.46,96.5,94.0,98.5
-Non-ML Radon Stripping (B4c),57.02,48.29,66.03,97.5,95.5,99.5
-Non-ML Radon Stripping (B4c),68.43,59.42,77.73,97.5,95.5,99.5
-Non-ML Radon Stripping (B4c),82.24,72.61,92.1,97.5,95.5,99.5
-Non-ML Radon Stripping (B4c),102.2,91.33,113.12,97.5,95.5,99.5
-Non-ML Radon Stripping (B4c),124.55,112.21,136.77,98.0,96.0,99.5
-Non-ML Radon Stripping (B4c),149.93,136.97,162.96,98.5,97.0,100.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,0.0,0.0,0.0,5.5,2.99,8.0
-Tier 1: Gross Only GBDT,7.39,5.55,9.11,55.0,50.0,60.0
-Tier 1: Gross Only GBDT,7.39,5.55,9.11,55.0,50.0,60.0
-Tier 1: Gross Only GBDT,7.39,5.55,9.11,55.0,50.0,60.0
-Tier 1: Gross Only GBDT,7.39,5.55,9.11,55.0,50.0,60.0
-Tier 1: Gross Only GBDT,7.39,5.55,9.11,55.0,50.0,60.0
-Tier 1: Gross Only GBDT,7.39,5.55,9.11,55.0,50.0,60.0
-Tier 1: Gross Only GBDT,19.06,15.86,22.54,67.0,62.0,71.5
-Tier 1: Gross Only GBDT,19.06,15.86,22.54,67.0,62.0,71.5
-Tier 1: Gross Only GBDT,19.06,15.86,22.54,67.0,62.0,71.5
-Tier 1: Gross Only GBDT,30.4,25.41,35.29,71.5,67.0,76.0
-Tier 1: Gross Only GBDT,30.4,25.41,35.29,71.5,67.0,76.0
-Tier 1: Gross Only GBDT,42.64,36.44,48.7,76.0,71.5,80.5
-Tier 1: Gross Only GBDT,42.64,36.44,48.7,76.0,71.5,80.5
-Tier 1: Gross Only GBDT,53.81,47.14,60.91,77.5,73.0,82.0
-Tier 1: Gross Only GBDT,66.38,58.52,74.64,79.0,74.5,83.0
-Tier 1: Gross Only GBDT,87.82,78.16,97.71,80.5,76.5,84.5
-Tier 1: Gross Only GBDT,98.59,87.99,109.22,81.5,77.5,85.5
-Tier 1: Gross Only GBDT,119.04,106.27,131.58,85.0,81.5,88.5
-Tier 1: Gross Only GBDT,149.93,135.13,164.46,85.5,82.0,89.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,1.5,0.0,3.0
-Baseline: Global Dry 3-sigma (B1b),8.38,6.13,10.79,20.5,16.0,25.5
-Baseline: Global Dry 3-sigma (B1b),8.38,6.13,10.79,20.5,16.0,25.5
-Baseline: Global Dry 3-sigma (B1b),8.38,6.13,10.79,20.5,16.0,25.5
-Baseline: Global Dry 3-sigma (B1b),8.38,6.13,10.79,20.5,16.0,25.5
-Baseline: Global Dry 3-sigma (B1b),8.38,6.13,10.79,20.5,16.0,25.5
-Baseline: Global Dry 3-sigma (B1b),15.61,12.42,18.83,29.5,24.5,34.5
-Baseline: Global Dry 3-sigma (B1b),15.61,12.42,18.83,29.5,24.5,34.5
-Baseline: Global Dry 3-sigma (B1b),20.62,16.65,24.55,38.5,33.5,44.0
-Baseline: Global Dry 3-sigma (B1b),26.21,21.64,31.07,45.0,40.0,50.5
-Baseline: Global Dry 3-sigma (B1b),32.12,26.58,37.84,46.5,41.0,51.51
-Baseline: Global Dry 3-sigma (B1b),36.56,30.61,42.91,50.5,45.5,56.0
-Baseline: Global Dry 3-sigma (B1b),46.42,38.85,54.42,53.5,48.0,58.5
-Baseline: Global Dry 3-sigma (B1b),55.45,46.77,65.05,57.0,52.5,62.0
-Baseline: Global Dry 3-sigma (B1b),69.5,58.54,80.6,60.5,55.5,65.0
-Baseline: Global Dry 3-sigma (B1b),81.99,69.16,94.78,63.0,58.99,67.5
-Baseline: Global Dry 3-sigma (B1b),101.54,87.42,116.13,69.5,65.5,74.0
-Baseline: Global Dry 3-sigma (B1b),122.66,105.92,139.18,73.5,69.0,78.0
-Baseline: Global Dry 3-sigma (B1b),150.84,130.78,170.14,79.5,75.49,83.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.5,0.0,1.5
-Baseline: Rolling 7d 3-sigma (B1a),11.09,9.08,13.27,11.0,7.0,15.0
-Baseline: Rolling 7d 3-sigma (B1a),11.09,9.08,13.27,11.0,7.0,15.0
-Baseline: Rolling 7d 3-sigma (B1a),11.09,9.08,13.27,11.0,7.0,15.0
-Baseline: Rolling 7d 3-sigma (B1a),11.09,9.08,13.27,11.0,7.0,15.0
-Baseline: Rolling 7d 3-sigma (B1a),11.09,9.08,13.27,11.0,7.0,15.0
-Baseline: Rolling 7d 3-sigma (B1a),19.14,16.23,21.88,18.0,13.5,22.5
-Baseline: Rolling 7d 3-sigma (B1a),19.14,16.23,21.88,18.0,13.5,22.5
-Baseline: Rolling 7d 3-sigma (B1a),27.03,23.56,30.44,23.0,18.0,28.0
-Baseline: Rolling 7d 3-sigma (B1a),34.59,30.66,38.58,28.5,23.49,33.5
-Baseline: Rolling 7d 3-sigma (B1a),40.58,36.61,44.87,34.5,29.49,39.5
-Baseline: Rolling 7d 3-sigma (B1a),47.73,43.61,52.22,40.0,34.5,45.0
-Baseline: Rolling 7d 3-sigma (B1a),54.14,49.75,59.29,44.0,38.5,49.0
-Baseline: Rolling 7d 3-sigma (B1a),66.13,61.39,71.08,50.5,45.5,55.5
-Baseline: Rolling 7d 3-sigma (B1a),85.61,80.28,91.4,61.0,55.5,66.0
-Baseline: Rolling 7d 3-sigma (B1a),102.94,97.6,108.81,67.0,62.0,71.5
-Baseline: Rolling 7d 3-sigma (B1a),122.99,117.29,129.13,71.5,66.5,76.0
-Baseline: Rolling 7d 3-sigma (B1a),150.34,143.85,157.3,78.0,73.5,82.5
+Tier 4: Physics-Motivated Nuclear GBDT,0.49,0.08,1.0,87.5,83.5,91.01
+Tier 4: Physics-Motivated Nuclear GBDT,0.49,0.08,1.0,87.5,83.5,91.01
+Tier 4: Physics-Motivated Nuclear GBDT,0.82,0.33,1.47,89.0,85.0,92.5
+Tier 4: Physics-Motivated Nuclear GBDT,0.82,0.33,1.47,89.0,85.0,92.5
+Tier 4: Physics-Motivated Nuclear GBDT,1.23,0.64,2.0,90.0,86.0,93.5
+Tier 4: Physics-Motivated Nuclear GBDT,1.23,0.64,2.0,90.0,86.0,93.5
+Tier 4: Physics-Motivated Nuclear GBDT,1.73,0.92,2.75,90.5,86.5,93.5
+Tier 4: Physics-Motivated Nuclear GBDT,2.06,1.14,3.22,91.5,87.5,94.5
+Tier 4: Physics-Motivated Nuclear GBDT,2.38,1.25,3.78,91.5,87.5,94.5
+Tier 4: Physics-Motivated Nuclear GBDT,2.8,1.52,4.43,92.0,88.5,95.0
+Tier 4: Physics-Motivated Nuclear GBDT,3.45,1.88,5.41,93.0,89.5,96.0
+Tier 4: Physics-Motivated Nuclear GBDT,4.36,2.3,7.09,93.5,90.0,96.5
+Tier 4: Physics-Motivated Nuclear GBDT,5.34,3.04,8.27,94.0,91.0,97.0
+Tier 4: Physics-Motivated Nuclear GBDT,6.58,3.66,10.48,94.5,91.5,97.0
+Tier 4: Physics-Motivated Nuclear GBDT,7.89,4.59,12.47,95.0,92.0,97.5
+Tier 4: Physics-Motivated Nuclear GBDT,9.62,5.76,14.62,96.5,94.5,98.5
+Tier 4: Physics-Motivated Nuclear GBDT,11.43,6.97,16.79,97.0,95.0,99.0
+Tier 4: Physics-Motivated Nuclear GBDT,14.22,9.01,20.84,97.0,95.0,99.0
+Tier 4: Physics-Motivated Nuclear GBDT,17.35,10.97,25.19,98.5,97.0,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,20.88,13.57,30.28,98.5,97.0,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,25.49,17.01,36.27,99.0,97.5,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,31.32,20.76,44.1,99.0,97.5,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,38.06,25.53,53.3,99.0,97.5,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,46.2,30.82,64.02,99.5,98.5,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,55.99,38.5,77.08,99.5,98.5,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,68.32,47.23,93.52,99.5,98.5,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,83.03,57.63,112.05,99.5,98.5,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,101.28,72.05,134.53,99.5,98.5,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,123.15,90.99,160.83,100.0,100.0,100.0
+Tier 4: Physics-Motivated Nuclear GBDT,142.39,111.7,177.65,99.5,98.5,100.0
+Tier 3: Weather Fusion GBDT,0.49,0.16,0.91,75.0,69.5,80.0
+Tier 3: Weather Fusion GBDT,0.49,0.16,0.91,75.0,69.5,80.0
+Tier 3: Weather Fusion GBDT,0.9,0.41,1.5,77.0,71.99,82.0
+Tier 3: Weather Fusion GBDT,0.9,0.41,1.5,77.0,71.99,82.0
+Tier 3: Weather Fusion GBDT,1.23,0.65,2.02,79.0,74.0,83.5
+Tier 3: Weather Fusion GBDT,1.23,0.65,2.02,79.0,74.0,83.5
+Tier 3: Weather Fusion GBDT,1.73,0.91,2.77,80.0,75.0,84.5
+Tier 3: Weather Fusion GBDT,1.73,0.91,2.77,80.0,75.0,84.5
+Tier 3: Weather Fusion GBDT,2.3,1.23,3.6,80.5,75.99,85.0
+Tier 3: Weather Fusion GBDT,2.71,1.41,4.25,82.5,78.5,87.0
+Tier 3: Weather Fusion GBDT,3.29,1.76,5.02,83.5,79.0,87.5
+Tier 3: Weather Fusion GBDT,4.44,2.41,6.77,84.0,80.0,88.0
+Tier 3: Weather Fusion GBDT,5.26,2.72,8.21,84.0,80.0,88.0
+Tier 3: Weather Fusion GBDT,6.33,3.41,9.91,85.5,81.5,89.5
+Tier 3: Weather Fusion GBDT,7.73,4.17,11.77,86.5,82.5,90.0
+Tier 3: Weather Fusion GBDT,9.37,5.28,14.13,87.5,83.5,91.5
+Tier 3: Weather Fusion GBDT,11.43,6.5,17.19,88.5,84.5,92.0
+Tier 3: Weather Fusion GBDT,13.98,8.05,20.97,90.0,86.0,93.5
+Tier 3: Weather Fusion GBDT,17.26,10.21,25.5,91.0,87.5,94.5
+Tier 3: Weather Fusion GBDT,21.13,12.74,30.6,92.5,89.0,95.5
+Tier 3: Weather Fusion GBDT,25.73,15.68,37.26,93.0,89.5,96.0
+Tier 3: Weather Fusion GBDT,31.16,19.37,44.41,94.0,91.0,97.0
+Tier 3: Weather Fusion GBDT,38.06,23.78,54.22,95.5,92.5,98.0
+Tier 3: Weather Fusion GBDT,46.04,28.69,65.18,96.0,93.5,98.5
+Tier 3: Weather Fusion GBDT,56.15,35.77,79.09,96.5,94.0,98.5
+Tier 3: Weather Fusion GBDT,68.32,44.08,95.31,97.0,94.5,99.0
+Tier 3: Weather Fusion GBDT,83.2,56.33,113.51,97.5,95.5,99.5
+Tier 3: Weather Fusion GBDT,101.28,71.63,135.46,98.0,96.0,99.5
+Tier 3: Weather Fusion GBDT,123.32,89.35,163.86,98.5,97.0,100.0
+Tier 3: Weather Fusion GBDT,146.01,107.43,192.92,99.0,97.5,100.0
+Tier 2: Spectral GBDT,0.49,0.08,1.14,76.5,71.5,81.0
+Tier 2: Spectral GBDT,0.66,0.17,1.25,82.5,78.0,86.5
+Tier 2: Spectral GBDT,0.66,0.17,1.25,82.5,78.0,86.5
+Tier 2: Spectral GBDT,0.66,0.17,1.25,82.5,78.0,86.5
+Tier 2: Spectral GBDT,1.15,0.33,2.23,83.5,79.5,88.0
+Tier 2: Spectral GBDT,1.48,0.49,2.67,85.0,80.5,89.0
+Tier 2: Spectral GBDT,1.48,0.49,2.67,85.0,80.5,89.0
+Tier 2: Spectral GBDT,2.14,0.9,3.62,87.0,83.0,90.5
+Tier 2: Spectral GBDT,2.47,1.08,4.15,87.0,83.0,90.5
+Tier 2: Spectral GBDT,3.12,1.48,5.03,87.0,83.0,90.5
+Tier 2: Spectral GBDT,3.45,1.72,5.49,88.0,84.0,92.0
+Tier 2: Spectral GBDT,4.52,2.29,7.27,89.5,85.5,93.0
+Tier 2: Spectral GBDT,5.34,2.87,8.39,89.5,85.5,93.0
+Tier 2: Spectral GBDT,6.25,3.49,9.7,92.0,88.5,95.0
+Tier 2: Spectral GBDT,7.65,4.32,11.71,92.5,89.0,95.5
+Tier 2: Spectral GBDT,9.62,5.85,14.23,92.5,89.0,95.5
+Tier 2: Spectral GBDT,11.76,7.2,17.26,92.5,89.0,95.5
+Tier 2: Spectral GBDT,14.22,8.78,20.47,92.5,89.0,95.5
+Tier 2: Spectral GBDT,17.26,10.81,24.69,92.5,89.0,95.5
+Tier 2: Spectral GBDT,21.05,13.37,30.11,93.5,90.5,96.5
+Tier 2: Spectral GBDT,25.49,16.39,36.36,94.0,91.0,96.5
+Tier 2: Spectral GBDT,31.16,20.43,43.67,94.5,91.5,97.0
+Tier 2: Spectral GBDT,37.82,25.43,52.28,94.5,91.5,97.0
+Tier 2: Spectral GBDT,46.2,31.81,62.92,95.5,92.5,98.0
+Tier 2: Spectral GBDT,56.15,38.66,75.72,96.5,94.0,98.5
+Tier 2: Spectral GBDT,68.15,48.23,91.76,96.5,94.0,98.5
+Tier 2: Spectral GBDT,82.87,59.51,110.73,96.5,94.0,98.5
+Tier 2: Spectral GBDT,101.2,73.57,133.64,96.5,94.0,98.5
+Tier 2: Spectral GBDT,123.4,90.48,161.29,97.5,95.0,99.5
+Tier 2: Spectral GBDT,150.04,111.9,195.44,98.0,96.0,99.5
+Non-ML Radon Stripping (B4c),0.49,0.08,1.13,63.5,57.5,69.5
+Non-ML Radon Stripping (B4c),0.66,0.17,1.3,66.0,60.0,72.0
+Non-ML Radon Stripping (B4c),0.82,0.25,1.57,69.0,63.0,74.5
+Non-ML Radon Stripping (B4c),0.9,0.25,1.81,73.0,67.5,78.5
+Non-ML Radon Stripping (B4c),1.15,0.32,2.41,75.5,70.0,81.0
+Non-ML Radon Stripping (B4c),1.48,0.34,3.23,76.0,70.5,81.5
+Non-ML Radon Stripping (B4c),1.73,0.49,3.72,79.5,74.5,84.5
+Non-ML Radon Stripping (B4c),1.97,0.49,4.17,83.5,78.5,88.0
+Non-ML Radon Stripping (B4c),2.47,0.82,4.83,86.0,81.0,90.5
+Non-ML Radon Stripping (B4c),2.96,1.0,5.58,87.0,82.5,91.5
+Non-ML Radon Stripping (B4c),3.54,1.38,6.56,88.5,84.5,92.5
+Non-ML Radon Stripping (B4c),4.44,1.9,7.95,91.5,87.99,95.0
+Non-ML Radon Stripping (B4c),5.34,2.3,9.12,92.0,88.5,95.01
+Non-ML Radon Stripping (B4c),6.41,3.15,10.41,93.0,89.5,96.0
+Non-ML Radon Stripping (B4c),7.81,4.16,12.35,93.0,89.5,96.0
+Non-ML Radon Stripping (B4c),9.62,5.48,14.58,94.5,91.5,97.0
+Non-ML Radon Stripping (B4c),11.59,6.99,17.21,95.5,93.0,98.0
+Non-ML Radon Stripping (B4c),14.14,9.28,19.97,96.0,93.5,98.5
+Non-ML Radon Stripping (B4c),17.43,12.1,23.67,96.0,93.5,98.5
+Non-ML Radon Stripping (B4c),20.96,15.23,27.61,96.0,93.5,98.5
+Non-ML Radon Stripping (B4c),25.65,19.2,32.86,97.0,94.5,99.0
+Non-ML Radon Stripping (B4c),31.16,24.14,38.91,98.0,96.0,99.5
+Non-ML Radon Stripping (B4c),37.82,30.04,46.01,98.0,96.0,99.5
+Non-ML Radon Stripping (B4c),46.12,37.96,54.4,99.0,97.5,100.0
+Non-ML Radon Stripping (B4c),56.07,47.32,64.61,99.0,97.5,100.0
+Non-ML Radon Stripping (B4c),68.32,59.27,77.56,99.5,98.5,100.0
+Non-ML Radon Stripping (B4c),78.68,69.35,88.24,99.5,98.5,100.0
+Non-ML Radon Stripping (B4c),104.33,93.44,115.54,99.5,98.5,100.0
+Non-ML Radon Stripping (B4c),120.77,108.64,132.95,99.0,97.5,100.0
+Non-ML Radon Stripping (B4c),151.35,138.1,164.37,99.0,97.5,100.0
+Tier 1: Gross Only GBDT,0.58,0.16,1.06,32.5,28.0,37.0
+Tier 1: Gross Only GBDT,0.58,0.16,1.06,32.5,28.0,37.0
+Tier 1: Gross Only GBDT,0.82,0.25,1.43,35.0,30.5,40.0
+Tier 1: Gross Only GBDT,0.82,0.25,1.43,35.0,30.5,40.0
+Tier 1: Gross Only GBDT,1.15,0.57,1.82,37.5,33.0,42.0
+Tier 1: Gross Only GBDT,1.32,0.66,2.0,40.5,35.99,45.0
+Tier 1: Gross Only GBDT,1.73,0.98,2.5,42.5,38.0,47.0
+Tier 1: Gross Only GBDT,2.14,1.31,2.98,43.0,38.49,48.0
+Tier 1: Gross Only GBDT,2.14,1.31,2.98,43.0,38.49,48.0
+Tier 1: Gross Only GBDT,2.71,1.77,3.71,44.0,39.0,49.0
+Tier 1: Gross Only GBDT,3.7,2.53,4.84,45.5,40.5,50.5
+Tier 1: Gross Only GBDT,4.36,3.04,5.71,46.0,41.0,51.01
+Tier 1: Gross Only GBDT,5.18,3.73,6.66,48.5,43.5,54.0
+Tier 1: Gross Only GBDT,6.58,4.77,8.38,50.5,45.0,56.5
+Tier 1: Gross Only GBDT,7.89,5.84,9.95,52.5,47.0,58.0
+Tier 1: Gross Only GBDT,9.7,7.46,11.98,55.0,50.0,60.5
+Tier 1: Gross Only GBDT,11.51,9.0,13.95,57.5,52.5,63.0
+Tier 1: Gross Only GBDT,14.14,11.3,16.99,60.5,55.5,66.0
+Tier 1: Gross Only GBDT,17.26,13.91,20.42,62.0,57.0,67.5
+Tier 1: Gross Only GBDT,20.88,17.0,24.31,65.0,60.0,70.5
+Tier 1: Gross Only GBDT,25.32,20.87,29.58,67.5,62.5,73.0
+Tier 1: Gross Only GBDT,30.91,25.72,36.03,68.5,63.5,74.0
+Tier 1: Gross Only GBDT,37.65,31.79,43.63,71.0,66.5,76.0
+Tier 1: Gross Only GBDT,46.28,39.34,53.41,72.5,68.0,77.5
+Tier 1: Gross Only GBDT,56.07,47.66,63.84,74.0,69.99,79.0
+Tier 1: Gross Only GBDT,68.07,58.51,77.05,75.0,70.5,79.5
+Tier 1: Gross Only GBDT,83.03,71.91,93.11,79.0,75.0,83.0
+Tier 1: Gross Only GBDT,101.04,88.49,112.34,81.5,77.5,86.0
+Tier 1: Gross Only GBDT,123.07,109.34,135.95,83.0,79.0,87.5
+Tier 1: Gross Only GBDT,150.04,134.84,164.61,85.5,81.99,89.5
+Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,0.5,0.0,1.5
+Baseline: Global Dry 3-sigma (B1b),0.58,0.24,1.0,0.5,0.0,1.5
+Baseline: Global Dry 3-sigma (B1b),0.9,0.41,1.48,1.5,0.0,3.5
+Baseline: Global Dry 3-sigma (B1b),0.9,0.41,1.48,1.5,0.0,3.5
+Baseline: Global Dry 3-sigma (B1b),1.23,0.58,1.98,2.0,0.5,4.0
+Baseline: Global Dry 3-sigma (B1b),1.23,0.58,1.98,2.0,0.5,4.0
+Baseline: Global Dry 3-sigma (B1b),1.64,0.9,2.53,2.5,1.0,4.5
+Baseline: Global Dry 3-sigma (B1b),2.22,1.29,3.3,3.0,1.0,5.5
+Baseline: Global Dry 3-sigma (B1b),2.22,1.29,3.3,3.0,1.0,5.5
+Baseline: Global Dry 3-sigma (B1b),2.96,1.77,4.3,4.5,2.0,7.0
+Baseline: Global Dry 3-sigma (B1b),3.62,2.21,5.16,8.0,5.0,11.0
+Baseline: Global Dry 3-sigma (B1b),4.19,2.73,5.88,8.5,5.5,11.5
+Baseline: Global Dry 3-sigma (B1b),5.34,3.65,7.09,9.5,6.5,12.5
+Baseline: Global Dry 3-sigma (B1b),6.33,4.56,8.2,10.0,6.5,13.5
+Baseline: Global Dry 3-sigma (B1b),7.89,5.81,10.12,13.5,9.99,17.5
+Baseline: Global Dry 3-sigma (B1b),9.45,7.03,11.93,16.0,12.0,20.0
+Baseline: Global Dry 3-sigma (B1b),11.67,8.87,14.58,18.5,14.5,23.0
+Baseline: Global Dry 3-sigma (B1b),14.14,11.14,17.14,21.0,17.0,25.5
+Baseline: Global Dry 3-sigma (B1b),17.26,13.84,20.75,30.0,25.0,35.0
+Baseline: Global Dry 3-sigma (B1b),21.05,17.1,24.88,32.0,26.5,38.0
+Baseline: Global Dry 3-sigma (B1b),25.57,21.12,30.24,37.5,32.49,43.0
+Baseline: Global Dry 3-sigma (B1b),31.08,25.79,36.83,41.0,35.5,46.51
+Baseline: Global Dry 3-sigma (B1b),37.82,31.88,44.32,50.0,45.5,55.5
+Baseline: Global Dry 3-sigma (B1b),46.04,38.69,53.87,52.0,47.0,57.5
+Baseline: Global Dry 3-sigma (B1b),56.15,47.4,65.91,55.5,50.5,61.0
+Baseline: Global Dry 3-sigma (B1b),68.15,57.33,79.08,62.0,57.0,67.5
+Baseline: Global Dry 3-sigma (B1b),83.12,70.23,96.3,67.0,62.5,71.5
+Baseline: Global Dry 3-sigma (B1b),101.2,86.88,115.7,74.0,69.0,78.5
+Baseline: Global Dry 3-sigma (B1b),121.34,104.62,137.77,77.0,72.0,81.5
+Baseline: Global Dry 3-sigma (B1b),146.83,126.98,166.23,81.5,77.0,85.5
+Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.0,0.0,0.0
+Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.0,0.0,0.0
+Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.0,0.0,0.0
+Baseline: Rolling 7d 3-sigma (B1a),0.74,0.25,1.3,0.0,0.0,0.0
+Baseline: Rolling 7d 3-sigma (B1a),1.07,0.49,1.72,1.0,0.0,2.5
+Baseline: Rolling 7d 3-sigma (B1a),1.07,0.49,1.72,1.0,0.0,2.5
+Baseline: Rolling 7d 3-sigma (B1a),1.64,0.91,2.42,1.0,0.0,2.5
+Baseline: Rolling 7d 3-sigma (B1a),2.22,1.29,3.35,1.0,0.0,2.5
+Baseline: Rolling 7d 3-sigma (B1a),2.22,1.29,3.35,1.0,0.0,2.5
+Baseline: Rolling 7d 3-sigma (B1a),2.71,1.67,3.83,2.5,0.5,4.5
+Baseline: Rolling 7d 3-sigma (B1a),3.37,2.18,4.69,1.5,0.0,3.0
+Baseline: Rolling 7d 3-sigma (B1a),4.36,3.06,5.79,1.5,0.0,3.0
+Baseline: Rolling 7d 3-sigma (B1a),5.34,3.91,6.9,1.5,0.0,3.0
+Baseline: Rolling 7d 3-sigma (B1a),6.41,4.94,8.09,1.5,0.0,3.0
+Baseline: Rolling 7d 3-sigma (B1a),7.97,6.33,9.69,2.5,0.5,5.0
+Baseline: Rolling 7d 3-sigma (B1a),9.37,7.65,11.22,4.5,2.5,7.01
+Baseline: Rolling 7d 3-sigma (B1a),11.84,9.82,14.01,5.0,2.5,7.5
+Baseline: Rolling 7d 3-sigma (B1a),14.14,11.79,16.32,7.5,4.5,10.5
+Baseline: Rolling 7d 3-sigma (B1a),17.35,14.54,20.0,7.0,4.0,10.5
+Baseline: Rolling 7d 3-sigma (B1a),21.05,18.04,24.1,12.5,8.5,16.51
+Baseline: Rolling 7d 3-sigma (B1a),25.65,22.19,28.83,14.0,9.5,18.01
+Baseline: Rolling 7d 3-sigma (B1a),30.99,27.19,34.61,18.5,13.5,23.5
+Baseline: Rolling 7d 3-sigma (B1a),37.65,33.56,41.92,24.5,19.49,30.0
+Baseline: Rolling 7d 3-sigma (B1a),46.04,41.99,50.44,28.0,22.5,33.5
+Baseline: Rolling 7d 3-sigma (B1a),56.07,51.56,61.27,35.0,29.0,41.01
+Baseline: Rolling 7d 3-sigma (B1a),68.32,63.79,73.26,42.0,36.5,48.0
+Baseline: Rolling 7d 3-sigma (B1a),83.12,77.63,88.87,48.0,42.5,54.0
+Baseline: Rolling 7d 3-sigma (B1a),101.2,95.83,107.23,55.0,49.0,61.0
+Baseline: Rolling 7d 3-sigma (B1a),123.23,117.41,129.47,65.0,59.5,70.51
+Baseline: Rolling 7d 3-sigma (B1a),145.76,139.76,152.16,74.0,68.5,79.01

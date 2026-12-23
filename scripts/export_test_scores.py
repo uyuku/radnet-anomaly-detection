@@ -5,16 +5,20 @@ scripts/export_test_scores.py
 Exports out-of-sample test scores for all baseline detectors (B1-B8)
 and ML tiers (Tiers 1-4) on the 2023-2025 test split (5 pilot stations).
 
+Scores and thresholds keep their full precision: the one-class SVM saturates within a range of 0.01,
+where six decimals are not enough to count its alarms again.
+
 Outputs:
 - data/processed/test_scores_hourly.csv.gz: Continuous hourly test scores (clean & injected)
 - data/processed/test_scores_per_plume.csv.gz: Per-plume peak test scores (200 Family B test plumes)
+- data/processed/test_scores_thresholds.csv: Thresholds chosen on the validation years, in full precision
 - data/processed/test_scores_manifest.json: Metadata, model versions, seeds, and split documentation
 """
 
 import gzip
 import json
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 import sys
 
@@ -25,9 +29,38 @@ if str(REPO_ROOT) not in sys.path:
 import numpy as np
 import pandas as pd
 
-from src.evaluate_baselines import _prepare_all_station_data, _fit_and_score_all_detectors
+from src.evaluate_baselines import (
+    DETECTION_TARGETS,
+    FA_BUDGETS,
+    HOURS_PER_YEAR,
+    _build_adaptive_threshold_grid,
+    _evaluate_grid_on_split,
+    _fit_and_score_all_detectors,
+    _prepare_all_station_data,
+    select_threshold_for_detection_target,
+    select_threshold_for_fa_budget,
+)
 
 DATA_PROCESSED = REPO_ROOT / "data" / "processed"
+
+
+def validation_thresholds(det: dict, val_data: dict, val_plumes: list) -> list[dict]:
+    """Thresholds of one detector for all targets, chosen as in src/evaluate_baselines.py."""
+    clean = np.concatenate([
+        det["val_clean"][st][data["calendar_mask"]][data["valid_mask"]] for st, data in val_data.items()
+    ])
+    injected = np.concatenate([det["val_inj"][pl["station_id"]][pl["indices"]] for pl in val_plumes])
+    grid = _build_adaptive_threshold_grid(clean, injected, n_grid=1200)
+    detection, false_alarms = _evaluate_grid_on_split(val_data, val_plumes, det["val_clean"], det["val_inj"], grid)
+    rows = []
+    for criterion, targets, select in (
+        ("detection_target_pct", DETECTION_TARGETS, select_threshold_for_detection_target),
+        ("fa_budget_per_yr", FA_BUDGETS, select_threshold_for_fa_budget),
+    ):
+        for target in targets:
+            threshold = select(grid, detection, false_alarms, target)[0]
+            rows.append({"detector_id": det["detector_id"], "criterion": criterion, "target": target, "threshold": float(threshold)})
+    return rows
 
 
 def main():
@@ -85,8 +118,8 @@ def main():
             # Injected scores (for detection evaluation)
             inj_scores = det["test_inj"][st_id][eval_mask]
 
-            st_df[f"score_cln__{det_id}"] = np.round(cln_scores, 6)
-            st_df[f"score_inj__{det_id}"] = np.round(inj_scores, 6)
+            st_df[f"score_cln__{det_id}"] = cln_scores
+            st_df[f"score_inj__{det_id}"] = inj_scores
 
         hourly_rows.append(st_df)
 
@@ -122,8 +155,8 @@ def main():
             cln_sub = det["test_clean"][st_id][indices]
 
             # Peak score during plume passage
-            p_row[f"peak_score__{det_id}"] = round(float(np.nanmax(inj_sub)), 6)
-            p_row[f"max_clean_score__{det_id}"] = round(float(np.nanmax(cln_sub)), 6)
+            p_row[f"peak_score__{det_id}"] = float(np.nanmax(inj_sub))
+            p_row[f"max_clean_score__{det_id}"] = float(np.nanmax(cln_sub))
 
         plume_rows.append(p_row)
 
@@ -133,26 +166,31 @@ def main():
     df_plumes.to_csv(out_plumes, index=False, compression="gzip")
     print(f"Saved {out_plumes} ({out_plumes.stat().st_size / 1024:.1f} KB)")
 
-    # 5. Build and write manifest
+    # 5. Thresholds from the validation years
+    thresholds = pd.DataFrame([row for det in detectors for row in validation_thresholds(det, val_data, val_plumes)])
+    thresholds.to_csv(DATA_PROCESSED / "test_scores_thresholds.csv", index=False)
+
+    # 6. Build and write manifest
     manifest = {
         "dataset_name": "RadNet Out-of-Sample Test Detector Scores",
-        "generated_at_utc": datetime.utcnow().isoformat() + "Z",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "description": "Continuous hourly and per-plume out-of-sample detector scores on 2023-2025 RadNet test observations",
         "splits": {
             "training_period": "2017-01-01 to 2020-12-31 (4 years)",
             "validation_period": "2021-01-01 to 2022-12-31 (2 years)",
-            "test_period": "2023-01-01 to 2025-12-31 (3 years, 12.16 station-years observed across 5 pilot stations)",
+            "test_period": f"2023-01-01 to 2025-12-31 (3 years, {df_hourly['is_valid'].sum() / HOURS_PER_YEAR:.2f} station-years observed across 5 pilot stations)",
         },
         "model_parameters": {
             "random_seed": 42,
             "training_plume_family": "Family A (Analytic detector response templates)",
-            "test_plume_family": "Family B (Independent MCNP/Monte Carlo response templates)",
+            "test_plume_family": "Family B (own Monte Carlo photon transport templates)",
             "total_test_plumes": len(df_plumes),
             "tuning_on_test": False,
         },
         "files": {
             "hourly_scores": "data/processed/test_scores_hourly.csv.gz",
             "per_plume_scores": "data/processed/test_scores_per_plume.csv.gz",
+            "thresholds": "data/processed/test_scores_thresholds.csv",
         },
         "detectors": [
             {

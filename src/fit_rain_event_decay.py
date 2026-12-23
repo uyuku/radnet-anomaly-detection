@@ -133,14 +133,14 @@ def extract_and_fit_station_rain_events(
     p24 = pd.Series(p1).rolling(24, min_periods=1).sum().to_numpy(dtype=float)
     is_dry = (p1 < min_rain_mm) & (p24 < min_rain_mm) & valid
     dry_gross = pd.Series(np.where(is_dry, gross, np.nan))
-    baseline_168h = dry_gross.rolling(168, min_periods=12).median().ffill().bfill().to_numpy(dtype=float)
+    baseline_168h = dry_gross.rolling(168, min_periods=12).median().ffill().to_numpy(dtype=float)
 
     # Also compute radon-window sum (R03 + R05 + R07 + R08) excess
     rn_cols = ["cpm_r03", "cpm_r05", "cpm_r07", "cpm_r08"]
     if all(c in sub.columns for c in rn_cols):
         rn_sum = sub[rn_cols].sum(axis=1).to_numpy(dtype=float)
         dry_rn = pd.Series(np.where(is_dry, rn_sum, np.nan))
-        base_rn_168h = dry_rn.rolling(168, min_periods=12).median().ffill().bfill().to_numpy(dtype=float)
+        base_rn_168h = dry_rn.rolling(168, min_periods=12).median().ffill().to_numpy(dtype=float)
     else:
         rn_sum = gross * 0.45
         base_rn_168h = baseline_168h * 0.45
@@ -170,6 +170,7 @@ def extract_and_fit_station_rain_events(
         if (
             not np.all(~is_wet[post_slice])
             or not np.all(valid[i_end : i_end + 1 + min_post_dry_hours])
+            or not np.isfinite(baseline_168h[i_end])  # fewer than 12 dry hours seen so far
             or np.any(filter_reset[i_end + 1 : i_end + 4])
         ):
             i = i_end + 1
@@ -281,12 +282,12 @@ def fit_station_scavenging_exponent_beta(
     p24 = pd.Series(p1).rolling(24, min_periods=1).sum().to_numpy(dtype=float)
     is_dry = (p1 < min_rain_mm) & (p24 < min_rain_mm) & valid
     dry_gross = pd.Series(np.where(is_dry, gross, np.nan))
-    baseline_168h = dry_gross.rolling(168, min_periods=12).median().ffill().bfill().to_numpy(dtype=float)
+    baseline_168h = dry_gross.rolling(168, min_periods=12).median().ffill().to_numpy(dtype=float)
     excess = np.maximum(0.0, gross - baseline_168h)
 
     # Evaluate on active washout + 4h clearance windows
     p6 = pd.Series(p1).rolling(5, min_periods=1).sum().to_numpy(dtype=float)
-    eval_mask = valid & (p6 >= min_rain_mm)
+    eval_mask = valid & (p6 >= min_rain_mm) & np.isfinite(excess)
     if int(np.sum(eval_mask)) < 30:
         return {"best_beta": 0.65, "r_corr_at_best_beta": np.nan, "r_corr_at_0p65": np.nan, "scale_k_cpm": np.nan}
 

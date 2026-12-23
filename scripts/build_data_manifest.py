@@ -6,6 +6,7 @@ Computes sha256, row count, date range, columns, and source metadata.
 from __future__ import annotations
 
 import csv
+from datetime import datetime
 import gzip
 import hashlib
 import os
@@ -18,57 +19,46 @@ RAW_SOURCES = {
     "al_birmingham": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/al_birmingham_2025-2007.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-09-28",
     },
     "dc_washington": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/dc_washington_2025-2006.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-09-28",
     },
     "ca_san_diego": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/ca_san_diego_2025-2006.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-09-28",
     },
     "tx_dallas": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/tx_dallas_2025-2007.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-09-28",
     },
     "fl_tampa": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/fl_tampa_2025-2008.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-09-28",
     },
     "az_phoenix": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/az_phoenix_2025-2007.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-10-31",
     },
     "ne_omaha": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/ne_omaha_2025-2008.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-10-31",
     },
     "hi_honolulu": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/hi_honolulu_2025-2008.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-10-31",
     },
     "ak_anchorage": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/ak_anchorage_2025-2008.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-10-31",
     },
     "la_baton_rouge": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/la_baton_rouge_2025-2008.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-10-31",
     },
     "vt_burlington": {
         "url": "https://www.epa.gov/system/files/other-files/2026-02/vt_burlington_2025-2009.zip",
         "agency": "US EPA RadNet",
-        "retrieval_date": "2026-10-31",
     },
 }
 
@@ -79,6 +69,11 @@ def hash_file(path: Path) -> str:
         while chunk := f.read(65536):
             h.update(chunk)
     return h.hexdigest()
+
+
+def file_date(path: Path) -> str:
+    """Date the file was downloaded or generated on this machine."""
+    return datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d")
 
 
 def inspect_dataset(path: Path) -> dict:
@@ -131,11 +126,11 @@ def inspect_dataset(path: Path) -> dict:
             row_count = "JSON Dictionary"
             date_range = "N/A"
             columns = "Key-value schema"
-    except Exception as exc:
-        columns = f"Error reading: {exc}"
+    except (OSError, UnicodeDecodeError, ValueError) as exc:
+        raise RuntimeError(f"Cannot read {path}") from exc
 
     return {
-        "file_name": str(path.relative_to(REPO_ROOT)),
+        "file_name": path.relative_to(REPO_ROOT).as_posix(),
         "file_size_bytes": size_bytes,
         "row_count": row_count,
         "column_count": col_count,
@@ -156,24 +151,22 @@ def main():
             if p.is_file() and not p.name.startswith("."):
                 info = inspect_dataset(p)
                 info["dataset_tier"] = "raw_external"
+                info["retrieval_date"] = file_date(p)
 
                 # Assign agency and source url
                 if "noaa_" in p.name:
                     info["source_agency"] = "NOAA NCEI"
                     info["source_url"] = "https://noaa-global-hourly-pds.s3.amazonaws.com/"
-                    info["retrieval_date"] = "2026-09-29 / 2026-10-31"
                     info["license"] = "Public Domain (17 U.S.C. § 105)"
                 elif p.name.endswith(".zip"):
                     st_id = p.name.split("_2025")[0]
                     meta = RAW_SOURCES.get(st_id, {})
                     info["source_agency"] = meta.get("agency", "US EPA RadNet")
                     info["source_url"] = meta.get("url", "https://www.epa.gov/radnet/radnet-csv-file-downloads")
-                    info["retrieval_date"] = meta.get("retrieval_date", "2026-09-28")
                     info["license"] = "Public Domain (17 U.S.C. § 105)"
                 else:
                     info["source_agency"] = "US EPA RadNet"
                     info["source_url"] = "https://www.epa.gov/radnet/radnet-csv-file-downloads"
-                    info["retrieval_date"] = "2026-09-28"
                     info["license"] = "Public Domain (17 U.S.C. § 105)"
 
                 records.append(info)
@@ -185,9 +178,9 @@ def main():
             if p.is_file() and not p.name.startswith("."):
                 info = inspect_dataset(p)
                 info["dataset_tier"] = "derived_processed"
+                info["retrieval_date"] = file_date(p)
                 info["source_agency"] = "Generated by Project Pipeline"
-                info["source_url"] = "https://github.com/TODO_AUTHOR/radnet-anomaly-detection"
-                info["retrieval_date"] = "2026-10-31"
+                info["source_url"] = "run_pipeline.py"
                 info["license"] = "MIT / CC-BY-4.0"
                 records.append(info)
 

@@ -29,11 +29,12 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-import lightgbm as lgb
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from src.classifier import fit_classifier, make_classifier
+from src.frame_store import FrameStore
 from src.baselines import (
     EPA_RADNET_ALERT_DOCUMENTATION_NOTE,
     fit_b1_b2_b8_station_params,
@@ -66,7 +67,6 @@ from src.feature_engineering import (
     compute_features_for_series,
 )
 from src.train_and_evaluate_models import LABEL_MAP, STATIONS
-
 INTERACTION_FEATURES = [
     "rain_high_energy_interaction",
     "dry_excess_interaction",
@@ -357,7 +357,9 @@ def _prepare_all_station_data() -> tuple[
     Loads labeled train (2017-2022) and test (2023-2025) datasets across all 5 stations,
     computes causal features (with 250-hour warmup prepended to test), and organizes
     fit (2017-2020), validation (2021-2022), and test (2023-2025) structures.
+    The feature tables stay on disk (see frame_store.py) and are read-only.
     """
+    store = FrameStore()
     cat_df = pd.read_csv("data/processed/synthetic_injection_catalog.csv")
     cat_meta = cat_df.set_index("injection_id").to_dict(orient="index")
 
@@ -393,6 +395,8 @@ def _prepare_all_station_data() -> tuple[
                 feats_te_inj[rc] = df_te[rc].to_numpy(dtype=float)
                 feats_te_cln[rc] = df_te[rc].to_numpy(dtype=float)
 
+        feats_tr_inj, feats_tr_cln, feats_te_inj, feats_te_cln = (store.put(f) for f in (feats_tr_inj, feats_tr_cln, feats_te_inj, feats_te_cln))
+
         valid_tr = (feats_tr_inj["has_radnet_obs"].astype(bool) & feats_tr_inj["rad_complete_channels"].astype(bool)).to_numpy(dtype=bool)
         valid_te = (feats_te_inj["has_radnet_obs"].astype(bool) & feats_te_inj["rad_complete_channels"].astype(bool)).to_numpy(dtype=bool)
 
@@ -402,7 +406,7 @@ def _prepare_all_station_data() -> tuple[
         fit_data[st_id] = {
             "feats_inj": feats_tr_inj,
             "feats_cln": feats_tr_cln,
-            "fit_clean_df": feats_tr_cln.loc[m_fit_cal].reset_index(drop=True),
+            "fit_clean_df": store.put(feats_tr_cln.loc[m_fit_cal].reset_index(drop=True)),
             "fit_labeled_mask": m_fit_cal & valid_tr & feats_tr_inj["label"].isin(LABEL_MAP.keys()).to_numpy(dtype=bool),
         }
 
@@ -495,6 +499,7 @@ def _fit_and_score_all_detectors(
     b6a_model = fit_b6_unsupervised_background(pooled_clean_fit, method="iforest_tier3", seed=seed)
     b6b_model = fit_b6_unsupervised_background(pooled_clean_fit, method="iforest_tier4", seed=seed)
     b6c_model = fit_b6_unsupervised_background(pooled_clean_fit, method="ocsvm_tier4", seed=seed)
+    del pooled_clean_fit
 
     # Pooled 2017-2020 labeled dataset for B7 simple supervised models & ML tiers/ablations
     X_fit_all = pd.concat(
@@ -626,26 +631,13 @@ def _fit_and_score_all_detectors(
     ]
 
     for det_id, det_name, cat_name, f_cols in lgb_configs:
-        clf = lgb.LGBMClassifier(
-            objective="multiclass",
-            num_class=3,
-            n_estimators=150,
-            learning_rate=0.05,
-            num_leaves=31,
-            max_depth=6,
-            min_child_samples=50,
-            subsample=0.8,
-            colsample_bytree=0.8,
-            class_weight="balanced",
-            random_state=seed,
-            n_jobs=4,
-            verbose=-1,
-        )
-        clf.fit(X_fit_all[f_cols], y_fit_all)
+        clf = make_classifier(seed)
+        clf = fit_classifier(clf, X_fit_all[f_cols], y_fit_all)
         _add_detector(
             det_id, det_name, cat_name, True,
             lambda df, st_id, is_inj, _clf=clf, _cols=f_cols: _clf.predict_proba(df[_cols])[:, 2],
         )
+        clf.forget_scores()
 
     return detectors
 

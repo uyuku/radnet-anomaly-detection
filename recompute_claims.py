@@ -1,339 +1,213 @@
 """
-Recomputes all quantitative claims from the committed datasets and processed outputs,
-writes data/processed/recomputed_claims_summary.json, and verifies that README.md
-and docs/claims_audit.csv match the recomputed evidence.
+Checks the numbers in the final report and in README.md.
 
-Exits 0 if all checks pass; exits 1 if any discrepancy or unresolved unsupported claim is found.
+1. Recomputes key results from the hourly data and the exported scores with code that is
+   independent of the evaluation scripts, and compares them with the result tables.
+2. Rebuilds the list of all numbers in the report from the result tables and compares it with
+   docs/report_values.csv.
+3. Checks that every listed number is printed in report.tex and report.docx, and that the
+   results block of README.md is current.
+
+    python recompute_claims.py                    all checks (needs data/processed)
+    python recompute_claims.py --documents-only   step 3 only (no data needed)
+
+Exits with 1 if any check fails.
 """
 
 from __future__ import annotations
 
-import json
+import argparse
+import re
 import sys
+import zipfile
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "report_work"))
 
-from src.analyze_filter_cycles_multi_station import detect_filter_drops
-from src.feature_engineering import compute_features_for_series
+from report_values import plain  # noqa: E402
 
+DATA = ROOT / "data/processed"
+FINAL = ROOT / "report_work/final"
+VALUES_CSV = ROOT / "docs/report_values.csv"
 HOURS_PER_YEAR = 8766.0
-
-STATIONS = [
-    {"id": "al_birmingham", "name": "Birmingham, AL", "drop_thresh_inj": -300.0, "drop_thresh_cycle": -300.0},
-    {"id": "dc_washington", "name": "Washington, DC", "drop_thresh_inj": -250.0, "drop_thresh_cycle": -250.0},
-    {"id": "ca_san_diego", "name": "San Diego, CA", "drop_thresh_inj": -300.0, "drop_thresh_cycle": -450.0},
-    {"id": "tx_dallas", "name": "Dallas, TX", "drop_thresh_inj": -300.0, "drop_thresh_cycle": -300.0},
-    {"id": "fl_tampa", "name": "Tampa, FL", "drop_thresh_inj": -300.0, "drop_thresh_cycle": -300.0},
-]
+PRIMARY = ["al_birmingham", "dc_washington", "ca_san_diego", "tx_dallas", "fl_tampa"]
+CHANNELS = [f"cpm_r0{i}" for i in range(2, 10)]
+README_START, README_END = "<!-- results:start -->", "<!-- results:end -->"
 
 
-def recompute_dataset_accounting(data_dir: Path) -> dict:
-    """Recomputes valid hours, synchronous hours, test hours, and station-years."""
-    merge_df = pd.read_csv(data_dir / "merge_audit_summary.csv")
-    recon_df = pd.read_csv(data_dir / "labeled_dataset_reconciliation_summary.csv")
-    cat_df = pd.read_csv(data_dir / "synthetic_injection_catalog.csv")
+class Checks:
+    """Collects comparisons and prints them as a table."""
 
-    valid_radnet_hours = int(merge_df["RadNet Valid Hours"].sum())
-    synchronous_hours = int(merge_df["Synchronous Both Hours"].sum())
-    total_grid_hours = int(merge_df["Total Grid Hours"].sum())
+    def __init__(self) -> None:
+        self.rows: list[tuple[str, float, float, bool]] = []
 
-    test_recon = recon_df[recon_df["Split"] == "test"]
-    test_total_hours = int(test_recon["Total_Hours"].sum())
-    test_unobs_hours = int(test_recon["Unobserved_Hours"].sum())
-    test_observed_hours = test_total_hours - test_unobs_hours
-    test_station_years = round(test_observed_hours / HOURS_PER_YEAR, 2)
+    def compare(self, name: str, recomputed: float, reported: float, tolerance: float = 0.0) -> None:
+        same = abs(float(recomputed) - float(reported)) <= tolerance + 1e-9
+        self.rows.append((name, float(recomputed), float(reported), same))
 
-    train_plumes = int((cat_df["split"] == "train").sum())
-    test_plumes = int((cat_df["split"] == "test").sum())
-    total_plumes = len(cat_df)
+    @property
+    def failed(self) -> list[str]:
+        return [f"{name}: recomputed {a:g}, table {b:g}" for name, a, b, same in self.rows if not same]
 
-    return {
-        "total_grid_hours": total_grid_hours,
-        "valid_radnet_hours": valid_radnet_hours,
-        "synchronous_hours": synchronous_hours,
-        "test_observed_hours": test_observed_hours,
-        "test_station_years": test_station_years,
-        "total_plumes": total_plumes,
-        "train_plumes": train_plumes,
-        "test_plumes": test_plumes,
-        "passage_hours_min": int(cat_df["t_passage_hours"].min()),
-        "passage_hours_max": int(cat_df["t_passage_hours"].max()),
-        "duration_hours_min": int(cat_df["duration_hours"].min()),
-        "duration_hours_max": int(cat_df["duration_hours"].max()),
-    }
+    def show(self) -> None:
+        for name, a, b, same in self.rows:
+            print(f"  {'ok  ' if same else 'FAIL'} {name:<66} {a:>12,.2f} {b:>12,.2f}")
 
 
-def recompute_washout_surges(data_dir: Path) -> dict:
-    """Extracts rain washout surge distribution statistics from committed summary."""
-    df = pd.read_csv(data_dir / "rain_washout_surge_distribution.csv")
-    pooled = df[(df["Group"] == "All Stations Pooled") & (df["Category"] == "All Rain")].iloc[0]
-    sd = df[(df["Group"] == "San Diego, CA") & (df["Category"] == "All Rain")].iloc[0]
-
-    return {
-        "rain_hours": int(pooled["Rain_Hours"]),
-        "pooled_mean_pct": float(pooled["Mean"]),
-        "pooled_median_pct": float(pooled["p50_Median"]),
-        "pooled_p90_pct": float(pooled["p90"]),
-        "pooled_p99_pct": float(pooled["p99"]),
-        "pooled_max_pct": float(pooled["Max"]),
-        "san_diego_median_pct": float(sd["p50_Median"]),
-    }
+def count_episodes(alarm: np.ndarray, valid: np.ndarray) -> int:
+    """Alarm episodes on valid hours; an episode ends when the alarm or the data stop."""
+    on = alarm & valid
+    return int((on & ~np.concatenate([[False], on[:-1]])).sum())
 
 
-def recompute_filter_cycles(data_dir: Path) -> dict:
-    """Computes filter-change cadence from multi_station_filter_cycle_summary.csv and full 2017-2025 series."""
-    cyc_df = pd.read_csv(data_dir / "multi_station_filter_cycle_summary.csv")
-    summary = {
-        "window_2021_2024": {
-            "median_interval_days_min": float(cyc_df["Median_Interval_Days"].min()),
-            "median_interval_days_max": float(cyc_df["Median_Interval_Days"].max()),
-            "mean_interval_days_min": float(cyc_df["Mean_Interval_Days"].min()),
-            "mean_interval_days_max": float(cyc_df["Mean_Interval_Days"].max()),
-            "mean_step_drop_cpm_min": float(cyc_df["Mean_Step_Drop_CPM"].min()),
-            "mean_step_drop_cpm_max": float(cyc_df["Mean_Step_Drop_CPM"].max()),
-            "detected_drops_min": int(cyc_df["Detected_Step_Drops"].min()),
-            "detected_drops_max": int(cyc_df["Detected_Step_Drops"].max()),
-        },
-        "per_station_2017_2025": {},
-    }
-
-    for st in STATIONS:
-        merged_path = data_dir / f"merged_{st['id']}_2017_2025.csv.gz"
-        if merged_path.exists():
-            df = pd.read_csv(merged_path)
-            df["dt"] = pd.to_datetime(df["utc_hour"])
-            df = df.sort_values("dt").reset_index(drop=True)
-            drops = detect_filter_drops(df, st["drop_thresh_inj"])
-            intervals = drops["dt"].diff().dt.total_seconds() / 86400.0
-            plausible = intervals[(intervals >= 1.5) & (intervals <= 14.0)]
-            summary["per_station_2017_2025"][st["id"]] = {
-                "detected_drops_total": int(len(drops)),
-                "all_interval_median_days": round(float(intervals.median()), 2) if len(intervals) > 0 else None,
-                "plausible_interval_median_days": round(float(plausible.median()), 2) if len(plausible) > 0 else None,
-                "plausible_interval_mean_days": round(float(plausible.mean()), 2) if len(plausible) > 0 else None,
-            }
-    return summary
+def check_hours(checks: Checks) -> None:
+    """Hours per station, counted in the merged files."""
+    summary = pd.read_csv(DATA / "station_hours_summary.csv").query("period == '2017_2025'").set_index("station_id")
+    for station, row in summary.iterrows():
+        df = pd.read_csv(DATA / f"merged_{station}_2017_2025.csv.gz", usecols=["utc_hour", *CHANNELS])
+        valid = df[CHANNELS].notna().all(axis=1)
+        checks.compare(f"{row['station_name']}: valid hours", valid.sum(), row["valid_hours"])
+        if station in PRIMARY:
+            year = df["utc_hour"].str[:4].astype(int)
+            checks.compare(f"{row['station_name']}: valid hours 2023-2025", (valid & (year >= 2023)).sum(), row["test_valid_hours"])
 
 
-def recompute_baseline_rates(data_dir: Path) -> dict:
-    """Computes per-station and pooled baseline false-alarm rates on 2017-2025 and 2023-2025 test split."""
-    base_df = pd.read_csv(data_dir / "baseline_threshold_evaluation.csv")
-    r3s = base_df[base_df["Rule_Code"] == "rolling_cpm_3s"]
-    per_station_2017_2025 = {}
-    for _, row in r3s.iterrows():
-        per_station_2017_2025[str(row["Station_ID"])] = {
-            "episodes_per_year": float(row["Episodes_Per_Year"]),
-            "episode_rain_3h_pct": float(row["Episode_Rain_3h_Pct"]),
-        }
-
-    per_station_test_2023_2025 = {}
-    tot_ep_local = 0
-    tot_ep_global = 0
-    tot_hours = 0
-
-    for st in STATIONS:
-        st_id = st["id"]
-        test_file = data_dir / f"labeled_{st_id}_test.csv.gz"
-        if test_file.exists():
-            df = pd.read_csv(test_file)
-            feats = compute_features_for_series(df, st_id, use_injected=False)
-            valid = feats["has_radnet_obs"] & feats["rad_complete_channels"]
-            hrs = int(valid.sum())
-            yrs = hrs / HOURS_PER_YEAR
-
-            a_loc = valid & (feats["z_score_168h"] > 3.0)
-            ep_loc = int((a_loc & ~a_loc.shift(1, fill_value=False)).sum())
-
-            a_glob = valid & (feats["z_score_global_dry"] > 3.0)
-            ep_glob = int((a_glob & ~a_glob.shift(1, fill_value=False)).sum())
-
-            per_station_test_2023_2025[st_id] = {
-                "observed_hours": hrs,
-                "station_years": round(yrs, 2),
-                "local_168h_3s_episodes_per_year": round(ep_loc / yrs, 2),
-                "global_dry_3s_episodes_per_year": round(ep_glob / yrs, 2),
-            }
-            tot_ep_local += ep_loc
-            tot_ep_global += ep_glob
-            tot_hours += hrs
-
-    roc_df = pd.read_csv(data_dir / "rigorous_baseline_continuous_roc.csv")
-    loc_3s_pooled = float(
-        roc_df[(roc_df["baseline_type"] == "rolling_7d_local_z") & (roc_df["k_multiplier"] == 3.0)][
-            "false_alarms_per_year"
-        ].iloc[0]
-    )
-    glob_3s_pooled = float(
-        roc_df[(roc_df["baseline_type"] == "global_dry_sigma") & (roc_df["k_multiplier"] == 3.0)][
-            "false_alarms_per_year"
-        ].iloc[0]
-    )
-
-    return {
-        "pooled_test_2023_2025_rolling_7d_local_3s": loc_3s_pooled,
-        "pooled_test_2023_2025_global_dry_3s": glob_3s_pooled,
-        "per_station_2017_2025_rolling_cpm_3s": per_station_2017_2025,
-        "per_station_test_2023_2025": per_station_test_2023_2025,
-    }
+def rolling_z(gross: pd.Series, hours: int = 168) -> np.ndarray:
+    """Deviation from the mean of the previous `hours` hours including the current one, in standard deviations."""
+    window = gross.rolling(hours, min_periods=24)
+    return ((gross - window.mean()) / (window.std() + 1e-6)).to_numpy()
 
 
-def recompute_benchmark_metrics(data_dir: Path) -> dict:
-    """Extracts benchmark and LOSO headline numbers from committed CSVs."""
-    rig_df = pd.read_csv(data_dir / "rigorous_benchmark_summary.csv")
-    unc_df = pd.read_csv(data_dir / "eval_benchmark_uncertainty_summary.csv")
-    loso_df = pd.read_csv(data_dir / "rigorous_loso_summary.csv")
-
-    tiers = {}
-    for _, row in rig_df.iterrows():
-        key = f"{row['tier_name']}@{int(row['target_detection_pct'])}"
-        tiers[key] = {
-            "frozen_tau_mean": float(row["frozen_tau_mean"]),
-            "det_total_mean": float(row["det_total_mean"]),
-            "det_total_std": float(row["det_total_std"]),
-            "det_12h_mean": float(row["det_12h_mean"]),
-            "fa_per_year_mean": float(row["fa_per_year_mean"]),
-            "fa_per_year_std": float(row["fa_per_year_std"]),
-            "rain_coincident_mean": float(row["rain_coincident_mean"]),
-            "median_delay_mean": float(row["median_delay_mean"]),
-        }
-
-    baselines = {}
-    for _, row in unc_df[unc_df["model_name"].str.startswith("Baseline:")].iterrows():
-        baselines[str(row["model_name"])] = {
-            "realized_detection_pct": float(row["realized_detection_pct"]),
-            "false_alarms_per_station_year": float(row["false_alarms_per_station_year"]),
-            "rain_coincident_alarm_pct": float(row["rain_coincident_alarm_pct"]),
-            "median_detection_delay_hours": float(row["median_detection_delay_hours"]),
-        }
-
-    loso = {}
-    for _, row in loso_df.iterrows():
-        key = f"{row['tier_name']}:{row['held_out_station']}"
-        loso[key] = {
-            "det_pct": float(row["realized_detection_rate_pct"]),
-            "fa_per_year": float(row["clean_false_alarms_per_year"]),
-        }
-
-    return {"tiers": tiers, "baselines": baselines, "loso": loso}
+def check_rolling_rule(checks: Checks) -> None:
+    """Rolling 7-day rule at 3 and 5 sigma on the test years, computed from the labelled series."""
+    episodes, detected, hours, plumes = {3.0: 0, 5.0: 0}, {3.0: 0, 5.0: 0}, 0, 0
+    for station in PRIMARY:
+        train = pd.read_csv(DATA / f"labeled_{station}_train.csv.gz").iloc[-250:]
+        test = pd.read_csv(DATA / f"labeled_{station}_test.csv.gz")
+        clean = rolling_z(pd.concat([train["gross_cpm"], test["gross_cpm"]], ignore_index=True))[len(train) :]
+        injected = rolling_z(pd.concat([train["gross_cpm"], test["inj_gross_cpm"]], ignore_index=True))[len(train) :]
+        valid = (test["has_radnet_obs"] & test["rad_complete_channels"]).to_numpy(dtype=bool)
+        hours += int(valid.sum())
+        groups = test[test["injection_active"].fillna(False).astype(bool)].groupby("injection_id").indices
+        active = np.flatnonzero(test["injection_active"].fillna(False).astype(bool))
+        plumes += len(groups)
+        for k in episodes:
+            episodes[k] += count_episodes(clean > k, valid)
+            for index in groups.values():
+                i = active[index]
+                detected[k] += bool(((injected[i] > k) & ~(clean[i] > k)).any())
+    table = pd.read_csv(DATA / "rigorous_baseline_continuous_roc.csv").query("baseline_type == 'rolling_7d_local_z'").set_index("k_multiplier")
+    for k in episodes:
+        checks.compare(f"Rolling 7-day {k:.0f} sigma: false alarms per year", episodes[k] / (hours / HOURS_PER_YEAR), table.loc[k, "false_alarms_per_year"], 0.02)
+        checks.compare(f"Rolling 7-day {k:.0f} sigma: detection (%)", 100 * detected[k] / plumes, table.loc[k, "detection_rate_pct"], 0.02)
 
 
-def verify_documents_and_audit(
-    readme_path: Path,
-    audit_csv_path: Path,
-    summary: dict,
-) -> list[str]:
-    """Verifies that README.md and docs/claims_audit.csv satisfy all checks."""
-    errors: list[str] = []
-
-    readme_text = readme_path.read_text(encoding="utf-8")
-
-    # 1. Check required numbers in README.md
-    required_readme_Substrings = [
-        "334,567",
-        "324,550",
-        "106,628",
-        "12.16",
-        "450",
-        "+6.9%",
-        "+41.4%",
-        "+196.7%",
-        "82.95",
-        "52.86",
-        "7.19 ± 1.17",
-        "93.60 ± 1.03%",
-        "1.23 ± 1.08",
-        "85.83 ± 2.48%",
-        "0.33 ± 0.37",
-        "82.92 ± 3.60%",
-        "55.43 ± 6.91",
-        "83.42 ± 1.60%",
-        "206.47 ± 52.91",
-        "87.95 ± 2.38%",
-        "169.42",
-        "1151.30",
+def check_scores(checks: Checks) -> None:
+    """Detection and false alarms of all detectors, recounted from the exported hourly scores."""
+    scores = pd.read_csv(DATA / "test_scores_hourly.csv.gz", dtype={"plume_id": str})
+    valid = scores["is_valid"].to_numpy(dtype=bool)
+    new_station = scores["station_id"].ne(scores["station_id"].shift()).to_numpy()
+    years = valid.sum() / HOURS_PER_YEAR
+    plumes = scores.groupby("plume_id").indices
+    exact = pd.read_csv(DATA / "test_scores_thresholds.csv").set_index(["detector_id", "criterion", "target"])["threshold"]
+    points = [
+        ("10 FA/yr budget", ("fa_budget_per_yr", 10.0), pd.read_csv(DATA / "baseline_matched_fa_table.csv").query("val_fa_budget_per_yr == 10")),
+        ("95% target", ("detection_target_pct", 95.0), pd.read_csv(DATA / "baseline_matched_detection_table.csv").query("val_target_detection_pct == 95")),
     ]
-    for sub in required_readme_Substrings:
-        if sub not in readme_text:
-            errors.append(f"README.md missing expected verified value: {sub!r}")
+    for label, key, table in points:
+        for _, row in table.iterrows():
+            name = row["detector_id"]
+            if f"score_cln__{name}" not in scores:
+                continue
+            tau = exact[(name, *key)]
+            checks.compare(f"{name}, {label}: threshold", tau, row["threshold_tau"], 1e-6)
+            clean = scores[f"score_cln__{name}"].to_numpy() >= tau
+            injected = scores[f"score_inj__{name}"].to_numpy() >= tau
+            on = clean & valid
+            starts = on & (~np.concatenate([[False], on[:-1]]) | new_station)
+            hit = np.mean([(injected[i] & ~clean[i]).any() for i in plumes.values()])
+            checks.compare(f"{name}, {label}: false alarms per year", starts.sum() / years, row["test_fa_per_station_year"], 0.02)
+            checks.compare(f"{name}, {label}: detection (%)", 100 * hit, row["test_realized_detection_pct"], 0.02)
 
-    # 2. Check prohibited stale/contradicted claims
-    prohibited_readme = [
-        "169.36",
-        "92.22",
-        "38.64",
-        "87.92",
-        "60.75",
-        "90.30",
-        "56.50%",
-        "+7.2%",
-        "stripped_energy_weighted_dose_anomaly",
-    ]
-    for bad in prohibited_readme:
-        if bad in readme_text:
-            errors.append(f"README.md still contains contradicted value/string: {bad!r}")
 
-    # 3. Check claims_audit.csv structure and resolution
-    if not audit_csv_path.exists():
-        errors.append(f"Missing claims audit CSV: {audit_csv_path}")
-    else:
-        audit_df = pd.read_csv(audit_csv_path)
-        expected_cols = {
-            "claim_id",
-            "location",
-            "claim_text",
-            "type",
-            "evidence",
-            "status",
-            "proposed_fix",
-        }
-        missing_cols = expected_cols - set(audit_df.columns)
-        if missing_cols:
-            errors.append(f"docs/claims_audit.csv missing columns: {sorted(missing_cols)}")
-        valid_statuses = {"SUPPORTED", "UNSUPPORTED", "CONTRADICTED", "NEEDS_REWORDING", "UNVERIFIED"}
-        bad_statuses = set(audit_df["status"].dropna().unique()) - valid_statuses
-        if bad_statuses:
-            errors.append(f"docs/claims_audit.csv has invalid status values: {sorted(bad_statuses)}")
-        for _, row in audit_df.iterrows():
-            st = str(row["status"])
-            fix = str(row["proposed_fix"])
-            if st in {"UNSUPPORTED", "CONTRADICTED"} and (not fix or fix == "nan"):
-                errors.append(f"Claim {row['claim_id']} is {st} without a proposed_fix or TODO marker.")
+def check_registry() -> list[str]:
+    """Differences between docs/report_values.csv and the values rebuilt from the result tables."""
+    from build_final_report import get_final_spec
 
+    current = get_final_spec()[1].frame().set_index(["section", "claim"])["value"].astype(str)
+    stored = pd.read_csv(VALUES_CSV, dtype=str, keep_default_na=False).set_index(["section", "claim"])["value"]
+    errors = [f"{key}: only in one of the two lists" for key in current.index.symmetric_difference(stored.index)]
+    common = current.index.intersection(stored.index)
+    errors += [f"{k}: list {stored[k]}, tables {current[k]}" for k in common if stored[k] != current[k]]
+    return errors
+
+
+def docx_text(path: Path) -> str:
+    """Text of a DOCX file without markup."""
+    with zipfile.ZipFile(path) as archive:
+        xml = archive.read("word/document.xml").decode("utf-8")
+    return re.sub(r"<[^>]+>", "", xml.replace("</w:p>", "\n").replace("</w:tc>", " | ")).replace("\u2212", "-")
+
+
+def check_documents() -> list[str]:
+    """Checks report.tex, report.docx and README.md against docs/report_values.csv."""
+    values = pd.read_csv(VALUES_CSV, dtype=str, keep_default_na=False)
+    tex_raw = (FINAL / "report.tex").read_text(encoding="utf-8")
+    word = docx_text(FINAL / "report.docx")
+    texts = {"report.tex": plain(tex_raw), "report.docx": word}
+    errors = []
+    for name, text in texts.items():
+        for _, row in values.iterrows():
+            if not re.search(rf"(?<![\d.,]){re.escape(row['value'])}(?![\d]|[.,]\d)", text):
+                errors.append(f"{name}: {row['value']} missing ({row['claim']})")
+    for token in ("??", "[[CITE", "TBD", "fancyhead"):
+        if token in tex_raw:
+            errors.append(f"report.tex contains {token!r}")
+    for token in ("\\text", "\\beta", "[[CITE", "TBD"):
+        if token in word:
+            errors.append(f"report.docx contains {token!r}")
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    block = readme.partition(README_START)[2].partition(README_END)[0]
+    if not block.strip():
+        errors.append("README.md has no results block")
+    known = set(values["value"]) | {v.lstrip("+") for v in values["value"]}
+    # Row labels (first column), dates and expressions in brackets or code marks hold no results.
+    block = re.sub(r"^\|[^|\n]*\||\([^)]*\)|`[^`]*`|\b\d+ (?:January|November)\b", "|", block, flags=re.M)
+    for number in re.findall(r"(?<![\w.,–-])[+-]?\d(?:[\d.,]*\d)?(?=[%\s|.,;:]|$)", block):
+        if number not in known and not re.fullmatch(r"20\d\d|\d", number):
+            errors.append(f"README.md: {number} is not in docs/report_values.csv")
     return errors
 
 
 def main() -> int:
-    root = Path(__file__).resolve().parent
-    data_dir = root / "data" / "processed"
-    readme_path = root / "README.md"
-    audit_csv_path = root / "docs" / "claims_audit.csv"
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--documents-only", action="store_true", help="check the documents only")
+    args = parser.parse_args()
 
-    summary = {
-        "accounting": recompute_dataset_accounting(data_dir),
-        "washout_surges": recompute_washout_surges(data_dir),
-        "filter_cycles": recompute_filter_cycles(data_dir),
-        "baseline_rates": recompute_baseline_rates(data_dir),
-        "benchmark_metrics": recompute_benchmark_metrics(data_dir),
-    }
-
-    out_json = data_dir / "recomputed_claims_summary.json"
-    out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(f"Wrote recomputed claims summary to {out_json}")
-
-    errors = verify_documents_and_audit(readme_path, audit_csv_path, summary)
-    if errors:
-        print("\nCLAIM VERIFICATION FAILED:")
-        for err in errors:
-            print(f"  - {err}")
-        return 1
-
-    print("All quantitative and factual claim checks passed (exit 0).")
-    return 0
+    errors: list[str] = []
+    if not args.documents_only:
+        checks = Checks()
+        print("Recomputed from hourly data (recomputed value, table value)")
+        for step in (check_hours, check_rolling_rule, check_scores):
+            step(checks)
+        checks.show()
+        errors += checks.failed
+        registry = check_registry()
+        print(f"Report values against the result tables: {len(registry)} differences")
+        errors += registry
+    documents = check_documents()
+    print(f"Documents against docs/report_values.csv: {len(documents)} differences")
+    errors += documents
+    for error in errors:
+        print(f"  {error}")
+    print("All checks passed." if not errors else f"{len(errors)} checks failed.")
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
