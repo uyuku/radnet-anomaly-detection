@@ -4,7 +4,34 @@ MÜH401 multidisciplinary project, Group 7, Hacettepe University (Nuclear Engine
 
 Rain washes radon progeny out of the air and raises outdoor gamma count rates. Alarm rules based on the total count rate cannot tell this from a release of fission products. This repository contains the data pipeline, the detectors, the tests and the final report of a project that separates the two with the eight-channel gamma spectra of the US EPA RadNet network and airport weather data.
 
-**Start here:** [final report (PDF)](report_work/final/report.pdf) · [Word version](report_work/final/report.docx) · [replay dashboard](dashboard/index.html) (open by double-click, no server or internet needed)
+**Start here:** [final report (PDF)](report_work/final/report.pdf) · [Word version](report_work/final/report.docx) · [replay dashboard](dashboard/index.html) (open by double-click, no server or internet needed) · [live operations console](dashboard/ops.html) (`python src/ops_server.py`)
+
+<p align="center">
+  <a href="docs/screenshots/01_ops_network_overview.png"><img src="docs/screenshots/01_ops_network_overview.png" width="880" alt="RadNet Live Multi-Station Operations Console showing 10/11 active US EPA RadNet stations, 2026 KPIs, K-40 drift correction status, and 168h count-rate and 8-channel spectral charts."></a>
+</p>
+
+## Inside the consoles
+
+Click any screenshot to open it full-size.
+
+<table>
+<tr>
+  <td width="50%"><a href="docs/screenshots/02_ops_alert_triage.png"><img src="docs/screenshots/02_ops_alert_triage.png" alt="Alert triage queue showing 27 washout-suppressed episodes, open K-40 drift and radon alerts, operator notes, and IRIX XML export."></a></td>
+  <td width="50%"><a href="docs/screenshots/03_ops_probe_lab.png"><img src="docs/screenshots/03_ops_probe_lab.png" alt="ANSI N42.42 / IEC 62755 spectroscopic probe lab identifying Ba-140/La-140 and comparing NaI(Tl), LaBr3(Ce), and HPGe detectors during rain."></a></td>
+</tr>
+<tr>
+  <td align="center">Live Operations: Alert triage queue &amp; IRIX XML export</td>
+  <td align="center">Probe Lab: ANSI N42.42 spectrum analyzer &amp; probe benchmarks</td>
+</tr>
+<tr>
+  <td><a href="docs/screenshots/04_replay_birmingham_washout.png"><img src="docs/screenshots/04_replay_birmingham_washout.png" alt="Offline spectral replay of the April 2023 Birmingham thunderstorm (8,844 CPM): rolling 3-sigma triggers false alarms while Stage 1+2 and Hybrid H1 stay clear."></a></td>
+  <td><a href="docs/screenshots/05_replay_rain_plus_plume.png"><img src="docs/screenshots/05_replay_rain_plus_plume.png" alt="Offline spectral replay of simulated fission-product plume S2 arriving during rain, detected via 8-channel spectral excess and Stage 3 Poisson LLR."></a></td>
+</tr>
+<tr>
+  <td align="center">Replay: Birmingham storm washout (3-sigma false alarm vs. Hybrid Clear)</td>
+  <td align="center">Replay: Simulated plume S2 detected during active rain</td>
+</tr>
+</table>
 
 ## Results
 
@@ -27,6 +54,27 @@ What the numbers do not show:
 - 2023–2025 results were seen during development, and program errors were corrected in December 2026 after the 2026 results of the earlier version were known. Neither period is a strictly blind test.
 - The background in the Akkuyu case study is synthetic. No RESA measurements were used.
 - The check with data from March 2011 (Fukushima) proves nothing about the detectors: the concentration at the fixed stations is not known hour by hour. Alarms in that period are not counted as detections.
+
+## Key figures from the report
+
+<table>
+<tr>
+  <td width="50%"><a href="report_work/final/figures/fig1_flowchart.png"><img src="report_work/final/figures/fig1_flowchart.png" alt="End-to-end weather-aware radiation anomaly detection architecture flowchart (Stages 1, 2, 3 and Hybrid H1)."></a></td>
+  <td width="50%"><a href="report_work/final/figures/fig2_washout_problem.png"><img src="report_work/final/figures/fig2_washout_problem.png" alt="Radon progeny washout surges during rainfall causing false alarms in gross-count detectors."></a></td>
+</tr>
+<tr>
+  <td align="center">System architecture &amp; causal evaluation pipeline</td>
+  <td align="center">Rain-induced radon washout vs. gross-count alarms</td>
+</tr>
+<tr>
+  <td><a href="report_work/final/figures/fig12_hybrid_and_stage3_attribution.png"><img src="report_work/final/figures/fig12_hybrid_and_stage3_attribution.png" alt="Hybrid H1 cascade performance and Stage 3 nuclide attribution confusion matrix."></a></td>
+  <td><a href="report_work/final/figures/fig14_akkuyu_resa_case_study.png"><img src="report_work/final/figures/fig14_akkuyu_resa_case_study.png" alt="Akkuyu / Mersin synthetic background case study with rainfall replay."></a></td>
+</tr>
+<tr>
+  <td align="center">Hybrid H1 cascade &amp; Stage 3 nuclide attribution</td>
+  <td align="center">Akkuyu / Mersin rainfall case study (synthetic background)</td>
+</tr>
+</table>
 
 ## Methods in brief
 
