@@ -55,7 +55,7 @@ What the numbers do not show:
 - The background in the Akkuyu case study is synthetic. No RESA measurements were used.
 - The check with data from March 2011 (Fukushima) proves nothing about the detectors: the concentration at the fixed stations is not known hour by hour. Alarms in that period are not counted as detections.
 
-## Key figures from the report
+## Figures from the report
 
 <table>
 <tr>
@@ -63,18 +63,69 @@ What the numbers do not show:
   <td width="50%"><a href="report_work/final/figures/fig2_washout_problem.png"><img src="report_work/final/figures/fig2_washout_problem.png" alt="Radon progeny washout surges during rainfall causing false alarms in gross-count detectors."></a></td>
 </tr>
 <tr>
-  <td align="center">System architecture &amp; causal evaluation pipeline</td>
-  <td align="center">Rain-induced radon washout vs. gross-count alarms</td>
+  <td align="center"><strong>Fig. 1:</strong> System architecture &amp; causal evaluation pipeline</td>
+  <td align="center"><strong>Fig. 2:</strong> Rain-induced radon washout vs. gross-count alarms</td>
 </tr>
 <tr>
   <td><a href="report_work/final/figures/fig12_hybrid_and_stage3_attribution.png"><img src="report_work/final/figures/fig12_hybrid_and_stage3_attribution.png" alt="Hybrid H1 cascade performance and Stage 3 nuclide attribution confusion matrix."></a></td>
   <td><a href="report_work/final/figures/fig14_akkuyu_resa_case_study.png"><img src="report_work/final/figures/fig14_akkuyu_resa_case_study.png" alt="Akkuyu / Mersin synthetic background case study with rainfall replay."></a></td>
 </tr>
 <tr>
-  <td align="center">Hybrid H1 cascade &amp; Stage 3 nuclide attribution</td>
-  <td align="center">Akkuyu / Mersin rainfall case study (synthetic background)</td>
+  <td align="center"><strong>Fig. 12:</strong> Hybrid H1 cascade &amp; Stage 3 nuclide attribution</td>
+  <td align="center"><strong>Fig. 14:</strong> Akkuyu / Mersin rainfall case study (synthetic background)</td>
 </tr>
 </table>
+
+<details>
+<summary>View all 11 additional report figures (Fig. 0, Fig. 3–11, Fig. 13)</summary>
+
+<table>
+<tr>
+  <td width="50%"><a href="report_work/final/figures/fig0_rn222_bateman_chain.png"><img src="report_work/final/figures/fig0_rn222_bateman_chain.png" alt="Rn-222 Bateman decay chain and progeny gamma emissions."></a></td>
+  <td width="50%"><a href="report_work/final/figures/fig3_detector_templates.png"><img src="report_work/final/figures/fig3_detector_templates.png" alt="Analytic vs. Monte Carlo 8-channel NaI(Tl) detector response templates."></a></td>
+</tr>
+<tr>
+  <td align="center"><strong>Fig. 0:</strong> Rn-222 Bateman decay chain &amp; gamma lines</td>
+  <td align="center"><strong>Fig. 3:</strong> Analytic vs. Monte Carlo 8-channel detector templates</td>
+</tr>
+<tr>
+  <td><a href="report_work/final/figures/fig4_baseline_comparison.png"><img src="report_work/final/figures/fig4_baseline_comparison.png" alt="Baseline detector comparison across false-alarm budgets."></a></td>
+  <td><a href="report_work/final/figures/fig5_ml_ablation_importance.png"><img src="report_work/final/figures/fig5_ml_ablation_importance.png" alt="Tier 1–4 feature ablation and importance rankings."></a></td>
+</tr>
+<tr>
+  <td align="center"><strong>Fig. 4:</strong> Stage 1 baseline detector comparison</td>
+  <td align="center"><strong>Fig. 5:</strong> Tier 1–4 ML feature ablation &amp; importance</td>
+</tr>
+<tr>
+  <td><a href="report_work/final/figures/fig6_calibration_val_test_gap.png"><img src="report_work/final/figures/fig6_calibration_val_test_gap.png" alt="Probability calibration and validation-to-test gap diagnostics."></a></td>
+  <td><a href="report_work/final/figures/fig7_uncertainty_deadlines.png"><img src="report_work/final/figures/fig7_uncertainty_deadlines.png" alt="Block-bootstrap uncertainty intervals and detection delay distributions."></a></td>
+</tr>
+<tr>
+  <td align="center"><strong>Fig. 6:</strong> Calibration &amp; validation-to-test gap</td>
+  <td align="center"><strong>Fig. 7:</strong> Bootstrap uncertainty &amp; detection delays</td>
+</tr>
+<tr>
+  <td><a href="report_work/final/figures/fig8_loso_generalization.png"><img src="report_work/final/figures/fig8_loso_generalization.png" alt="11-station LOSO and 7-climate LOCO generalization results."></a></td>
+  <td><a href="report_work/final/figures/fig9_tampa_step_change.png"><img src="report_work/final/figures/fig9_tampa_step_change.png" alt="Tampa 2022–2023 PMT gain-drift step change and SHAP counterfactual analysis."></a></td>
+</tr>
+<tr>
+  <td align="center"><strong>Fig. 8:</strong> 11-station LOSO &amp; 7-climate generalization</td>
+  <td align="center"><strong>Fig. 9:</strong> Tampa 2022–2023 gain-drift step change</td>
+</tr>
+<tr>
+  <td><a href="report_work/final/figures/fig10_fukushima_and_alarm_audit.png"><img src="report_work/final/figures/fig10_fukushima_and_alarm_audit.png" alt="March 2011 Fukushima benchmark and N=100 clean-background alarm audit."></a></td>
+  <td><a href="report_work/final/figures/fig11_nuclear_rules_and_decay.png"><img src="report_work/final/figures/fig11_nuclear_rules_and_decay.png" alt="Stage 2 physical nuclear rules: post-rain decay, window ratio, and filter-reset CUSUM."></a></td>
+</tr>
+<tr>
+  <td align="center"><strong>Fig. 10:</strong> Fukushima 2011 check &amp; N=100 alarm audit</td>
+  <td align="center"><strong>Fig. 11:</strong> Stage 2 nuclear rules &amp; post-rain decay</td>
+</tr>
+<tr>
+  <td colspan="2" align="center"><a href="report_work/final/figures/fig13_prospective_2026_and_drift.png"><img src="report_work/final/figures/fig13_prospective_2026_and_drift.png" width="760" alt="2026 prospective evaluation and online Page–Hinkley gain-drift monitoring."></a><br><strong>Fig. 13:</strong> 2026 prospective evaluation &amp; online gain-drift monitoring</td>
+</tr>
+</table>
+
+</details>
 
 ## Methods in brief
 
